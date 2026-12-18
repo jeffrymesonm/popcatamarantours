@@ -13,7 +13,11 @@
  */
 window.SITE_TRANSLATIONS = {
   es: {
-    // Runtime strings: the booking message and the form errors (booking-core.js, booking.js).
+    // Runtime strings: menu labels and the WhatsApp greeting (menu.js, whatsapp.js), the booking message and
+    // the form errors (booking-core.js, booking.js).
+    'nav.openMenu': 'Abrir menú',
+    'nav.closeMenu': 'Cerrar menú',
+    'wa.greeting': '¡Hola, Pop Catamaran Tours! Quiero información sobre los barcos privados.',
     'booking.msg.greeting': '¡Hola, Pop Catamaran Tours! Quiero consultar la disponibilidad y reservar un barco privado:',
     'booking.msg.subject': 'Reserva: {boat}, {date}',
     'booking.msg.boat': 'Barco',
@@ -49,6 +53,8 @@ window.SITE_TRANSLATIONS = {
   },
   en: {
     // Runtime strings (same keys as es above).
+    'nav.closeMenu': 'Close menu',
+    'wa.greeting': 'Hi Pop Catamaran Tours! I’d like some information about your private boats.',
     'booking.msg.greeting': 'Hi Pop Catamaran Tours! I’d like to check availability and book a private boat:',
     'booking.msg.subject': 'Booking: {boat}, {date}',
     'booking.msg.boat': 'Boat',
@@ -82,6 +88,12 @@ window.SITE_TRANSLATIONS = {
     'booking.error.hotel': 'Enter your hotel or the area where you are staying.',
     'booking.error.name': 'Enter your name.',
     // Template keys.
+    'preloader.label': 'Pop Catamaran Tours · Private boats',
+    'hero.lead': 'The whole boat for your group: 4 hours along the Puerto Plata coast from Sosúa beach. Whether you arrive by cruise ship or by plane, or already live here.',
+    'hero.fleet': 'See the boats',
+    'hero.book': 'Book',
+    'statement.title': 'The whole boat, just for your group.',
+    'statement.alt': 'A girl snorkeling among sergeant major fish, above white sand',
     'meta.title': 'Private Catamarans and Yachts in Sosúa, Puerto Plata',
     'meta.description': 'Charter a whole catamaran or yacht for your group: 4 hours along the Puerto Plata coast from Sosúa beach. For cruise passengers, hotel guests and locals.',
     'nav.skip': 'Skip to content',
@@ -108,7 +120,6 @@ window.SITE_TRANSLATIONS = {
     'footer.operated': 'Operated by Puerto Plata Cruise Excursions.',
     'footer.place': 'Sosúa, Puerto Plata, Dominican Republic',
     'hero.title': 'Your own boat on the north coast',
-    'fleet.tag': 'The fleet',
     'fleet.title': 'Private catamarans and yachts',
     'fleet.lead': 'Six boats, each one just for your group for 4 hours. Tap one to see its photos, what is included and its price.',
     'boats.book': 'Book this boat',

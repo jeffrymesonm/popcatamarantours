@@ -32,22 +32,64 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   {{seo-head}}
+  <!-- The hero photo (the video's poster) is the largest thing above the fold: fetched alongside the CSS. -->
+  <link rel="preload" as="image" href="assets/img/hero-catamaran.webp" fetchpriority="high">
 </head>
 <body>
 {{include:sprite.html}}
 
+  <!-- ============ Preloader (only with JS; fades out once the hero photo or video is ready: preloader.js) ============ -->
+  <div class="preloader" aria-hidden="true" data-preloader>
+    <div class="preloader__inner">
+      <p class="preloader__label">
+        <span class="preloader__text" data-i18n="preloader.label">Pop Catamaran Tours · Barcos privados</span>
+        <span class="preloader__text preloader__text--fill" data-i18n="preloader.label">Pop Catamaran Tours · Barcos privados</span>
+      </p>
+      <div class="preloader__bar"><span class="preloader__progress" data-preloader-progress></span></div>
+    </div>
+  </div>
+
 {{include:header.html}}
 
   <main id="main" data-menu-inert>
-    <!-- ============ Hero (Task 5 gives it Albamar's look) ============ -->
-    <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
-      <h1 class="hero__title" id="hero-title" data-i18n="hero.title">Tu propio barco en la costa norte</h1>
+    <!-- ============ Hero ============
+         Still for now (hero--still): the <video> has only its poster. When the video arrives, add
+         data-src="assets/video/hero.mp4" and data-src-small="assets/video/hero-small.mp4" and drop hero--still:
+         hero-video.js loads it and scroll-effects.js plays it with the scroll, as in the Albamar template. -->
+    <div class="hero hero--still" id="top" data-hero>
+      <section class="hero__stage" aria-labelledby="hero-title">
+        <video class="hero__video" poster="assets/img/hero-catamaran.webp" muted playsinline preload="none"
+               aria-hidden="true" data-hero-video></video>
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="hero__blur" aria-hidden="true"></div>
+        <div class="hero__content container" data-hero-content>
+          <div class="hero__copy">
+            <h1 class="hero__title" id="hero-title" data-words data-words-trigger="hero" data-i18n="hero.title">Tu propio barco en la costa norte</h1>
+            <p class="hero__lead" data-words data-words-trigger="hero" data-i18n="hero.lead">El barco completo para tu grupo: 4 horas por la costa de Puerto Plata desde la playa de Sosúa. Llegues en crucero, en avión o ya vivas aquí.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#fleet" data-i18n="hero.fleet">Ver los barcos</a>
+              <a class="btn btn--secondary" href="#booking" data-i18n="hero.book">Reservar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ Statement: the words fill in as the title scrolls up (scroll-effects.js) ============ -->
+    <section class="statement" id="about" aria-labelledby="statement-title">
+      <div class="container statement__inner">
+        <h2 class="statement__title" id="statement-title" data-text-fill data-i18n="statement.title">El barco completo, solo para tu grupo.</h2>
+        <div class="statement__media media-frame">
+          <img class="media-frame__img" src="assets/img/statement.webp" width="1280" height="1101"
+               alt="Niña haciendo snorkel entre peces sargento, sobre arena blanca" data-i18n-alt="statement.alt"
+               loading="lazy" decoding="async" data-zoom>
+        </div>
+      </div>
     </section>
 
     <!-- ============ The fleet: six cards, each opening its boat sheet (src/partials/fleet.html) ============ -->
     <section class="fleet" id="fleet" aria-labelledby="fleet-title">
       <header class="section-head container">
-        <p class="tag" data-reveal="fade" data-i18n="fleet.tag">La flota</p>
         <h2 class="section-head__title" id="fleet-title" data-words data-i18n="fleet.title">Catamaranes y yates privados</h2>
         <p class="section-head__lead" data-words data-i18n="fleet.lead">Seis barcos, cada uno solo para tu grupo durante 4 horas. Toca uno para ver sus fotos, qué incluye y su precio.</p>
       </header>
@@ -58,5 +100,18 @@
   </main>
 
 {{include:footer.html}}
+
+  <!-- Order matters: translations before i18n; i18n before the scripts that read its strings; words before the
+       preloader (which triggers the hero words) and before scroll-effects (which fills the statement words). -->
+  <script src="assets/js/translations.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/words.js" defer></script>
+  <script src="assets/js/hero-video.js" defer></script>
+  <script src="assets/js/preloader.js" defer></script>
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/scroll-effects.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/whatsapp.js" defer></script>
+  <script src="assets/js/footer-year.js" defer></script>
 </body>
 </html>

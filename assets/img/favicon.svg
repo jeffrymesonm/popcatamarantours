@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Pop Catamaran Tours icon: a catamaran under sail, cream and gold on the site's dark ink. -->
+  <rect width="64" height="64" rx="14" fill="#1a1a1a"/>
+  <path d="M34 10v31h16z" fill="#faf8f5"/>
+  <path d="M31 17v24H18z" fill="#c9a96e"/>
+  <path d="M11 45h42l-3.5 6h-35z" fill="#faf8f5"/>
+</svg>

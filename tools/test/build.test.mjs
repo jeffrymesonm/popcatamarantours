@@ -295,6 +295,86 @@ test('llms.txt lists the six boats with price, extra person and deposit, and the
   assert.ok(text.includes(`${ORIGIN}/es/`), 'Spanish version listed');
 });
 
+test('hero ships as a still: hero--still, poster hero-catamaran, no video source', () => {
+  for (const file of MAIN_PAGES) {
+    const html = read(file);
+    assert.match(html, /<div class="hero hero--still" id="top" data-hero>/, file);
+    const video = html.match(/<video\b[^>]*data-hero-video[^>]*>/);
+    assert.ok(video, `${file}: hero video element`);
+    assert.match(video[0], /poster="(?:\.\.\/)?assets\/img\/hero-catamaran\.webp"/, file);
+    assert.doesNotMatch(video[0], /data-src/, file);
+  }
+});
+
+test('no page loads anything from another server', () => {
+  for (const file of result.files.filter((name) => name.endsWith('.html'))) {
+    const html = read(file);
+    const loads = [...html.matchAll(/<(?:link|script|img|video|source|iframe)\b[^>]*\s(?:src|href|poster|srcset)="([^"]*)"/g)]
+      .map((match) => match[1]);
+    const external = loads.filter((url) => /^(?:https?:)?\/\//.test(url));
+    // <link rel="canonical|alternate"> point at this site's own pages: not a load.
+    const foreign = external.filter((url) => !url.startsWith(`${ORIGIN}/`));
+    assert.deepEqual(foreign, [], file);
+    assert.ok(!html.includes('fonts.googleapis') && !html.includes('fonts.gstatic'), `${file}: no Google Fonts`);
+  }
+});
+
+test('both fonts are self-hosted and preloaded at the URL the stylesheet uses', () => {
+  const css = fs.readFileSync(path.join(ROOT, 'assets/css/styles.css'), 'utf8');
+  for (const family of ['Urbanist', 'Inter Tight']) {
+    assert.match(css, new RegExp(`@font-face\\s*{[^}]*font-family: "${family}"`), family);
+  }
+  for (const font of ['urbanist-latin.woff2', 'urbanist-latin-ext.woff2', 'inter-tight-latin.woff2', 'inter-tight-latin-ext.woff2']) {
+    assert.ok(css.includes(`url("../fonts/${font}")`), `${font} in the stylesheet`);
+    assert.ok(fs.statSync(path.join(ROOT, 'assets/fonts', font)).size > 5000, `${font} exists`);
+  }
+  for (const [file, prefix] of [['index.html', ''], ['es/index.html', '../']]) {
+    const html = read(file);
+    for (const font of ['urbanist-latin.woff2', 'inter-tight-latin.woff2']) {
+      assert.ok(html.includes(`<link rel="preload" href="${prefix}assets/fonts/${font}" as="font" type="font/woff2" crossorigin>`), `${file}: ${font}`);
+    }
+  }
+});
+
+test('no trace of the real-estate template', () => {
+  for (const file of [...result.files.filter((name) => name.endsWith('.html')), 'llms.txt']) {
+    const html = read(file);
+    assert.doesNotMatch(html, /Albamar|Mallorca|villa|inmobiliaria|real estate/i, file);
+    // Palma the city (Mallorca), not "techos de palma" (thatched roofs) in a photo description.
+    assert.doesNotMatch(html, /\bPalma\b/, file);
+    assert.ok(!html.includes('href="#"'), `${file}: no empty links`);
+  }
+});
+
+test('no frosted tag labels above the titles (the user asked for none on the whole site)', () => {
+  for (const file of result.files.filter((name) => name.endsWith('.html'))) {
+    assert.doesNotMatch(read(file), /class="tag"/, file);
+  }
+  const css = fs.readFileSync(path.join(ROOT, 'assets/css/styles.css'), 'utf8');
+  assert.doesNotMatch(css, /^\.tag\b/m, 'no .tag styles left');
+});
+
+test('every page links the site icons with paths that resolve from its folder', () => {
+  for (const file of sitePages()) {
+    const html = read(file);
+    const depth = file.split('/').length - 1;
+    const prefix = '../'.repeat(depth);
+    for (const icon of [`${prefix}favicon.ico`, `${prefix}assets/img/favicon-192.png`, `${prefix}assets/img/apple-touch-icon.png`]) {
+      assert.ok(html.includes(`href="${icon}"`), `${file}: ${icon}`);
+      assert.ok(fs.existsSync(path.join(ROOT, path.posix.normalize(path.posix.join(path.posix.dirname(file), icon)))), `${icon} exists`);
+    }
+  }
+});
+
+test('the statement and the hero photo exist at the sizes the markup says', () => {
+  const html = read('index.html');
+  const statement = html.match(/<img [^>]*src="assets\/img\/statement\.webp"[^>]*>/);
+  assert.ok(statement, 'statement photo');
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/img/statement.webp')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/img/hero-catamaran.webp')));
+  assert.ok(fs.existsSync(path.join(ROOT, 'assets/img/og-image.jpg')));
+});
+
 test('sitemap lists both versions of every page with alternates', () => {
   const xml = read('sitemap.xml');
   assert.ok(xml.startsWith('<?xml'), 'XML declaration first');

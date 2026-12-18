@@ -17,7 +17,9 @@
     })(document.documentElement);
   </script>
 
-  <link rel="stylesheet" href="../assets/css/styles.css?v=b897f923">
+  <link rel="preload" href="../assets/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=ca0ca806">
   <title data-i18n="meta.title">Catamaranes y yates privados en Sosúa, Puerto Plata</title>
   <meta name="description" content="Alquila un catamarán o un yate completo para tu grupo: 4 horas por la costa de Puerto Plata desde la playa de Sosúa. Para cruceristas, hoteles y residentes." data-i18n-content="meta.description">
   <meta property="og:type" content="website">
@@ -36,6 +38,7 @@
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="en_US">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TravelAgency","@id":"https://popcatamarantours.com/#org","name":"Pop Catamaran Tours","url":"https://popcatamarantours.com/","logo":"https://popcatamarantours.com/assets/img/favicon-192.png","image":"https://popcatamarantours.com/assets/img/og-image.jpg","telephone":"+1-829-627-7733","email":"popcruiseexcursions@gmail.com","priceRange":"US$900–US$1,300","address":{"@type":"PostalAddress","addressLocality":"Puerto Plata","addressRegion":"Puerto Plata","addressCountry":"DO"},"areaServed":[{"@type":"Place","name":"Sosúa"},{"@type":"Place","name":"Puerto Plata"},{"@type":"Place","name":"Cabarete"},{"@type":"Place","name":"Amber Cove Cruise Port"},{"@type":"Place","name":"Taíno Bay Cruise Port"}],"knowsLanguage":["es","en"],"contactPoint":{"@type":"ContactPoint","contactType":"reservations","telephone":"+1-829-627-7733","url":"https://wa.me/18296277733","availableLanguage":["es","en"]},"paymentAccepted":"PayPal, Zelle, Cash App","parentOrganization":{"@type":"Organization","name":"Puerto Plata Cruise Excursions","url":"https://popcruiseexcursions.com/"}},{"@type":"WebSite","@id":"https://popcatamarantours.com/#website","url":"https://popcatamarantours.com/","name":"Pop Catamaran Tours","inLanguage":["en","es"],"publisher":{"@id":"https://popcatamarantours.com/#org"}},{"@type":"WebPage","@id":"https://popcatamarantours.com/es/#webpage","url":"https://popcatamarantours.com/es/","name":"Catamaranes y yates privados en Sosúa, Puerto Plata","description":"Alquila un catamarán o un yate completo para tu grupo: 4 horas por la costa de Puerto Plata desde la playa de Sosúa. Para cruceristas, hoteles y residentes.","inLanguage":"es","isPartOf":{"@id":"https://popcatamarantours.com/#website"},"about":{"@id":"https://popcatamarantours.com/es/#fleet"},"mainEntity":{"@id":"https://popcatamarantours.com/es/#fleet"}},{"@type":"TouristTrip","@id":"https://popcatamarantours.com/es/#fleet","name":"Catamaranes y yates privados","description":"Seis barcos, cada uno solo para tu grupo durante 4 horas. Toca uno para ver sus fotos, qué incluye y su precio.","url":"https://popcatamarantours.com/es/#fleet","image":["https://popcatamarantours.com/assets/img/boat-fp43.webp","https://popcatamarantours.com/assets/img/boat-ocean-king.webp","https://popcatamarantours.com/assets/img/boat-libreterre.webp","https://popcatamarantours.com/assets/img/boat-cat-jacuzzi-6.webp","https://popcatamarantours.com/assets/img/boat-viking.webp","https://popcatamarantours.com/assets/img/boat-yacht-jacuzzi.webp"],"touristType":"Turistas, cruceristas y residentes","provider":{"@id":"https://popcatamarantours.com/#org"},"offers":[{"@type":"Offer","name":"Fountaine Pajot 43'","price":1100,"priceCurrency":"USD","url":"https://popcatamarantours.com/es/#boat-fp43-card","eligibleQuantity":{"@type":"QuantitativeValue","maxValue":15,"unitText":"people"}},{"@type":"Offer","name":"The Ocean King IV","price":1000,"priceCurrency":"USD","url":"https://popcatamarantours.com/es/#boat-ocean-king-card","eligibleQuantity":{"@type":"QuantitativeValue","maxValue":15,"unitText":"people"}},{"@type":"Offer","name":"Libreterre · Privilege 52'","price":1250,"priceCurrency":"USD","url":"https://popcatamarantours.com/es/#boat-libreterre-card","eligibleQuantity":{"@type":"QuantitativeValue","maxValue":20,"unitText":"people"}},{"@type":"Offer","name":"Catamarán con jacuzzi","price":1300,"priceCurrency":"USD","url":"https://popcatamarantours.com/es/#boat-cat-jacuzzi-card","eligibleQuantity":{"@type":"QuantitativeValue","maxValue":15,"unitText":"people"}},{"@type":"Offer","name":"Viking 48'","price":900,"priceCurrency":"USD","url":"https://popcatamarantours.com/es/#boat-viking-card","eligibleQuantity":{"@type":"QuantitativeValue","maxValue":15,"unitText":"people"}},{"@type":"Offer","name":"Yate con jacuzzi","price":950,"priceCurrency":"USD","url":"https://popcatamarantours.com/es/#boat-yacht-jacuzzi-card","eligibleQuantity":{"@type":"QuantitativeValue","maxValue":15,"unitText":"people"}}]}]}</script>
+  <link rel="preload" as="image" href="../assets/img/hero-catamaran.webp" fetchpriority="high">
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -64,6 +67,16 @@
       <circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
     </symbol>
   </svg>
+
+  <div class="preloader" aria-hidden="true" data-preloader>
+    <div class="preloader__inner">
+      <p class="preloader__label">
+        <span class="preloader__text" data-i18n="preloader.label">Pop Catamaran Tours · Barcos privados</span>
+        <span class="preloader__text preloader__text--fill" data-i18n="preloader.label">Pop Catamaran Tours · Barcos privados</span>
+      </p>
+      <div class="preloader__bar"><span class="preloader__progress" data-preloader-progress></span></div>
+    </div>
+  </div>
 
   <a class="skip-link" href="#main" data-i18n="nav.skip">Saltar al contenido</a>
 
@@ -119,13 +132,38 @@
   </header>
 
   <main id="main" data-menu-inert>
-    <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
-      <h1 class="hero__title" id="hero-title" data-i18n="hero.title">Tu propio barco en la costa norte</h1>
+    <div class="hero hero--still" id="top" data-hero>
+      <section class="hero__stage" aria-labelledby="hero-title">
+        <video class="hero__video" poster="../assets/img/hero-catamaran.webp" muted playsinline preload="none"
+               aria-hidden="true" data-hero-video></video>
+        <div class="hero__shade" aria-hidden="true"></div>
+        <div class="hero__blur" aria-hidden="true"></div>
+        <div class="hero__content container" data-hero-content>
+          <div class="hero__copy">
+            <h1 class="hero__title" id="hero-title" data-words data-words-trigger="hero" data-i18n="hero.title">Tu propio barco en la costa norte</h1>
+            <p class="hero__lead" data-words data-words-trigger="hero" data-i18n="hero.lead">El barco completo para tu grupo: 4 horas por la costa de Puerto Plata desde la playa de Sosúa. Llegues en crucero, en avión o ya vivas aquí.</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#fleet" data-i18n="hero.fleet">Ver los barcos</a>
+              <a class="btn btn--secondary" href="#booking" data-i18n="hero.book">Reservar</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="statement" id="about" aria-labelledby="statement-title">
+      <div class="container statement__inner">
+        <h2 class="statement__title" id="statement-title" data-text-fill data-i18n="statement.title">El barco completo, solo para tu grupo.</h2>
+        <div class="statement__media media-frame">
+          <img class="media-frame__img" src="../assets/img/statement.webp" width="1280" height="1101"
+               alt="Niña haciendo snorkel entre peces sargento, sobre arena blanca" data-i18n-alt="statement.alt"
+               loading="lazy" decoding="async" data-zoom>
+        </div>
+      </div>
     </section>
 
     <section class="fleet" id="fleet" aria-labelledby="fleet-title">
       <header class="section-head container">
-        <p class="tag" data-reveal="fade" data-i18n="fleet.tag">La flota</p>
         <h2 class="section-head__title" id="fleet-title" data-words data-i18n="fleet.title">Catamaranes y yates privados</h2>
         <p class="section-head__lead" data-words data-i18n="fleet.lead">Seis barcos, cada uno solo para tu grupo durante 4 horas. Toca uno para ver sus fotos, qué incluye y su precio.</p>
       </header>
@@ -549,5 +587,16 @@
       </div>
     </div>
   </footer>
+
+  <script src="../assets/js/translations.js?v=30449765" defer></script>
+  <script src="../assets/js/i18n.js?v=067aea47" defer></script>
+  <script src="../assets/js/words.js?v=427f3ba5" defer></script>
+  <script src="../assets/js/hero-video.js?v=d5e7db3f" defer></script>
+  <script src="../assets/js/preloader.js?v=7d2f7d70" defer></script>
+  <script src="../assets/js/menu.js?v=4cc95a98" defer></script>
+  <script src="../assets/js/scroll-effects.js?v=ffdaff1c" defer></script>
+  <script src="../assets/js/reveal.js?v=f956ab79" defer></script>
+  <script src="../assets/js/whatsapp.js?v=69a0e0a9" defer></script>
+  <script src="../assets/js/footer-year.js?v=d34a11d1" defer></script>
 </body>
 </html>

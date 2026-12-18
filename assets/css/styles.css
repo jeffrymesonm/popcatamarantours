@@ -1,9 +1,49 @@
 /*
- * styles.css — Luxury Real Estate template.
- * Order: tokens · base · shared pieces · preloader · nav + menu · hero · statement ·
- * properties · contact · footer · animation states · reduced motion.
+ * styles.css — Pop Catamaran Tours (the look of the "Albamar" template, templates/luxury-real-estate).
+ * Order: fonts · tokens · base · shared pieces · preloader · nav + menu · hero · statement ·
+ * fleet · booking · footer · animation states · reduced motion.
  * Breakpoints (min-width): 640 sm · 768 md · 1024 lg · 1280 xl · 1536 2xl.
  */
+
+/* ============ Fonts ============
+ * Self-hosted (SIL Open Font License, assets/fonts/OFL.txt): no page loads anything from another server.
+ * Both are variable fonts (one file per subset covers every weight), with Google's unicode-range values: a page
+ * in English or Spanish only downloads the latin files, which the head preloads. */
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/urbanist-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Urbanist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/urbanist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/inter-tight-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter Tight";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/inter-tight-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* ============ Tokens ============ */
 :root {
@@ -149,22 +189,6 @@ button {
   max-width: var(--max-w);
   margin-inline: auto;
   padding-inline: var(--gutter);
-}
-
-/* Small frosted label above titles ("Propiedades", hero tag). */
-.tag {
-  width: fit-content;
-  margin-bottom: 0.25rem;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid rgba(26, 26, 26, 0.08);
-  border-radius: var(--radius);
-  background: linear-gradient(to bottom right, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: var(--color-fg);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
 }
 
 .btn {
@@ -322,9 +346,11 @@ button {
   margin-top: 1.25rem;
 }
 
+/* "Pop Catamaran Tours" is longer than Albamar's one-word logo: it stays on one line, a size smaller on phones. */
 .site-nav__logo {
   color: var(--color-white);
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
+  white-space: nowrap;
   font-weight: 500;
   line-height: 1.75rem;
   transition: color 0.3s ease;
@@ -388,6 +414,8 @@ button {
 }
 
 .lang-switch__option {
+  display: inline-flex;
+  align-items: center;
   height: 100%;
   padding: 0 0.625rem;
   border-radius: 0.5rem;
@@ -401,7 +429,7 @@ button {
   color: var(--color-white);
 }
 
-.lang-switch__option[aria-pressed="true"] {
+.lang-switch__option[aria-current="page"] {
   background: var(--color-bg);
   color: var(--color-fg);
 }
@@ -469,8 +497,9 @@ button {
   transition-delay: calc(300ms + var(--i) * 50ms);
 }
 
+/* Phones: "Cómo funciona" is the longest label; it scales with the screen up to 3rem. */
 .menu__label {
-  font-size: 3rem;
+  font-size: clamp(2.25rem, 10vw, 3rem);
   line-height: 1;
   letter-spacing: -0.01em;
   transition: margin 0.3s ease;
@@ -499,6 +528,16 @@ button {
   position: relative;
   height: 300vh;
   margin-bottom: var(--section-space);
+}
+
+/* Until the hero has a video (data-src on the <video>), it is one screen with the poster as a still photo:
+   no 300vh scroll track and no sticky stage. Adding the video = add data-src/data-src-small, drop .hero--still. */
+.hero--still {
+  height: auto;
+}
+
+.hero--still .hero__stage {
+  position: relative;
 }
 
 .hero__stage {
@@ -599,8 +638,8 @@ button {
   aspect-ratio: 1 / 1;
 }
 
-/* ============ Properties ============ */
-.properties {
+/* ============ Fleet ============ */
+.fleet {
   display: flex;
   flex-direction: column;
   gap: 2rem;
@@ -627,39 +666,7 @@ button {
   text-wrap: balance;
 }
 
-.villas {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-.villa {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.villa__media {
-  aspect-ratio: 1 / 1;
-}
-
-.villa__body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.villa__name {
-  font-size: 1.25rem;
-  line-height: 1.25;
-}
-
-.villa__text {
-  font-size: 0.875rem;
-  line-height: 1.375;
-}
-
-/* ============ Contact ============ */
+/* ============ Booking (Albamar's contact card over a parallax photo) ============ */
 .contact {
   position: relative;
   min-height: 90vh;
@@ -816,34 +823,6 @@ button {
   color: rgba(255, 255, 255, 0.75);
 }
 
-.email-pill {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.375rem 1.25rem 0.375rem 0.375rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.15);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  color: var(--color-white);
-  font-size: 0.875rem;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: background-color 0.15s ease;
-}
-
-.email-pill:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
-
-.email-pill__avatar {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
 /* ============ Footer ============ */
 .site-footer {
   padding: var(--section-space) 0 2.5rem;
@@ -879,6 +858,13 @@ button {
 
 .footer-col a {
   transition: opacity 0.15s ease;
+}
+
+/* The email address is one long word: it may break anywhere rather than push the page sideways on phones. */
+.footer-col a,
+.footer-col p {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .footer-col a:hover {
@@ -952,6 +938,10 @@ button {
 
 /* ============ Breakpoints ============ */
 @media (min-width: 640px) {
+  .site-nav__logo {
+    font-size: 1.25rem;
+  }
+
   .site-nav__bar .lang-switch {
     display: flex;
   }
@@ -988,7 +978,7 @@ button {
   }
 
   .statement__inner,
-  .properties {
+  .fleet {
     gap: 2.5rem;
   }
 
@@ -1009,18 +999,6 @@ button {
   .section-head__lead {
     max-width: 70%;
     font-size: 1.125rem;
-  }
-
-  .villas {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .villa__name {
-    font-size: 1.5rem;
-  }
-
-  .villa__text {
-    font-size: 1rem;
   }
 
   .contact__wrap {
@@ -1064,10 +1042,6 @@ button {
   .hero__copy {
     width: 45%;
   }
-
-  .villa {
-    gap: 0.875rem;
-  }
 }
 
 @media (min-width: 1536px) {
@@ -1095,18 +1069,6 @@ button {
 
   .section-head__title {
     font-size: 3.75rem;
-  }
-
-  .villa {
-    gap: 1rem;
-  }
-
-  .villa__name {
-    font-size: 1.875rem;
-  }
-
-  .villa__text {
-    font-size: 1.125rem;
   }
 
   .contact-card__title {
