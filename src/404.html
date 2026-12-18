@@ -1,0 +1,131 @@
+<!doctype html>
+<!--
+  Source: src/404.html — the page GitHub Pages serves, with status 404, for any unknown URL of popcatamarantours.com.
+  tools/build.mjs copies it to /404.html as it is (no translation, no markers: one fixed page in English and
+  Spanish), strips this comment and adds the GENERATED banner. GitHub Pages serves it from whatever folder the
+  unknown URL names, so every src, href and url() must be root-absolute ("/…") or external (https:, mailto:);
+  a relative one stops the build. Self-contained: its styles are inline, in Albamar's colors and type.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Pop Catamaran Tours</title>
+  <meta name="theme-color" content="#1a1a1a">
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <style>
+    @font-face {
+      font-family: "Urbanist";
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("/assets/fonts/urbanist-latin.woff2") format("woff2");
+    }
+
+    @font-face {
+      font-family: "Inter Tight";
+      font-weight: 400 700;
+      font-display: swap;
+      src: url("/assets/fonts/inter-tight-latin.woff2") format("woff2");
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      place-items: center;
+      padding: 2rem 1.5rem;
+      background: #faf8f5;
+      color: #1a1a1a;
+      font-family: "Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      max-width: 34rem;
+      text-align: center;
+    }
+
+    .logo {
+      color: inherit;
+      font-size: 1.125rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .kicker {
+      margin: 1.5rem 0 0;
+      color: #8a6a2f;
+      font-size: 0.875rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Urbanist", "Inter Tight", sans-serif;
+      font-size: clamp(2.5rem, 8vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    p { margin: 0; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      height: 3rem;
+      margin-top: 0.5rem;
+      padding: 0 1.5rem;
+      border-radius: 0.75rem;
+      background: #1a1a1a;
+      color: #faf8f5;
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+
+    .other {
+      margin-top: 0.5rem;
+      font-size: 0.9375rem;
+      opacity: 0.8;
+    }
+
+    .other a,
+    .contact a {
+      color: inherit;
+    }
+
+    .contact {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(26, 26, 26, 0.15);
+      font-size: 0.875rem;
+      opacity: 0.75;
+    }
+
+    :focus-visible {
+      outline: 2px solid #c9a96e;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="logo" href="/">Pop Catamaran Tours</a>
+    <p class="kicker">Error 404</p>
+    <h1>Page not found</h1>
+    <p>This page doesn’t exist or has moved. All six boats are on the home page.</p>
+    <a class="btn" href="/">See the boats</a>
+    <p class="other" lang="es">Página no encontrada. <a href="/es/">Ver los barcos en español</a></p>
+    <p class="contact">Questions or bookings? WhatsApp <a href="https://wa.me/18296277733" target="_blank" rel="noopener">+1 (829) 627-7733</a> or email <a href="mailto:popcruiseexcursions@gmail.com">popcruiseexcursions@gmail.com</a></p>
+  </main>
+</body>
+</html>

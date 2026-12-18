@@ -584,6 +584,104 @@ test('scripts load in order: translations, i18n, prices, booking-core, whatsapp,
   }
 });
 
+/** The legal pages: each version with its language, URL path, the paths of both versions and its H1. */
+const LEGAL_PAGES = [
+  { file: 'privacy/index.html', lang: 'en', en: '/privacy/', es: '/es/privacidad/', h1: 'Privacy policy' },
+  { file: 'es/privacidad/index.html', lang: 'es', en: '/privacy/', es: '/es/privacidad/', h1: 'Política de privacidad' },
+  { file: 'booking-terms/index.html', lang: 'en', en: '/booking-terms/', es: '/es/terminos-de-reserva/', h1: 'Booking terms' },
+  { file: 'es/terminos-de-reserva/index.html', lang: 'es', en: '/booking-terms/', es: '/es/terminos-de-reserva/', h1: 'Términos de reserva' }
+];
+
+test('builds the legal pages in English and Spanish', () => {
+  for (const page of LEGAL_PAGES) {
+    assert.ok(result.files.includes(page.file), `${page.file} built`);
+    const html = read(page.file);
+    assert.ok(html.includes(`<html lang="${page.lang}">`), page.file);
+    assert.match(html, new RegExp(`<h1[^>]*>${page.h1}</h1>`), `${page.file}: h1`);
+    assert.ok(html.includes(`<link rel="canonical" href="${ORIGIN}${page.lang === 'en' ? page.en : page.es}">`), `${page.file}: canonical`);
+    assert.ok(html.includes(`hreflang="x-default" href="${ORIGIN}${page.en}"`), `${page.file}: x-default`);
+  }
+});
+
+test('legal pages: JSON-LD is the business, the site, the page and its breadcrumbs only', () => {
+  for (const page of LEGAL_PAGES) {
+    const graph = graphOf(read(page.file));
+    assert.deepEqual(graph.map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', 'BreadcrumbList'], page.file);
+    const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList');
+    assert.equal(crumbs.itemListElement[1].name, page.h1, page.file);
+  }
+});
+
+test('legal pages: the language switch goes to the other version', () => {
+  assert.match(read('privacy/index.html'), /<a [^>]*href="\.\.\/es\/privacidad\/" hreflang="es"/);
+  assert.match(read('es/privacidad/index.html'), /<a [^>]*href="\.\.\/\.\.\/privacy\/" hreflang="en"/);
+  assert.match(read('booking-terms/index.html'), /<a [^>]*href="\.\.\/es\/terminos-de-reserva\/" hreflang="es"/);
+  assert.match(read('es/terminos-de-reserva/index.html'), /<a [^>]*href="\.\.\/\.\.\/booking-terms\/" hreflang="en"/);
+});
+
+test('sitemap and llms.txt list the legal pages', () => {
+  const xml = read('sitemap.xml');
+  const llms = read('llms.txt');
+  for (const page of LEGAL_PAGES) assert.ok(xml.includes(`<loc>${ORIGIN}${page.lang === 'en' ? page.en : page.es}</loc>`), page.file);
+  assert.ok(llms.includes(`(${ORIGIN}/privacy/)`), 'llms: privacy');
+  assert.ok(llms.includes(`(${ORIGIN}/booking-terms/)`), 'llms: booking terms');
+});
+
+test('every footer links the legal pages in its language', () => {
+  const expected = {
+    'index.html': ['privacy/', 'booking-terms/'],
+    'es/index.html': ['privacidad/', 'terminos-de-reserva/'],
+    'privacy/index.html': ['./', '../booking-terms/'],
+    'es/privacidad/index.html': ['./', '../terminos-de-reserva/']
+  };
+  for (const [file, links] of Object.entries(expected)) {
+    const footer = read(file).split('<footer')[1];
+    for (const link of links) assert.ok(footer.includes(`href="${link}"`), `${file}: footer links ${link}`);
+  }
+});
+
+test('404.html: generated, noindex, root-absolute links, both home pages and both contact channels', () => {
+  const html = read('404.html');
+  assert.ok(html.split('\n')[1].includes('GENERATED'), 'banner');
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.ok(html.includes('href="/"') && html.includes('href="/es/"'), 'both home pages');
+  assert.ok(html.includes('https://wa.me/18296277733') && html.includes('mailto:popcruiseexcursions@gmail.com'), 'contact');
+  const urls = [...html.matchAll(/\s(?:src|href)="([^"]*)"/g)].map((match) => match[1]);
+  assert.deepEqual(urls.filter((url) => !/^(?:\/(?!\/)|https:\/\/|mailto:)/.test(url)), [], 'root-absolute');
+  assert.ok(!result.files.includes('404.html') || !read('sitemap.xml').includes('404'), 'not in the sitemap');
+});
+
+test('a relative URL in the 404 template stops the build (the page is served at any depth)', async () => {
+  const root = copySources();
+  editSource(root, 'src/404.html', (text) => text.replace('href="/es/"', 'href="es/"'));
+  const failed = await build({ root, outDir: makeTempDir() });
+  assert.ok(failed.errors.some((error) => error.includes('root-absolute')), failed.errors.join('\n'));
+});
+
+test('booking terms: availability first, deposit per boat, the cancellation policy, no online payment', () => {
+  // Amounts stay in the price tables only: the terms point to each boat's sheet for its deposit.
+  const en = read('booking-terms/index.html').replace(/&nbsp;/g, ' ').replace(/\u00a0/g, ' ');
+  for (const fact of ['availability', 'fixed deposit', 'each boat’s sheet', '10 or more days', '100%', '50%', '90%',
+    'PayPal, Zelle or Cash App', 'Nothing is paid on the website', 'whole boat']) {
+    assert.ok(en.includes(fact), `EN terms: ${fact}`);
+  }
+  const es = read('es/terminos-de-reserva/index.html').replace(/&nbsp;/g, ' ').replace(/\u00a0/g, ' ');
+  for (const fact of ['disponibilidad', 'depósito fijo', 'ficha de cada barco', '10 días o más', '100%', '50%', '90%',
+    'En este sitio no se paga nada']) {
+    assert.ok(es.includes(fact), `ES terms: ${fact}`);
+  }
+  const text = en.split('<div class="legal">')[1].split('</main>')[0];
+  assert.doesNotMatch(text, /US\$\d/, 'no amounts in the terms text (they live in the price tables)');
+  assert.doesNotMatch(en, /weather|zipline|combo|buggy/i, 'boats only, no weather rule');
+});
+
+test('under the booking buttons, booking accepts the terms and the privacy policy (both languages)', () => {
+  const en = bookingForm(read('index.html'));
+  assert.match(en, /<p class="booking-form__legal">[\s\S]*href="booking-terms\/"[\s\S]*href="privacy\/"/);
+  const es = bookingForm(read('es/index.html'));
+  assert.match(es, /<p class="booking-form__legal">[\s\S]*href="terminos-de-reserva\/"[\s\S]*href="privacidad\/"/);
+});
+
 test('sitemap lists both versions of every page with alternates', () => {
   const xml = read('sitemap.xml');
   assert.ok(xml.startsWith('<?xml'), 'XML declaration first');

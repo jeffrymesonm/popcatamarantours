@@ -1681,6 +1681,76 @@ html:not(.js) .faq__icon {
   background: rgba(255, 255, 255, 0.25);
 }
 
+.booking-form__legal {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8125rem;
+}
+
+.booking-form__legal a,
+.legal a,
+.site-footer__legal a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ============ Legal pages (privacy policy, booking terms) ============ */
+/* Dark title band (Albamar's hero backdrop color): the white top bar reads as over the home photo, and the
+   ink-black "Book" and menu buttons still stand out. */
+.page-hero {
+  padding: 8.5rem 0 3rem;
+  background: #3a3330;
+  color: var(--color-bg);
+}
+
+.crumbs__list {
+  display: flex;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+
+.crumbs__list li + li::before {
+  content: "/";
+  margin-right: 0.5rem;
+}
+
+.page-hero__title {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.legal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  max-width: 46rem;
+  padding-block: 3rem 1rem;
+}
+
+.legal h2 {
+  margin-top: 1.5rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.legal p {
+  line-height: 1.6;
+}
+
+.legal__lead {
+  font-size: 1.0625rem;
+}
+
+.legal__updated {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  opacity: 0.6;
+}
+
 /* ============ Footer ============ */
 .site-footer {
   padding: var(--section-space) 0 2.5rem;

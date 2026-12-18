@@ -579,13 +579,10 @@ export async function build({ root, outDir = root }) {
     }
   }
 
-  // Until src/404.html exists (it arrives with the legal pages), the build simply has no 404 page.
-  if (fs.existsSync(path.join(root, NOT_FOUND_TEMPLATE))) {
-    try {
-      outputs.set(NOT_FOUND_FILE, renderNotFound(readSource(NOT_FOUND_TEMPLATE), errors, warnings));
-    } catch (error) {
-      errors.push(`${NOT_FOUND_TEMPLATE}: ${error.message}`);
-    }
+  try {
+    outputs.set(NOT_FOUND_FILE, renderNotFound(readSource(NOT_FOUND_TEMPLATE), errors, warnings));
+  } catch (error) {
+    errors.push(`${NOT_FOUND_TEMPLATE}: ${error.message}`);
   }
 
   const sitemap = sitemapXml({ origin: site.origin, pages: config.PAGES, defaultLang: config.DEFAULT_LANG });

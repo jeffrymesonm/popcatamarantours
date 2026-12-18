@@ -1,0 +1,90 @@
+<!doctype html>
+<!--
+  Source: src/privacy.html is the template of the privacy policy, built by tools/build.mjs into
+  /privacy/ (English) and /es/privacidad/ (Spanish). Never edit the generated files: change this
+  template, then run "node tools/build.mjs". Spanish copy lives here; English in src/i18n/legal.js (privacy.* and legal.*).
+  Keep it true: if the site ever loads something from another server or keeps something new in the browser
+  (analytics, a map, a payment script), update "Lo que guarda tu navegador" and the date, in both languages.
+-->
+<html lang="es">
+<head>
+  <!-- Template only (removed by the build): keeps this source file out of search results if /src/ is ever crawled. -->
+  <meta name="robots" content="noindex" data-template-only>
+{{include:head.html}}
+  <title data-i18n="privacy.meta.title">Política de privacidad | Pop Catamaran Tours</title>
+  <meta name="description" content="Qué datos pide el formulario de reserva de Pop Catamaran Tours, a dónde van y cómo pedir que los borremos." data-i18n-content="privacy.meta.description">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pop Catamaran Tours">
+  <meta property="og:title" content="Política de privacidad | Pop Catamaran Tours" data-i18n-content="privacy.meta.title">
+  <meta property="og:description" content="Qué datos pide el formulario de reserva de Pop Catamaran Tours, a dónde van y cómo pedir que los borremos." data-i18n-content="privacy.meta.description">
+  <meta property="og:image" content="https://popcatamarantours.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {{seo-head}}
+</head>
+<body>
+{{include:sprite.html}}
+
+{{include:header.html}}
+
+  <main id="main" data-menu-inert>
+    <!-- ============ Title band: dark, so the white top bar stays readable ============ -->
+    <section class="page-hero" id="top" aria-labelledby="privacy-title">
+      <div class="container">
+        <nav class="crumbs" aria-label="Ruta de navegación" data-i18n-aria-label="legal.crumbs">
+          <ol class="crumbs__list">
+            <li><a href="{{home}}" data-i18n="legal.home">Inicio</a></li>
+            <li aria-current="page" data-i18n="privacy.h1">Política de privacidad</li>
+          </ol>
+        </nav>
+        <h1 class="page-hero__title" id="privacy-title" data-i18n="privacy.h1">Política de privacidad</h1>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="legal">
+        <p class="legal__lead"><span data-i18n="privacy.intro">Pop Catamaran Tours alquila catamaranes y yates privados que salen de la playa de Sosúa, en Puerto Plata (República Dominicana), y lo opera Puerto Plata Cruise Excursions. Esta página explica qué datos tuyos usamos al reservar, para qué y con quién se comparten. Si tienes preguntas, escríbenos por WhatsApp al</span>
+          <a href="https://wa.me/18296277733" target="_blank" rel="noopener" data-wa-link>+1 (829) 627-7733</a>
+          <span data-i18n="legal.orEmail">o por correo a</span>
+          <a href="mailto:popcruiseexcursions@gmail.com">popcruiseexcursions@gmail.com</a>.</p>
+
+          <h2 data-i18n="privacy.data.title">Qué datos pedimos</h2>
+          <p data-i18n="privacy.data.text">El formulario de reserva pide el barco, la fecha, cuántas personas son, desde dónde vienes (con el nombre de tu crucero, el puerto y la hora de embarque, o tu hotel o zona, cuando corresponde), si necesitas transporte, tu nombre y, si quieres, la ocasión. Solo pedimos lo necesario para organizar tu paseo.</p>
+
+          <h2 data-i18n="privacy.channels.title">Cómo nos llega tu reserva</h2>
+          <p data-i18n="privacy.channels.text">El formulario no envía nada por sí solo. Al pulsar “Reservar por WhatsApp” se abre WhatsApp con tu reserva ya escrita, y tú decides enviarla; al pulsar “Reservar por correo” se abre tu aplicación de correo con un mensaje para popcruiseexcursions@gmail.com. Tu reserva queda entonces en nuestra conversación de WhatsApp (un servicio de Meta) o en nuestro correo (Gmail, un servicio de Google), que tratan los mensajes según sus propias políticas de privacidad.</p>
+
+          <h2 data-i18n="privacy.use.title">Para qué los usamos</h2>
+          <p data-i18n="privacy.use.text">Usamos tus datos solo para confirmar la disponibilidad del barco, acordar contigo la hora y el punto de encuentro, organizar el transporte si lo pides y gestionar tu depósito, el pago del resto y cualquier cancelación o reembolso. No los vendemos ni los usamos para publicidad.</p>
+
+          <h2 data-i18n="privacy.payments.title">Pagos</h2>
+          <p data-i18n="privacy.payments.text">Los depósitos se pagan por PayPal, Zelle o Cash App, y el resto en persona el día del paseo. En este sitio no se paga nada. Cada servicio de pago trata tus datos según su propia política de privacidad; nosotros no vemos ni guardamos los datos de tu tarjeta.</p>
+
+          <h2 data-i18n="privacy.browser.title">Lo que guarda tu navegador</h2>
+          <p data-i18n="privacy.browser.text">El sitio no usa cookies, ni herramientas de análisis, ni publicidad, y no carga nada de otros servidores: las fuentes y las imágenes se sirven desde el propio sitio. Si eliges un idioma, tu navegador lo recuerda (almacenamiento local) para mostrarte el sitio en ese idioma la próxima vez; puedes borrarlo desde la configuración de tu navegador.</p>
+
+          <h2 data-i18n="privacy.hosting.title">Alojamiento del sitio</h2>
+          <p data-i18n="privacy.hosting.text">El sitio está alojado en GitHub Pages (GitHub, Inc., Estados Unidos). Como cualquier servidor web, GitHub registra datos técnicos de cada visita, como la dirección IP, para mantener el servicio seguro.</p>
+
+          <h2 data-i18n="privacy.retention.title">Cuánto tiempo</h2>
+          <p data-i18n="privacy.retention.text">Guardamos tus mensajes de reserva el tiempo necesario para atender tu paseo y cumplir nuestras obligaciones contables y legales.</p>
+
+          <h2 data-i18n="privacy.rights.title">Tus derechos</h2>
+          <p data-i18n="privacy.rights.text">Puedes pedirnos ver, corregir o borrar tus datos escribiéndonos por WhatsApp o por correo. Te responderemos lo antes posible, conforme a la ley aplicable (en la República Dominicana, la Ley 172-13 de protección de datos personales; si nos visitas desde la Unión Europea, el Reglamento General de Protección de Datos).</p>
+          <p class="legal__updated" data-i18n="privacy.updated">Última actualización: 18 de diciembre de 2026.</p>
+      </div>
+    </div>
+  </main>
+
+{{include:footer.html}}
+
+  <!-- Order matters: translations before i18n; i18n before the scripts that read its strings. -->
+  <script src="assets/js/translations.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/whatsapp.js" defer></script>
+  <script src="assets/js/footer-year.js" defer></script>
+</body>
+</html>

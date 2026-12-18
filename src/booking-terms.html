@@ -1,0 +1,85 @@
+<!doctype html>
+<!--
+  Source: src/booking-terms.html is the template of the booking terms, built by tools/build.mjs into
+  /booking-terms/ (English) and /es/terminos-de-reserva/ (Spanish). Never edit the generated files: change this
+  template, then run "node tools/build.mjs". Spanish copy lives here; English in src/i18n/legal.js (terms.* and legal.*).
+  Facts only from Pop Cruise's terms for boats: availability first, the fixed deposit of each boat (amounts stay in
+  the price tables, never here), the rest on the day, the transport rules and the cancellation policy unchanged.
+-->
+<html lang="es">
+<head>
+  <!-- Template only (removed by the build): keeps this source file out of search results if /src/ is ever crawled. -->
+  <meta name="robots" content="noindex" data-template-only>
+{{include:head.html}}
+  <title data-i18n="terms.meta.title">Términos de reserva | Pop Catamaran Tours</title>
+  <meta name="description" content="Cómo se reserva un barco de Pop Catamaran Tours: disponibilidad, precios por barco, transporte, depósito y cancelación." data-i18n-content="terms.meta.description">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pop Catamaran Tours">
+  <meta property="og:title" content="Términos de reserva | Pop Catamaran Tours" data-i18n-content="terms.meta.title">
+  <meta property="og:description" content="Cómo se reserva un barco de Pop Catamaran Tours: disponibilidad, precios por barco, transporte, depósito y cancelación." data-i18n-content="terms.meta.description">
+  <meta property="og:image" content="https://popcatamarantours.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {{seo-head}}
+</head>
+<body>
+{{include:sprite.html}}
+
+{{include:header.html}}
+
+  <main id="main" data-menu-inert>
+    <!-- ============ Title band: dark, so the white top bar stays readable ============ -->
+    <section class="page-hero" id="top" aria-labelledby="terms-title">
+      <div class="container">
+        <nav class="crumbs" aria-label="Ruta de navegación" data-i18n-aria-label="legal.crumbs">
+          <ol class="crumbs__list">
+            <li><a href="{{home}}" data-i18n="legal.home">Inicio</a></li>
+            <li aria-current="page" data-i18n="terms.h1">Términos de reserva</li>
+          </ol>
+        </nav>
+        <h1 class="page-hero__title" id="terms-title" data-i18n="terms.h1">Términos de reserva</h1>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="legal">
+        <p class="legal__lead"><span data-i18n="terms.intro">Estas son las condiciones de las reservas con Pop Catamaran Tours, operado por Puerto Plata Cruise Excursions. Si algo no está claro, escríbenos por WhatsApp al</span>
+          <a href="https://wa.me/18296277733" target="_blank" rel="noopener" data-wa-link>+1 (829) 627-7733</a>
+          <span data-i18n="legal.orEmail">o por correo a</span>
+          <a href="mailto:popcruiseexcursions@gmail.com">popcruiseexcursions@gmail.com</a>
+          <span data-i18n="terms.introEnd">antes de pagar</span>.</p>
+
+          <h2 data-i18n="terms.book.title">Cómo reservar</h2>
+          <p data-i18n="terms.book.text">Elige el barco y envíanos la reserva por WhatsApp o por correo desde el formulario. Cada barco depende de su disponibilidad: primero te confirmamos que está libre en tu fecha y acordamos contigo la hora de salida; solo entonces pagas el depósito.</p>
+
+          <h2 data-i18n="terms.prices.title">Precios</h2>
+          <p data-i18n="terms.prices.text">Los precios están en dólares estadounidenses (US$) y son por el barco completo, no por persona, para un paseo de 4 horas desde la playa de Sosúa. Cada barco tiene un precio fijo hasta 15 personas (20 en el Libreterre) y cada persona adicional paga un extra; ambos están en la ficha de cada barco. El precio que muestra el formulario es una estimación hasta que te confirmemos la reserva.</p>
+
+          <h2 data-i18n="terms.transport.title">Transporte</h2>
+          <p data-i18n="terms.transport.text">El transporte no está incluido en el precio del barco. Si llegas en crucero, puedes agregar el transporte ida y vuelta entre el puerto (Amber Cove o Taíno Bay) y la playa de Sosúa, con un precio según el tamaño del grupo; para grupos de más de 45 personas te lo cotizamos. Desde hoteles y aeropuertos, el transporte se cotiza por WhatsApp.</p>
+
+          <h2 data-i18n="terms.payment.title">Depósito y pago</h2>
+          <p data-i18n="terms.payment.text">La reserva se asegura con un depósito fijo, que está en la ficha de cada barco. Se paga por PayPal, Zelle o Cash App después de que te confirmemos la disponibilidad, y el resto en persona el día del paseo. En este sitio no se paga nada.</p>
+
+          <h2 data-i18n="terms.cancel.title">Cancelación y reembolsos</h2>
+          <p data-i18n="terms.cancel.text">Si cancelas con 10 días o más de anticipación, te devolvemos el 100% de lo pagado; con menos de 10 días, el 50%. Si tu crucero no llega a Puerto Plata, te devolvemos el 90%. Para cancelar, escríbenos por WhatsApp o por correo.</p>
+
+          <h2 data-i18n="terms.timing.title">Horario</h2>
+          <p data-i18n="terms.timing.text">La hora de salida se acuerda contigo al confirmar la disponibilidad. Si vienes en crucero, dinos el nombre de tu barco y la hora de embarque: organizamos el paseo para que vuelvas al puerto a tiempo.</p>
+          <p class="legal__updated" data-i18n="terms.updated">Última actualización: 18 de diciembre de 2026.</p>
+      </div>
+    </div>
+  </main>
+
+{{include:footer.html}}
+
+  <!-- Order matters: translations before i18n; i18n before the scripts that read its strings. -->
+  <script src="assets/js/translations.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/whatsapp.js" defer></script>
+  <script src="assets/js/footer-year.js" defer></script>
+</body>
+</html>

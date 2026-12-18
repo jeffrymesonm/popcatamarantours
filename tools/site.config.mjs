@@ -45,11 +45,25 @@ export const DEFAULT_LANG = 'en';
 export const AUDIENCE = { en: 'Tourists, cruise passengers and residents', es: 'Turistas, cruceristas y residentes' };
 
 /** Dictionary scripts, in load order (translations.js first: it creates window.SITE_TRANSLATIONS). */
-export const DICTIONARY_FILES = ['assets/js/translations.js'];
+export const DICTIONARY_FILES = ['assets/js/translations.js', 'src/i18n/legal.js'];
 
 /** Pages and their language versions (URL paths end in "/"; the file is <path>index.html). */
 export const PAGES = [
-  { id: 'home', template: 'src/index.html', versions: { en: '/', es: '/es/' } }
+  { id: 'home', template: 'src/index.html', versions: { en: '/', es: '/es/' } },
+  {
+    id: 'privacy',
+    template: 'src/privacy.html',
+    legal: true,
+    textKey: 'privacy',
+    versions: { en: '/privacy/', es: '/es/privacidad/' }
+  },
+  {
+    id: 'booking-terms',
+    template: 'src/booking-terms.html',
+    legal: true,
+    textKey: 'terms',
+    versions: { en: '/booking-terms/', es: '/es/terminos-de-reserva/' }
+  }
 ];
 
 /** The boats in page order: id (price table "boat-<id>", card "boat-<id>-card") and the photo the JSON-LD names. */

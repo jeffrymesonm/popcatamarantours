@@ -110,6 +110,12 @@ window.SITE_TRANSLATIONS = {
     'booking.error.hotel': 'Enter your hotel or the area where you are staying.',
     'booking.error.name': 'Enter your name.',
     // Template keys.
+    'footer.privacy': 'Privacy',
+    'footer.terms': 'Booking terms',
+    'booking.legal.prefix': 'Booking means you accept the',
+    'booking.legal.terms': 'booking terms',
+    'booking.legal.middle': 'and the',
+    'booking.legal.privacy': 'privacy policy',
     'booking.title': 'Book your boat',
     'booking.lead': 'Fill in the details and send us the booking on WhatsApp or by email: we write it for you. First we confirm the boat is free on your date and agree the time.',
     'booking.boat': 'Boat',
