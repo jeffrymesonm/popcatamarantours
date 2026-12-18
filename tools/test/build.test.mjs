@@ -375,6 +375,102 @@ test('the statement and the hero photo exist at the sizes the markup says', () =
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/img/og-image.jpg')));
 });
 
+/**
+ * Pixel size of a WebP file, from its header (lossy VP8, lossless VP8L or extended VP8X).
+ * @param {string} file - Absolute path.
+ * @returns {{width: number, height: number}|null} Size, or null when the file is not a WebP.
+ */
+function webpSize(file) {
+  const bytes = fs.readFileSync(file);
+  if (bytes.toString('ascii', 0, 4) !== 'RIFF' || bytes.toString('ascii', 8, 12) !== 'WEBP') return null;
+  const chunk = bytes.toString('ascii', 12, 16);
+  if (chunk === 'VP8 ') return { width: bytes.readUInt16LE(26) & 0x3fff, height: bytes.readUInt16LE(28) & 0x3fff };
+  if (chunk === 'VP8L') {
+    const bits = bytes.readUInt32LE(21);
+    return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+  }
+  if (chunk === 'VP8X') return { width: bytes.readUIntLE(24, 3) + 1, height: bytes.readUIntLE(27, 3) + 1 };
+  return null;
+}
+
+/**
+ * The fleet cards of a page, one markup piece per card (from its <li> to the next card or the end of the grid).
+ * @param {string} html - Page markup.
+ * @returns {string[]} Card markup pieces, in page order.
+ */
+function fleetCards(html) {
+  const grid = html.split('<ul class="fleet__grid">')[1].split('</ul>')[0];
+  return grid.split(/(?=<li class="boat-card")/).slice(1);
+}
+
+test('fleet: six cards in order, catamarans first, each opening its sheet', () => {
+  for (const file of MAIN_PAGES) {
+    const cards = fleetCards(read(file));
+    assert.deepEqual(cards.map((card) => card.match(/id="boat-([\w-]+)-card"/)[1]), BOAT_IDS, file);
+    cards.forEach((card, index) => {
+      const id = BOAT_IDS[index];
+      assert.match(card, new RegExp(`<button class="boat-card__open" type="button" aria-haspopup="dialog" aria-controls="boat-${id}"`), `${file}: ${id}`);
+      const type = index < 4 ? (file === 'index.html' ? 'Catamaran' : 'Catamarán') : (file === 'index.html' ? 'Yacht' : 'Yate');
+      assert.ok(card.includes(`>${type}</span>`), `${file}: ${id} is a ${type}`);
+    });
+  }
+});
+
+test('each sheet: its table with the right deposit, includes, gallery and Book this boat', () => {
+  const deposits = [400, 400, 550, 700, 400, 400];
+  for (const file of MAIN_PAGES) {
+    const html = read(file);
+    BOAT_IDS.forEach((id, index) => {
+      const sheet = html.match(new RegExp(`<dialog class="boat-sheet" id="boat-${id}"[\\s\\S]*?</dialog>`));
+      assert.ok(sheet, `${file}: sheet ${id}`);
+      assert.ok(sheet[0].includes(`data-prices="boat-${id}" data-tour="boats" data-pricing="charter" data-deposit="${deposits[index]}"`), `${file}: ${id} deposit`);
+      assert.match(sheet[0], /<ul class="includes"/, `${file}: ${id} includes`);
+      assert.ok((sheet[0].match(/data-photo="\d+"/g) || []).length >= 4, `${file}: ${id} gallery`);
+      assert.ok((sheet[0].match(/data-photo-thumb="\d+"/g) || []).length >= 4, `${file}: ${id} thumbnails`);
+      assert.match(sheet[0], new RegExp(`<a class="btn btn--primary" href="#booking" data-book-boat="${id}"`), `${file}: ${id} book button`);
+      assert.match(sheet[0], /data-boat-close/, `${file}: ${id} close button`);
+    });
+    assert.ok(html.includes('<script src="') && /assets\/js\/fleet\.js\?v=/.test(html), `${file}: fleet.js`);
+  }
+  assert.ok(read('index.html').includes('data-book-boat="libreterre" data-i18n="boats.book">Book this boat</a>'));
+});
+
+test('year-end offer: crossed-out regular prices before the from labels, and the badge only on those cards', () => {
+  const was = ['US$1,200', 'US$1,100', 'US$1,350', 'US$1,400', 'US$1,000', 'US$1,050'];
+  for (const file of MAIN_PAGES) {
+    const html = read(file);
+    BOAT_IDS.forEach((id, index) => {
+      assert.ok(html.includes(`<s class="price-was">${was[index]}</s> <strong data-price-from="boat-${id}">${BOAT_PRICES[index]}</strong>`), `${file}: ${id}`);
+    });
+    assert.ok(html.includes('<s class="price-was">US$1,000</s> <strong data-price-from="boats">US$900</strong>'), `${file}: fleet from`);
+    for (const card of fleetCards(html)) {
+      const id = card.match(/id="boat-([\w-]+)-card"/)[1];
+      const onOffer = card.includes('class="price-was"');
+      assert.equal(card.includes('class="offer-badge"'), onOffer, `${file}: ${id} badge`);
+    }
+  }
+  assert.ok(read('index.html').includes('data-i18n="price.offer">Year-end offer</p>'));
+  assert.ok(read('es/index.html').includes('data-i18n="price.offer">Oferta de fin de año</p>'));
+});
+
+test('every local image exists, with the width and height its markup says', () => {
+  for (const file of MAIN_PAGES) {
+    const html = read(file);
+    const prefix = file.includes('/') ? '../' : '';
+    for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+      const src = tag.match(/\ssrc="([^"]+)"/)[1];
+      assert.ok(src.startsWith(`${prefix}assets/img/`), `${file}: ${src} is local`);
+      const target = path.join(ROOT, src.slice(prefix.length));
+      assert.ok(fs.existsSync(target), `${file}: ${src} exists`);
+      const size = webpSize(target);
+      if (!size) continue;
+      const width = Number((tag.match(/\swidth="(\d+)"/) || [])[1]);
+      const height = Number((tag.match(/\sheight="(\d+)"/) || [])[1]);
+      assert.deepEqual({ width, height }, size, `${file}: ${src} size`);
+    }
+  }
+});
+
 test('sitemap lists both versions of every page with alternates', () => {
   const xml = read('sitemap.xml');
   assert.ok(xml.startsWith('<?xml'), 'XML declaration first');

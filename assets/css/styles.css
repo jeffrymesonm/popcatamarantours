@@ -98,9 +98,17 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* While English loads the Spanish copy stays hidden, so it never flashes. */
-.i18n-pending body {
-  visibility: hidden;
+/* Read by screen readers only (table captions). */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* While the menu is open the page behind it must not scroll. */
@@ -538,6 +546,12 @@ button {
 
 .hero--still .hero__stage {
   position: relative;
+  background: #3a3330 url("../img/hero-catamaran.webp") center / cover no-repeat;
+}
+
+/* Without JavaScript browsers show a video's controls: the still hero then shows the same photo as background. */
+html:not(.js) .hero--still .hero__video {
+  display: none;
 }
 
 .hero__stage {
@@ -664,6 +678,332 @@ button {
   font-size: 1rem;
   line-height: 1.375;
   text-wrap: balance;
+}
+
+.fleet__from {
+  margin-bottom: 2rem;
+  font-size: 0.9375rem;
+  text-align: center;
+  opacity: 0.75;
+}
+
+.price-was {
+  margin-right: 0.125rem;
+  opacity: 0.45;
+}
+
+.fleet__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem 1.25rem;
+}
+
+/* A card: the photo and the name are one button that opens the boat's sheet. */
+.boat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.boat-card__open {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.boat-card__media {
+  aspect-ratio: 4 / 5;
+}
+
+.boat-card__name {
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.boat-card__open:hover .boat-card__name,
+.boat-card__open:focus-visible .boat-card__name {
+  text-decoration-color: currentColor;
+}
+
+.boat-card__meta {
+  font-size: 0.875rem;
+  opacity: 0.65;
+}
+
+.boat-card__price strong {
+  font-weight: 500;
+}
+
+.offer-badge {
+  color: #8a6a2f;
+  font-size: 0.8125rem;
+}
+
+/* Boat sheet: a modal dialog with the gallery beside the details (stacked on phones). */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.boat-sheet {
+  width: min(64rem, calc(100% - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-fg);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.boat-sheet::backdrop {
+  background: rgba(26, 26, 26, 0.6);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.boat-sheet[open] {
+  animation: sheet-in 0.45s var(--ease-out);
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+.boat-sheet__inner {
+  position: relative;
+  display: grid;
+  /* minmax(0, …): the thumbnail strip scrolls inside its column instead of widening the sheet. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  padding: 0.75rem 0.75rem 1.5rem;
+}
+
+.boat-sheet__close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius);
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+.boat-sheet__close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.boat-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.boat-gallery__stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  background: var(--color-secondary);
+}
+
+.boat-gallery__stage img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.boat-gallery__stage img[hidden] {
+  display: none;
+}
+
+.boat-gallery__thumbs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.boat-gallery__thumb {
+  flex: none;
+  width: 4.5rem;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.boat-gallery__thumb img {
+  width: 100%;
+  height: auto;
+}
+
+.boat-gallery__thumb[aria-pressed="true"] {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  opacity: 1;
+}
+
+.boat-gallery__thumb:hover {
+  opacity: 1;
+}
+
+.boat-sheet__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-inline: 0.75rem;
+}
+
+.boat-sheet__name {
+  padding-right: 3rem;
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+
+.boat-sheet__type {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  opacity: 0.6;
+}
+
+.boat-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+.boat-specs li + li::before {
+  content: "·";
+  margin-right: 0.75rem;
+}
+
+.prices {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.prices th,
+.prices td {
+  padding: 0.625rem 0;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.12);
+  text-align: left;
+  font-weight: 400;
+}
+
+.prices td {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.prices thead th {
+  padding-top: 0;
+  font-size: 0.8125rem;
+  opacity: 0.6;
+}
+
+.prices thead th:last-child {
+  text-align: right;
+}
+
+.prices s {
+  margin-right: 0.25rem;
+  opacity: 0.45;
+}
+
+.includes {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.includes li {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.includes svg {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-accent);
+}
+
+.boat-sheet__deposit,
+.boat-sheet__note {
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+/* Port transfer prices, under the cards. */
+.fleet__transfer {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--color-secondary);
+}
+
+.fleet__transfer-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.fleet__transfer-lead {
+  font-size: 0.9375rem;
+  opacity: 0.8;
+}
+
+/* Without JavaScript (or without <dialog>): every sheet shows inline under the cards, first photo only. */
+html:not(.js) .boat-sheet,
+.no-dialog .boat-sheet {
+  position: static;
+  display: block;
+  width: 100%;
+  max-height: none;
+  margin: 2rem 0 0;
+  border: 1px solid rgba(26, 26, 26, 0.12);
+  overflow: visible;
+}
+
+html:not(.js) .boat-sheet__close,
+html:not(.js) .boat-gallery__thumbs,
+.no-dialog .boat-sheet__close,
+.no-dialog .boat-gallery__thumbs {
+  display: none;
 }
 
 /* ============ Booking (Albamar's contact card over a parallax photo) ============ */
@@ -1022,11 +1362,55 @@ button {
   .footer-col {
     width: auto;
   }
+
+  .fleet__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .boat-card__name {
+    font-size: 1.5rem;
+  }
+
+  .boat-sheet__inner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.25rem;
+  }
+
+  .boat-gallery {
+    position: sticky;
+    top: 0;
+    align-self: start;
+  }
+
+  .boat-sheet__text {
+    padding: 3.75rem 0.5rem 0.5rem 0;
+  }
+
+  .boat-sheet__name {
+    font-size: 2.25rem;
+  }
+
+  .fleet__transfer {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto 1fr;
+    column-gap: 3rem;
+    padding: 2.5rem;
+  }
+
+  .fleet__transfer .prices {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
 }
 
 @media (min-width: 1024px) {
   .hero__copy {
     width: 50%;
+  }
+
+  .fleet__grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .contact-card {
@@ -1122,5 +1506,9 @@ button {
 
   .contact__bg {
     transform: none;
+  }
+
+  .boat-sheet[open] {
+    animation: none;
   }
 }
