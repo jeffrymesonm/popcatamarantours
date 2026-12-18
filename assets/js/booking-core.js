@@ -198,7 +198,8 @@
     var boat = result.boat;
     var parts = [fill(t('booking.msg.priceBoat'), { amount: format(boat.flat), capacity: boat.capacity })];
     if (boat.extraTotal > 0) {
-      parts.push(fill(t('booking.msg.priceExtra'), { count: boat.extraPeople, each: format(boat.extraEach) }));
+      var extraKey = boat.extraPeople === 1 ? 'booking.msg.priceExtraOne' : 'booking.msg.priceExtra';
+      parts.push(fill(t(extraKey), { count: boat.extraPeople, each: format(boat.extraEach) }));
     }
     if (result.transfer.state === 'priced') {
       parts.push(fill(t('booking.msg.priceTransfer'), { amount: format(result.transfer.amount) }));

@@ -14,6 +14,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, assetVersion } from '../build.mjs';
 import { PAGES } from '../site.config.mjs';
+import { parsePriceTables } from '../lib/prices.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ORIGIN = 'https://popcatamarantours.com';
@@ -503,7 +504,7 @@ test('FAQ: the same questions on the page and in the JSON-LD FAQPage, in both la
   }
   assert.ok(/assets\/js\/faq\.js\?v=/.test(read('index.html')), 'faq.js loads');
   const llms = read('llms.txt');
-  assert.ok(llms.includes('### Is the price per person or for the whole boat?'), 'llms.txt carries the FAQ');
+  assert.ok(llms.includes('### Do you pay per person or for the whole boat?'), 'llms.txt carries the FAQ');
 });
 
 test('the FAQ says availability first, then the deposit, and the cancellation policy', () => {
@@ -692,6 +693,85 @@ test('links within a home page are fragment-only, so they scroll (and close the 
   const legal = read('privacy/index.html');
   assert.ok(legal.includes('href="../#booking"') && legal.includes('href="../#top"'), 'legal pages link back to the home page');
 });
+
+test('the boat select starts on "choose a boat", never on a boat the visitor did not pick', () => {
+  for (const [file, label] of [['index.html', 'Choose a boat'], ['es/index.html', 'Elige un barco']]) {
+    const select = bookingForm(read(file)).match(/<select\b[^>]*\bid="booking-boat"[^>]*>([\s\S]*?)<\/select>/)[1];
+    const first = select.match(/<option\b[^>]*>[^<]*<\/option>/)[0];
+    assert.match(first, /value="" selected disabled/, `${file}: placeholder first`);
+    assert.ok(first.includes(`>${label}</option>`), `${file}: ${label}`);
+  }
+});
+
+test('a deposit sentence that disagrees with its price table stops the build', async () => {
+  const root = copySources();
+  editSource(root, 'src/partials/fleet.html', (text) => text.replace('data-pricing="charter" data-deposit="550"', 'data-pricing="charter" data-deposit="600"'));
+  const failed = await build({ root, outDir: makeTempDir() });
+  assert.ok(failed.errors.some((error) => error.includes('boat-libreterre') && error.includes('deposit')), failed.errors.join('\n'));
+});
+
+test('the capacities the FAQ and the booking terms state match the price tables', () => {
+  const tables = parsePriceTables(fs.readFileSync(path.join(ROOT, 'src/partials/fleet.html'), 'utf8'));
+  const capacities = Object.fromEntries(tables.filter((table) => table.pricing === 'charter')
+    .map((table) => [table.id.replace('boat-', ''), table.rows.find((row) => row.charge === 'flat').max]));
+  const others = Object.entries(capacities).filter(([id]) => id !== 'libreterre').map(([, cap]) => cap);
+  assert.deepEqual([...new Set(others)], [15], 'every boat but the Libreterre takes 15');
+  assert.equal(capacities.libreterre, 20);
+  // The prose says "15 (20 on the Libreterre)": these numbers must follow the tables.
+  for (const file of ['index.html', 'booking-terms/index.html']) {
+    assert.ok(read(file).includes('15 people (20 on the Libreterre)'), file);
+  }
+  for (const file of ['es/index.html', 'es/terminos-de-reserva/index.html']) {
+    assert.ok(read(file).includes('15 personas (20 en el Libreterre)'), file);
+  }
+});
+
+test('every image in assets/img is used by a page, a stylesheet or the site config', () => {
+  const sources = [
+    ...fs.readdirSync(path.join(ROOT, 'src'), { recursive: true }).filter((file) => /\.(html|js)$/.test(file))
+      .map((file) => fs.readFileSync(path.join(ROOT, 'src', file), 'utf8')),
+    fs.readFileSync(path.join(ROOT, 'assets/css/styles.css'), 'utf8'),
+    fs.readFileSync(path.join(ROOT, 'tools/site.config.mjs'), 'utf8')
+  ].join('\n');
+  // favicon.svg is the source drawing of the icons (favicon.ico, favicon-192.png, apple-touch-icon.png).
+  const unused = fs.readdirSync(path.join(ROOT, 'assets/img'))
+    .filter((name) => name !== 'favicon.svg' && !sources.includes(name));
+  assert.deepEqual(unused, []);
+});
+
+test('no published file names the template the look comes from', () => {
+  const published = [
+    ...fs.readdirSync(path.join(ROOT, 'src'), { recursive: true }).filter((file) => /\.(html|js)$/.test(file)).map((file) => `src/${file}`),
+    ...fs.readdirSync(path.join(ROOT, 'assets/js')).map((file) => `assets/js/${file}`),
+    'assets/css/styles.css', 'tools/build.mjs', 'tools/site.config.mjs'
+  ];
+  for (const file of published) {
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, file), 'utf8'), /Albamar|luxury-real-estate/i, file);
+  }
+});
+
+test('JSON-LD: the trip is described by the page summary, and the business sits in Sosúa', () => {
+  for (const file of MAIN_PAGES) {
+    const html = read(file);
+    const graph = graphOf(html);
+    const trip = graph.find((node) => node['@type'] === 'TouristTrip');
+    const description = decodeHtml(html.match(/<meta name="description" content="([^"]*)"/)[1]);
+    assert.equal(trip.description, description, file);
+    assert.doesNotMatch(trip.description, /\bTap\b|\bToca\b/, `${file}: no interface wording`);
+    const agency = graph.find((node) => node['@type'] === 'TravelAgency');
+    assert.equal(agency.address.addressLocality, 'Sosúa', file);
+    assert.equal(agency.address.addressRegion, 'Puerto Plata', file);
+  }
+});
+
+/**
+ * Decodes the few entities the build writes in attributes.
+ * @param {string} text - Attribute value.
+ * @returns {string} Plain text.
+ */
+function decodeHtml(text) {
+  return text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+}
 
 test('sitemap lists both versions of every page with alternates', () => {
   const xml = read('sitemap.xml');

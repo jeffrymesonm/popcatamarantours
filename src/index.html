@@ -3,7 +3,7 @@
   Pop Catamaran Tours (popcatamarantours.com) — home page (English at /, Spanish at /es/) of a site for the private
   catamarans and yachts of Puerto Plata Cruise Excursions, leaving from Sosúa beach (Dominican Republic), for
   cruise passengers, hotel and airport guests and locals.
-  Look: the "Albamar" template (templates/luxury-real-estate). Machinery: the popcruiseexcursions build.
+  Look: assets/css/styles.css (cream, ink and gold; Urbanist and Inter Tight). Machinery: the popcruiseexcursions build.
   Source: src/index.html is the template; tools/build.mjs turns it into one static page per language
   (/ = English, /es/). The published index.html files are generated, never edit them. After any change run
   "node tools/build.mjs" and commit the results. Markers in double braces pull partials from src/partials/ or are
@@ -55,7 +55,7 @@
     <!-- ============ Hero ============
          Still for now (hero--still): the <video> has only its poster. When the video arrives, add
          data-src="assets/video/hero.mp4" and data-src-small="assets/video/hero-small.mp4" and drop hero--still:
-         hero-video.js loads it and scroll-effects.js plays it with the scroll, as in the Albamar template. -->
+         hero-video.js loads it and scroll-effects.js plays it with the scroll. -->
     <div class="hero hero--still" id="top" data-hero>
       <section class="hero__stage" aria-labelledby="hero-title">
         <video class="hero__video" poster="assets/img/hero-catamaran.webp" muted playsinline preload="none"
@@ -91,7 +91,7 @@
     <section class="fleet" id="fleet" aria-labelledby="fleet-title">
       <header class="section-head container">
         <h2 class="section-head__title" id="fleet-title" data-words data-i18n="fleet.title">Catamaranes y yates privados</h2>
-        <p class="section-head__lead" data-words data-i18n="fleet.lead">Seis barcos, cada uno solo para tu grupo durante 4 horas. Toca uno para ver sus fotos, qué incluye y su precio.</p>
+        <p class="section-head__lead" data-words data-i18n="fleet.lead">Seis barcos, cada uno solo para tu grupo durante 4 horas. Abre cualquiera y verás sus fotos, lo que trae y cuánto cuesta.</p>
       </header>
       <div class="container">
 {{include:fleet.html}}
@@ -102,7 +102,7 @@
     <section class="how" id="how" aria-labelledby="how-title">
       <header class="section-head container">
         <h2 class="section-head__title" id="how-title" data-words data-i18n="how.title">Cómo se reserva</h2>
-        <p class="section-head__lead" data-words data-i18n="how.lead">Sin pagos en la web: primero confirmamos que el barco está libre en tu fecha.</p>
+        <p class="section-head__lead" data-words data-i18n="how.lead">En la web no se paga nada: antes comprobamos que el barco esté disponible ese día.</p>
       </header>
       <div class="container">
         <ol class="how__steps">
@@ -133,7 +133,7 @@
             <h3 class="departure__title" data-i18n="departure.title">Salimos de la playa de Sosúa</h3>
             <p class="departure__lead" data-i18n="departure.lead">Una bahía tranquila de la costa norte, con agua clara para el snorkel. Llegar es fácil desde donde estés:</p>
             <ul class="departure__ways">
-              <li data-i18n="departure.cruise">Crucero: agrega el transporte ida y vuelta desde el puerto al reservar.</li>
+              <li data-i18n="departure.cruise">Crucero: al reservar, suma el traslado de ida y vuelta desde el puerto.</li>
               <li data-i18n="departure.hotel">Hotel o aeropuerto: te enviamos el precio del transporte por WhatsApp.</li>
               <li data-i18n="departure.own">Por tu cuenta: nos vemos en la playa; el punto exacto te lo confirmamos.</li>
             </ul>
@@ -174,45 +174,45 @@
           <div class="faq__item" data-faq-item>
             <h3 class="faq__question">
               <button class="faq__trigger" type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1" data-faq-trigger>
-                <span data-i18n="faq.1.q">¿El precio es por persona o por el barco completo?</span>
+                <span data-i18n="faq.1.q">¿Se paga por persona o por todo el barco?</span>
                 <span class="faq__icon" aria-hidden="true"><svg><use href="#icon-plus"></use></svg></span>
               </button>
             </h3>
             <div class="faq__panel" id="faq-a1" role="region" aria-labelledby="faq-q1">
-              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.1.a">Por el barco completo: lo alquilas solo para tu grupo durante 4 horas. El precio cubre hasta 15 personas (20 en el Libreterre) y cada persona adicional paga un extra, que ves en la ficha de cada barco.</p></div>
+              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.1.a">Por todo el barco: durante 4 horas es para tu grupo y nadie más. El precio fijo vale para hasta 15 personas (20 en el Libreterre) y, a partir de ahí, cada persona adicional suma un extra que ves en la ficha de cada barco.</p></div>
             </div>
           </div>
           <div class="faq__item" data-faq-item>
             <h3 class="faq__question">
               <button class="faq__trigger" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2" data-faq-trigger>
-                <span data-i18n="faq.2.q">¿Desde dónde salen los barcos?</span>
+                <span data-i18n="faq.2.q">¿Desde dónde zarpan los barcos?</span>
                 <span class="faq__icon" aria-hidden="true"><svg><use href="#icon-plus"></use></svg></span>
               </button>
             </h3>
             <div class="faq__panel" id="faq-a2" role="region" aria-labelledby="faq-q2">
-              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.2.a">De la playa de Sosúa, en la costa norte: a 45 minutos del puerto de Amber Cove, a 30 de Taíno Bay, a 10–15 minutos del aeropuerto de Puerto Plata y a unos 10 de Cabarete.</p></div>
+              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.2.a">Desde la playa de Sosúa, en la costa norte. Queda a 45 minutos de Amber Cove, a 30 de Taíno Bay, a 10–15 del aeropuerto de Puerto Plata y a unos 10 de Cabarete.</p></div>
             </div>
           </div>
           <div class="faq__item" data-faq-item>
             <h3 class="faq__question">
               <button class="faq__trigger" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3" data-faq-trigger>
-                <span data-i18n="faq.3.q">¿Está incluido el transporte?</span>
+                <span data-i18n="faq.3.q">¿El transporte viene incluido?</span>
                 <span class="faq__icon" aria-hidden="true"><svg><use href="#icon-plus"></use></svg></span>
               </button>
             </h3>
             <div class="faq__panel" id="faq-a3" role="region" aria-labelledby="faq-q3">
-              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.3.a">Es opcional. Si llegas en crucero, agregas el transporte ida y vuelta desde el puerto al reservar; su precio depende del tamaño del grupo. Desde un hotel o el aeropuerto te enviamos el precio por WhatsApp. Si ya estás en la zona, nos vemos en la playa.</p></div>
+              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.3.a">No, va aparte y es opcional. Quien llega en crucero puede sumar el traslado de ida y vuelta desde el puerto al reservar, con un precio según cuántos sean. Desde un hotel o el aeropuerto te lo cotizamos por WhatsApp. Si ya estás por la zona, nos encontramos en la playa.</p></div>
             </div>
           </div>
           <div class="faq__item" data-faq-item>
             <h3 class="faq__question">
               <button class="faq__trigger" type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4" data-faq-trigger>
-                <span data-i18n="faq.4.q">¿Cómo reservo un barco?</span>
+                <span data-i18n="faq.4.q">¿Qué pasos sigo para reservar?</span>
                 <span class="faq__icon" aria-hidden="true"><svg><use href="#icon-plus"></use></svg></span>
               </button>
             </h3>
             <div class="faq__panel" id="faq-a4" role="region" aria-labelledby="faq-q4">
-              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.4.a">Elige el barco, completa el formulario y envíanoslo por WhatsApp o por correo: te queda escrito y listo para enviar. Primero confirmamos la disponibilidad del barco en tu fecha; después pagas su depósito por PayPal, Zelle o Cash App y el resto el día del paseo. En la web no se paga nada.</p></div>
+              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.4.a">Escoge el barco, llena el formulario y mándanoslo por WhatsApp o por correo: el mensaje sale ya redactado. Te confirmamos la disponibilidad del barco ese día y, con eso, pagas su depósito (PayPal, Zelle o Cash App); lo demás se paga el día del paseo. En la web no se cobra nada.</p></div>
             </div>
           </div>
           <div class="faq__item" data-faq-item>
@@ -229,34 +229,34 @@
           <div class="faq__item" data-faq-item>
             <h3 class="faq__question">
               <button class="faq__trigger" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6" data-faq-trigger>
-                <span data-i18n="faq.6.q">¿Llegaré a tiempo a mi crucero?</span>
+                <span data-i18n="faq.6.q">¿Volveré al crucero a tiempo?</span>
                 <span class="faq__icon" aria-hidden="true"><svg><use href="#icon-plus"></use></svg></span>
               </button>
             </h3>
             <div class="faq__panel" id="faq-a6" role="region" aria-labelledby="faq-q6">
-              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.6.a">Sí. Con el nombre de tu crucero y la hora de embarque planificamos el paseo y el transporte para que vuelvas al puerto con tiempo de sobra.</p></div>
+              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.6.a">Sí. Si nos dices cuál es tu crucero y su hora límite de embarque, organizamos el paseo y el traslado para que llegues al puerto con margen.</p></div>
             </div>
           </div>
           <div class="faq__item" data-faq-item>
             <h3 class="faq__question">
               <button class="faq__trigger" type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7" data-faq-trigger>
-                <span data-i18n="faq.7.q">¿Sirven para celebraciones?</span>
+                <span data-i18n="faq.7.q">¿Puedo celebrar algo a bordo?</span>
                 <span class="faq__icon" aria-hidden="true"><svg><use href="#icon-plus"></use></svg></span>
               </button>
             </h3>
             <div class="faq__panel" id="faq-a7" role="region" aria-labelledby="faq-q7">
-              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.7.a">Sí: como el barco es solo para tu grupo, es ideal para cumpleaños, despedidas de soltera, bodas pequeñas o un día en familia. En el Libreterre podemos encargarnos de la decoración, el pastel, el catering, las fotos y el video (a consultar).</p></div>
+              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.7.a">Claro: al ser un barco solo para tu grupo, funciona muy bien para cumpleaños, despedidas de soltera, bodas íntimas o una salida familiar. En el Libreterre podemos organizar decoración, pastel, comida, fotos y video (consúltanos).</p></div>
             </div>
           </div>
           <div class="faq__item" data-faq-item>
             <h3 class="faq__question">
               <button class="faq__trigger" type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8" data-faq-trigger>
-                <span data-i18n="faq.8.q">¿Cuál es la política de cancelación?</span>
+                <span data-i18n="faq.8.q">¿Qué pasa si cancelo?</span>
                 <span class="faq__icon" aria-hidden="true"><svg><use href="#icon-plus"></use></svg></span>
               </button>
             </h3>
             <div class="faq__panel" id="faq-a8" role="region" aria-labelledby="faq-q8">
-              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.8.a">Si cancelas con 10 días o más de anticipación, te devolvemos el 100% de lo pagado; con menos de 10 días, el 50%. Si tu crucero no llega a Puerto Plata, te devolvemos el 90%.</p></div>
+              <div class="faq__panel-inner"><p class="faq__answer" data-i18n="faq.8.a">Si avisas con 10 días o más, te devolvemos todo lo pagado (100%); con menos de 10 días, la mitad (50%). Si tu crucero no llega a hacer escala en Puerto Plata, el 90%.</p></div>
             </div>
           </div>
           <div class="faq__item" data-faq-item>

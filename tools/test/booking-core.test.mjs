@@ -195,6 +195,15 @@ test('message: written in Spanish from the Spanish dictionary', () => {
   assert.ok(text.includes(dictionaries.es['booking.port.unsure']), text);
 });
 
+test('message: one extra person reads in the singular in Spanish', () => {
+  const one = { ...VALID_OWN, people: 16 };
+  const textOne = messageLines(one, estimate(one, FP43, ROWS), textIn('es')).join('\n');
+  assert.ok(textOne.includes('1 adicional × US$25'), textOne);
+  assert.ok(!textOne.includes('1 adicionales'), textOne);
+  const two = { ...VALID_OWN, people: 17 };
+  assert.ok(messageLines(two, estimate(two, FP43, ROWS), textIn('es')).join('\n').includes('2 adicionales × US$25'));
+});
+
 test('boat from ?boat=', () => {
   assert.equal(boatFromQuery('?boat=viking', IDS), 'viking');
   assert.equal(boatFromQuery('?lang=en&boat=cat-jacuzzi', IDS), 'cat-jacuzzi');

@@ -1,5 +1,5 @@
 /*
- * styles.css — Pop Catamaran Tours (the look of the "Albamar" template, templates/luxury-real-estate).
+ * styles.css — Pop Catamaran Tours.
  * Order: fonts · tokens · base · shared pieces · preloader · nav + menu · hero · statement ·
  * fleet · how it works + departure · FAQ · booking · footer · animation states · reduced motion.
  * Breakpoints (min-width): 640 sm · 768 md · 1024 lg · 1280 xl · 1536 2xl.
@@ -354,7 +354,7 @@ button {
   margin-top: 1.25rem;
 }
 
-/* "Pop Catamaran Tours" is longer than Albamar's one-word logo: it stays on one line, a size smaller on phones. */
+/* "Pop Catamaran Tours" is a long logo: it stays on one line, a size smaller on phones. */
 .site-nav__logo {
   color: var(--color-white);
   font-size: 1.0625rem;
@@ -1217,7 +1217,7 @@ html:not(.js) .faq__icon {
   opacity: 0.75;
 }
 
-/* ============ Booking (Albamar's contact card over a parallax photo) ============ */
+/* ============ Booking (a frosted card over a parallax photo) ============ */
 .contact {
   position: relative;
   min-height: 90vh;
@@ -1374,7 +1374,7 @@ html:not(.js) .faq__icon {
   color: rgba(255, 255, 255, 0.75);
 }
 
-/* Booking form inside the frosted card (booking.js). White text on glass, as Albamar's contact form. */
+/* Booking form inside the frosted card (booking.js). White text on glass. */
 .booking-card__lead {
   margin: -0.75rem 0 1.5rem;
   color: rgba(255, 255, 255, 0.8);
@@ -1694,7 +1694,7 @@ html:not(.js) .faq__icon {
 }
 
 /* ============ Legal pages (privacy policy, booking terms) ============ */
-/* Dark title band (Albamar's hero backdrop color): the white top bar reads as over the home photo, and the
+/* Dark title band (the hero's backdrop color): the white top bar reads as over the home photo, and the
    ink-black "Book" and menu buttons still stand out. */
 .page-hero {
   padding: 8.5rem 0 3rem;
@@ -1963,7 +1963,7 @@ html:not(.js) .faq__icon {
     grid-template-columns: 1fr 1fr;
   }
 
-  /* The booking form is longer than Albamar's contact form: its card takes the full width on tablets. */
+  /* The booking form is long: its card takes the full width on tablets. */
   .booking-card {
     width: 100%;
   }
@@ -2102,7 +2102,7 @@ html:not(.js) .faq__icon {
   }
 }
 
-/* Phones: the booking card uses the page width (Albamar's extra side padding left only ~280px for the form). */
+/* Phones: the booking card uses the page width (the extra side padding left only ~280px for the form). */
 @media (max-width: 767px) {
   .booking .contact__wrap {
     padding-inline: 0;

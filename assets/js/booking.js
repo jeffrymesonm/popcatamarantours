@@ -59,7 +59,9 @@
   var boatSelect = fields.boat;
   var estimateBox = form.querySelector('[data-estimate]');
   var statusBox = form.querySelector('[data-booking-status]');
-  var boatIds = Array.prototype.map.call(boatSelect.options, function (option) { return option.value; });
+  // The first option is the "choose a boat" placeholder (value ''): it is not a boat.
+  var boatIds = Array.prototype.map.call(boatSelect.options, function (option) { return option.value; })
+    .filter(function (id) { return id !== ''; });
 
   /**
    * A string in the page language.
@@ -190,7 +192,8 @@
     list.className = 'booking-estimate__list';
     addRow(list, fill(t('booking.est.boat'), { capacity: result.boat.capacity }), prices.format(result.boat.flat));
     if (result.boat.extraTotal > 0) {
-      addRow(list, fill(t('booking.est.extra'), { count: result.boat.extraPeople, each: prices.format(result.boat.extraEach) }),
+      var extraKey = result.boat.extraPeople === 1 ? 'booking.est.extraOne' : 'booking.est.extra';
+      addRow(list, fill(t(extraKey), { count: result.boat.extraPeople, each: prices.format(result.boat.extraEach) }),
         prices.format(result.boat.extraTotal));
     }
     if (result.transfer.state === 'priced') {
@@ -222,6 +225,22 @@
         else field.removeAttribute('aria-invalid');
       }
     });
+  }
+
+  /**
+   * Hides one field's error once the visitor changes that field (for the origin radios, the mark is on their
+   * fieldset), and the "check the marked fields" status once no error is left on screen.
+   * @param {string} name - Field name.
+   * @returns {void}
+   */
+  function clearError(name) {
+    var box = form.querySelector('[data-error-for="' + name + '"]');
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    var field = name === 'origin' ? form.querySelector('.booking-origin') : fields[name];
+    if (field && field.removeAttribute) field.removeAttribute('aria-invalid');
+    var stillShown = Array.prototype.some.call(form.querySelectorAll('[data-error-for]'), function (item) { return !item.hidden; });
+    if (!stillShown) renderStatus('');
   }
 
   /**
@@ -303,12 +322,7 @@
   });
   form.addEventListener('input', function (event) {
     renderEstimate();
-    var name = event.target.name;
-    var box = form.querySelector('[data-error-for="' + name + '"]');
-    if (box && !box.hidden) {
-      box.hidden = true;
-      event.target.removeAttribute('aria-invalid');
-    }
+    clearError(event.target.name);
   });
 
   window.addEventListener('fleet:book', function (event) {

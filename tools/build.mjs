@@ -202,6 +202,22 @@ function boatsOf(names, tables, errors, where) {
 }
 
 /**
+ * Boat sheets whose deposit sentence (data-i18n="boats.deposit.<amount>") names another amount than their price
+ * table's data-deposit: the sheet would promise one deposit and the booking form charge another.
+ * @param {string} html - Main template, after includes.
+ * @returns {string[]} One "boat-<id>: …" entry per wrong sheet.
+ */
+function depositSentenceErrors(html) {
+  return [...html.matchAll(/<dialog\b[^>]*\sid="boat-([\w-]+)"[\s\S]*?<\/dialog>/g)].flatMap(([sheet, id]) => {
+    const table = (sheet.match(/\sdata-deposit="(\d+)"/) || [])[1];
+    const sentence = (sheet.match(/\sdata-i18n="boats\.deposit\.(\d+)"/) || [])[1];
+    return table && sentence && table !== sentence
+      ? [`boat-${id}: the deposit sentence says US${sentence}, the price table's data-deposit is US${table}`]
+      : [];
+  });
+}
+
+/**
  * Kind of page, for its JSON-LD.
  * @param {object} page - PageDef.
  * @returns {'home'|'legal'} "legal" for the privacy policy and the booking terms, else "home".
@@ -402,9 +418,8 @@ function renderVersion({
     title,
     description,
     audience: config.AUDIENCE[lang] || config.AUDIENCE[config.DEFAULT_LANG],
-    fleet: pageType === 'home'
-      ? { name: textOf(data, 'fleet.title', errors, where), description: textOf(data, 'fleet.lead', errors, where) }
-      : null,
+    // The trip is described by the page summary (meta description), not by interface copy ("tap one…").
+    fleet: pageType === 'home' ? { name: textOf(data, 'fleet.title', errors, where), description } : null,
     boats,
     faq: faqOf(template, data, errors, where),
     legalPage: legalPageOf(page, data, errors, where)
@@ -549,6 +564,8 @@ export async function build({ root, outDir = root }) {
   const tables = parsePriceTables(mainTemplate);
   // A crossed-out regular price must be above the price charged, or the offer shows a discount that is none.
   errors.push(...wasPriceErrors(tables).map((entry) => `regular price not above the price charged: ${entry}`));
+  // Each sheet's deposit sentence (a translation key per amount) must name its table's deposit.
+  errors.push(...depositSentenceErrors(mainTemplate));
   const mainBase = extractBaseDictionary(mainTemplate).dict;
   const site = { ...config.SITE, priceRange: priceRange(tables), languages: Object.keys(homePage().versions) };
   const rendered = new Map();

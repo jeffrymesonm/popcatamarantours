@@ -1,4 +1,4 @@
-    <!-- ============ Booking: Albamar's frosted card over a parallax photo (booking.js) ============
+    <!-- ============ Booking: a frosted card over a parallax photo (booking.js) ============
          The form only writes the booking into a WhatsApp message or an email: nothing is sent to any server and
          nothing is paid here (each boat is confirmed first). method="dialog": outside a <dialog> the browser never
          submits the form, so if booking.js does not run the buttons cannot reload the page with the visitor's
@@ -13,12 +13,13 @@
         <div class="container">
           <div class="contact-card booking-card" data-reveal="card">
             <h2 class="contact-card__title" id="booking-title" data-i18n="booking.title">Reserva tu barco</h2>
-            <p class="booking-card__lead" data-i18n="booking.lead">Completa los datos y envíanos la reserva por WhatsApp o por correo: te la dejamos escrita. Primero confirmamos que el barco está libre en tu fecha y acordamos la hora.</p>
+            <p class="booking-card__lead" data-i18n="booking.lead">Llena los datos y mándanos la reserva por WhatsApp o por correo; el mensaje se escribe solo. Antes de cualquier pago confirmamos que el barco esté libre ese día y acordamos la hora.</p>
 
             <form class="booking-form" method="dialog" novalidate data-booking-form>
               <div class="booking-field">
                 <label class="booking-field__label" for="booking-boat" data-i18n="booking.boat">Barco</label>
                 <select class="field field--select" id="booking-boat" name="boat" required aria-describedby="booking-boat-error">
+                  <option value="" selected disabled data-i18n="booking.boatPlaceholder">Elige un barco</option>
                   <option value="fp43">Fountaine Pajot 43'</option>
                   <option value="ocean-king">The Ocean King IV</option>
                   <option value="libreterre">Libreterre · Privilege 52'</option>
@@ -108,7 +109,7 @@
               <div class="booking-estimate" aria-live="polite" data-estimate>
                 <p class="booking-estimate__empty" data-i18n="booking.est.empty">Elige el barco y cuántos son para ver el precio.</p>
               </div>
-              <p class="booking-form__notice" data-i18n="booking.notice">Sujeto a disponibilidad: antes de pagar te confirmamos que el barco está libre en tu fecha. En la web no se paga nada.</p>
+              <p class="booking-form__notice" data-i18n="booking.notice">Sujeto a disponibilidad: no pagas nada hasta que confirmemos el barco para tu fecha. En la web no se cobra nada.</p>
 
               <div class="booking-form__actions">
                 <button class="contact-form__submit" type="submit">
@@ -120,9 +121,9 @@
                   <span data-i18n="booking.emailButton">Reservar por correo</span>
                 </button>
               </div>
-              <p class="booking-form__legal"><span data-i18n="booking.legal.prefix">Al reservar aceptas los</span> <a href="{{page-url:booking-terms}}" data-i18n="booking.legal.terms">términos de reserva</a> <span data-i18n="booking.legal.middle">y la</span> <a href="{{page-url:privacy}}" data-i18n="booking.legal.privacy">política de privacidad</a>.</p>
+              <p class="booking-form__legal"><span data-i18n="booking.legal.prefix">Si reservas, aceptas los</span> <a href="{{page-url:booking-terms}}" data-i18n="booking.legal.terms">términos de reserva</a> <span data-i18n="booking.legal.middle">y la</span> <a href="{{page-url:privacy}}" data-i18n="booking.legal.privacy">política de privacidad</a>.</p>
               <p class="booking-form__status" role="status" data-booking-status></p>
-              <noscript><p class="booking-form__status" data-i18n="booking.noscript">Sin JavaScript el formulario no puede escribir tu reserva: escríbenos directamente por WhatsApp o por correo.</p></noscript>
+              <noscript><p class="booking-form__status" data-i18n="booking.noscript">Sin JavaScript este formulario no funciona: contáctanos tú mismo por WhatsApp o por correo.</p></noscript>
             </form>
             <!-- Until booking.js marks the form data-ready (it may never arrive on a ship's Wi-Fi), the two buttons still
                  reach the business: WhatsApp opens the plain chat, email an empty message. Inline, so it cannot fail alone. -->

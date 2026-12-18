@@ -17,7 +17,7 @@
  *   knowsLanguage = languages the team speaks; languages = languages the website is published in.
  * @typedef {{id: string, name: string, image: string, price: number, capacity: number}} BoatData
  *   One boat in the page language: price = the whole boat for up to `capacity` people (USD).
- * @typedef {{name: string, description: string}} FleetData - The fleet section's title and lead.
+ * @typedef {{name: string, description: string}} FleetData - The fleet section's title and the page summary.
  * @typedef {{homeName: string, pageName: string}} LegalPageData - The names a legal page's breadcrumbs show.
  */
 
@@ -50,7 +50,8 @@ function businessNode(origin, site) {
     priceRange: site.priceRange,
     address: {
       '@type': 'PostalAddress',
-      addressLocality: 'Puerto Plata',
+      // The boats leave from Sosúa beach, in the province of Puerto Plata.
+      addressLocality: 'Sosúa',
       addressRegion: 'Puerto Plata',
       addressCountry: 'DO'
     },
