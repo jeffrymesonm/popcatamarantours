@@ -233,7 +233,10 @@ function legalPageOf(page, dict, errors, where) {
  */
 function markerResolver({ page, lang, urlPath, seoHead, readPartial }) {
   return (name, arg) => {
-    if (name === 'home' && arg === null) return relativeUrl(urlPath, homePath(lang)) || './';
+    // {{home}}: the home page of this language, '' on that page itself, so {{home}}#fleet becomes #fleet there: a
+    // fragment-only link scrolls (and menu.js closes the menu) instead of reloading a URL that carries ?lang or ?boat.
+    // A bare link to the home page uses {{home}}#top, never {{home}} alone (an empty href would reload the page).
+    if (name === 'home' && arg === null) return relativeUrl(urlPath, homePath(lang));
     // {{root}}: the path back to the site root ('' on "/", "../" on "/es/"), for files that live there
     // (favicon.ico: crawlers and browsers also request /favicon.ico without a link).
     if (name === 'root' && arg === null) return rootPrefix(urlPath);

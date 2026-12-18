@@ -17,6 +17,9 @@
 (function () {
   'use strict';
 
+  // Tells the head's safety net this script started (otherwise it shows the sheets inline: html.no-dialog).
+  document.documentElement.classList.add('fleet-ready');
+
   var openers = document.querySelectorAll('[data-boat-open]');
   if (!openers.length) return;
   if (typeof HTMLDialogElement === 'undefined') {

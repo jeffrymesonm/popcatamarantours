@@ -1864,6 +1864,22 @@ html:not(.js) .faq__icon {
   transform: none;
 }
 
+/* Safety net (head script): a page script that never started leaves its blocks visible and its answers open.
+   Same specificity as the hidden states above, so these rules must stay after them. */
+.no-reveal [data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+.no-faq .faq__panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.no-faq .faq__icon {
+  display: none;
+}
+
 /* ============ Breakpoints ============ */
 @media (min-width: 640px) {
   .site-nav__logo {

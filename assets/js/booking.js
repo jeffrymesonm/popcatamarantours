@@ -48,6 +48,8 @@
   var whatsapp = window.SiteWhatsApp;
   var canWrite = Boolean(i18n && core && prices && whatsapp)
     && i18n.t('booking.msg.greeting', i18n.messageLanguage()) !== 'booking.msg.greeting';
+  // From here on booking.js handles both buttons: the inline fallback of the booking partial stands aside.
+  form.setAttribute('data-ready', '');
   if (!canWrite) {
     useDirectChannels(form);
     return;

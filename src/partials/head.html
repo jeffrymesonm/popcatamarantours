@@ -11,13 +11,23 @@
 
   <!--
     Runs before first paint: flags JS support (CSS then hides what only the scripts reveal). Each language has
-    its own static page, so nothing is translated here. The timeout is a safety net: if the scripts fail, the
-    preloader is dismissed and the content is shown anyway.
+    its own static page, so nothing is translated here.
+    Safety net for scripts that never arrive (a dropped download on a cruise ship's Wi-Fi): each page script marks
+    <html> with "<name>-ready" when it starts. When the page has loaded (deferred scripts have run by then), or
+    after 10 s at the latest, every missing mark switches its fallback on: no-reveal shows the [data-reveal] blocks,
+    no-faq opens every answer, no-dialog shows the boat sheets inline, is-loaded removes the preloader.
   -->
   <script>
     (function (root) {
       root.classList.add('js');
-      setTimeout(function () { root.classList.add('is-loaded'); }, 10000);
+      var fallbacks = { 'reveal-ready': 'no-reveal', 'faq-ready': 'no-faq', 'fleet-ready': 'no-dialog', 'preloader-ready': 'is-loaded' };
+      function check() {
+        for (var ready in fallbacks) {
+          if (!root.classList.contains(ready)) root.classList.add(fallbacks[ready]);
+        }
+      }
+      window.addEventListener('load', check);
+      setTimeout(function () { check(); root.classList.add('is-loaded'); }, 10000);
     })(document.documentElement);
   </script>
 

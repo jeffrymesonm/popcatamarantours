@@ -124,6 +124,25 @@
               <p class="booking-form__status" role="status" data-booking-status></p>
               <noscript><p class="booking-form__status" data-i18n="booking.noscript">Sin JavaScript el formulario no puede escribir tu reserva: escríbenos directamente por WhatsApp o por correo.</p></noscript>
             </form>
+            <!-- Until booking.js marks the form data-ready (it may never arrive on a ship's Wi-Fi), the two buttons still
+                 reach the business: WhatsApp opens the plain chat, email an empty message. Inline, so it cannot fail alone. -->
+            <script>
+              (function (form) {
+                if (!form) return;
+                form.addEventListener('submit', function (event) {
+                  if (form.hasAttribute('data-ready')) return;
+                  event.preventDefault();
+                  window.open('https://wa.me/18296277733', '_blank', 'noopener');
+                });
+                var mailButton = form.querySelector('[data-booking-email]');
+                if (mailButton) {
+                  mailButton.addEventListener('click', function () {
+                    if (form.hasAttribute('data-ready')) return;
+                    window.location.href = 'mailto:' + mailButton.getAttribute('data-booking-email');
+                  });
+                }
+              })(document.querySelector('[data-booking-form]'));
+            </script>
 
             <div class="contact-card__foot">
               <p class="contact-card__note" data-i18n="booking.direct">¿Prefieres escribirnos directamente?</p>

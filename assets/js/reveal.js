@@ -6,6 +6,9 @@
 (function () {
   'use strict';
 
+  // Tells the head's safety net this script started (otherwise it shows every block: html.no-reveal).
+  document.documentElement.classList.add('reveal-ready');
+
   var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
   if (!items.length) return;
 

@@ -682,6 +682,17 @@ test('under the booking buttons, booking accepts the terms and the privacy polic
   assert.match(es, /<p class="booking-form__legal">[\s\S]*href="terminos-de-reserva\/"[\s\S]*href="privacidad\/"/);
 });
 
+test('links within a home page are fragment-only, so they scroll (and close the menu) instead of reloading', () => {
+  for (const file of MAIN_PAGES) {
+    const html = read(file);
+    assert.doesNotMatch(html, /href="\.\/#/, `${file}: no ./# links (a ?lang or ?boat page would reload)`);
+    assert.doesNotMatch(html, /href=""/, `${file}: no empty href`);
+    for (const id of ['top', 'fleet', 'how', 'faq', 'booking']) assert.ok(html.includes(`href="#${id}"`), `${file}: #${id}`);
+  }
+  const legal = read('privacy/index.html');
+  assert.ok(legal.includes('href="../#booking"') && legal.includes('href="../#top"'), 'legal pages link back to the home page');
+});
+
 test('sitemap lists both versions of every page with alternates', () => {
   const xml = read('sitemap.xml');
   assert.ok(xml.startsWith('<?xml'), 'XML declaration first');

@@ -6,6 +6,9 @@
 (function () {
   'use strict';
 
+  // Tells the head's safety net this script started (otherwise it opens every answer: html.no-faq).
+  document.documentElement.classList.add('faq-ready');
+
   var triggers = Array.prototype.slice.call(document.querySelectorAll('[data-faq-trigger]'));
   if (!triggers.length) return;
 

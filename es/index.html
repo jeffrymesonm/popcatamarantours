@@ -13,13 +13,20 @@
   <script>
     (function (root) {
       root.classList.add('js');
-      setTimeout(function () { root.classList.add('is-loaded'); }, 10000);
+      var fallbacks = { 'reveal-ready': 'no-reveal', 'faq-ready': 'no-faq', 'fleet-ready': 'no-dialog', 'preloader-ready': 'is-loaded' };
+      function check() {
+        for (var ready in fallbacks) {
+          if (!root.classList.contains(ready)) root.classList.add(fallbacks[ready]);
+        }
+      }
+      window.addEventListener('load', check);
+      setTimeout(function () { check(); root.classList.add('is-loaded'); }, 10000);
     })(document.documentElement);
   </script>
 
   <link rel="preload" href="../assets/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=536c6984">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=5b738a80">
   <title data-i18n="meta.title">Catamaranes y yates privados en Sosúa, Puerto Plata</title>
   <meta name="description" content="Alquila un catamarán o un yate completo para tu grupo: 4 horas por la costa de Puerto Plata desde la playa de Sosúa. Para cruceristas, hoteles y residentes." data-i18n-content="meta.description">
   <meta property="og:type" content="website">
@@ -82,13 +89,13 @@
 
   <header class="site-nav" data-menu-root>
     <div class="site-nav__bar container">
-      <a class="site-nav__logo" href="./" aria-label="Pop Catamaran Tours, ir al inicio" data-i18n-aria-label="nav.home">Pop Catamaran Tours</a>
+      <a class="site-nav__logo" href="#top" aria-label="Pop Catamaran Tours, ir al inicio" data-i18n-aria-label="nav.home">Pop Catamaran Tours</a>
       <div class="site-nav__actions">
         <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria-label="nav.language">
           <a class="lang-switch__option" href="../?lang=en" hreflang="en" lang="en" data-lang-option="en" title="English">EN</a>
           <a class="lang-switch__option" href="./" hreflang="es" lang="es" data-lang-option="es" aria-current="page" title="Español">ES</a>
         </div>
-        <a class="btn btn--primary site-nav__cta" href="./#booking" data-i18n="nav.book">Reservar</a>
+        <a class="btn btn--primary site-nav__cta" href="#booking" data-i18n="nav.book">Reservar</a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
                 aria-label="Abrir menú" data-i18n-aria-label="nav.openMenu" data-menu-toggle>
           <span class="menu-toggle__line"></span>
@@ -100,25 +107,25 @@
     <nav class="menu" id="site-menu" aria-label="Menú principal" data-i18n-aria-label="nav.main" data-menu inert>
       <ul class="menu__list">
         <li class="menu__item">
-          <a class="menu__link" href="./#fleet" style="--i: 0">
+          <a class="menu__link" href="#fleet" style="--i: 0">
             <span class="menu__label" data-i18n="nav.fleet">La flota</span>
             <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg>
           </a>
         </li>
         <li class="menu__item">
-          <a class="menu__link" href="./#how" style="--i: 1">
+          <a class="menu__link" href="#how" style="--i: 1">
             <span class="menu__label" data-i18n="nav.how">Cómo funciona</span>
             <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg>
           </a>
         </li>
         <li class="menu__item">
-          <a class="menu__link" href="./#faq" style="--i: 2">
+          <a class="menu__link" href="#faq" style="--i: 2">
             <span class="menu__label" data-i18n="nav.faq">Preguntas</span>
             <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg>
           </a>
         </li>
         <li class="menu__item">
-          <a class="menu__link" href="./#booking" style="--i: 3">
+          <a class="menu__link" href="#booking" style="--i: 3">
             <span class="menu__label" data-i18n="nav.booking">Reservar</span>
             <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg>
           </a>
@@ -847,6 +854,23 @@
               <p class="booking-form__status" role="status" data-booking-status></p>
               <noscript><p class="booking-form__status" data-i18n="booking.noscript">Sin JavaScript el formulario no puede escribir tu reserva: escríbenos directamente por WhatsApp o por correo.</p></noscript>
             </form>
+            <script>
+              (function (form) {
+                if (!form) return;
+                form.addEventListener('submit', function (event) {
+                  if (form.hasAttribute('data-ready')) return;
+                  event.preventDefault();
+                  window.open('https://wa.me/18296277733', '_blank', 'noopener');
+                });
+                var mailButton = form.querySelector('[data-booking-email]');
+                if (mailButton) {
+                  mailButton.addEventListener('click', function () {
+                    if (form.hasAttribute('data-ready')) return;
+                    window.location.href = 'mailto:' + mailButton.getAttribute('data-booking-email');
+                  });
+                }
+              })(document.querySelector('[data-booking-form]'));
+            </script>
 
             <div class="contact-card__foot">
               <p class="contact-card__note" data-i18n="booking.direct">¿Prefieres escribirnos directamente?</p>
@@ -871,15 +895,15 @@
         <nav class="site-footer__cols" aria-label="Pie de página" data-i18n-aria-label="nav.footer">
           <div class="footer-col" data-reveal style="--delay: 0ms">
             <h2 class="footer-col__title" data-i18n="footer.boats">Barcos</h2>
-            <a href="./#fleet" data-i18n="footer.catamarans">Catamaranes privados</a>
-            <a href="./#fleet" data-i18n="footer.yachts">Yates privados</a>
-            <a href="./#how" data-i18n="footer.departure">Salida desde Sosúa</a>
+            <a href="#fleet" data-i18n="footer.catamarans">Catamaranes privados</a>
+            <a href="#fleet" data-i18n="footer.yachts">Yates privados</a>
+            <a href="#how" data-i18n="footer.departure">Salida desde Sosúa</a>
           </div>
           <div class="footer-col" data-reveal style="--delay: 80ms">
             <h2 class="footer-col__title" data-i18n="footer.contact">Contacto</h2>
             <a href="https://wa.me/18296277733" target="_blank" rel="noopener" data-wa-link>WhatsApp +1 (829) 627-7733</a>
             <a href="mailto:popcruiseexcursions@gmail.com">popcruiseexcursions@gmail.com</a>
-            <a href="./#booking" data-i18n="footer.book">Reservar un barco</a>
+            <a href="#booking" data-i18n="footer.book">Reservar un barco</a>
           </div>
           <div class="footer-col" data-reveal style="--delay: 160ms">
             <h2 class="footer-col__title" data-i18n="footer.payments">Pagos</h2>
@@ -904,16 +928,16 @@
   <script src="../assets/js/i18n.js?v=067aea47" defer></script>
   <script src="../assets/js/words.js?v=427f3ba5" defer></script>
   <script src="../assets/js/hero-video.js?v=d5e7db3f" defer></script>
-  <script src="../assets/js/preloader.js?v=7d2f7d70" defer></script>
+  <script src="../assets/js/preloader.js?v=0168b0e8" defer></script>
   <script src="../assets/js/menu.js?v=4cc95a98" defer></script>
   <script src="../assets/js/scroll-effects.js?v=ffdaff1c" defer></script>
-  <script src="../assets/js/reveal.js?v=f956ab79" defer></script>
-  <script src="../assets/js/fleet.js?v=cee75c38" defer></script>
-  <script src="../assets/js/faq.js?v=73c602b2" defer></script>
+  <script src="../assets/js/reveal.js?v=1fdf1c35" defer></script>
+  <script src="../assets/js/fleet.js?v=3268af8c" defer></script>
+  <script src="../assets/js/faq.js?v=6f4428ad" defer></script>
   <script src="../assets/js/prices.js?v=d228756b" defer></script>
   <script src="../assets/js/booking-core.js?v=34841460" defer></script>
   <script src="../assets/js/whatsapp.js?v=69a0e0a9" defer></script>
-  <script src="../assets/js/booking.js?v=a187fb99" defer></script>
+  <script src="../assets/js/booking.js?v=873a8208" defer></script>
   <script src="../assets/js/footer-year.js?v=d34a11d1" defer></script>
 </body>
 </html>
