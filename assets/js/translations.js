@@ -212,8 +212,6 @@ window.SITE_TRANSLATIONS = {
     'footer.book': 'Book a boat',
     'footer.payments': 'Payments',
     'footer.deposit': 'Booked with a deposit; the rest on the day of the trip.',
-    'footer.more': 'More in Puerto Plata',
-    'footer.moreTours': 'More tours in Puerto Plata',
     'footer.operated': 'Operated by Puerto Plata Cruise Excursions.',
     'footer.place': 'Sosúa, Puerto Plata, Dominican Republic',
     'hero.title': 'Your own boat on the north coast',

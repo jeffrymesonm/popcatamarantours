@@ -773,6 +773,14 @@ function decodeHtml(text) {
   return text.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 }
 
+test('the footer links only this site: no "More in Puerto Plata" column (the user removed it)', () => {
+  for (const file of sitePages()) {
+    const footer = read(file).split('<footer')[1];
+    assert.ok(!footer.includes('popcruiseexcursions.com/"'), `${file}: no link to the other tours site`);
+    assert.doesNotMatch(footer, /data-i18n="footer\.more/, `${file}: no "more tours" column`);
+  }
+});
+
 test('sitemap lists both versions of every page with alternates', () => {
   const xml = read('sitemap.xml');
   assert.ok(xml.startsWith('<?xml'), 'XML declaration first');
