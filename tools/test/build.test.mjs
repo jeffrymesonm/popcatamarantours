@@ -471,6 +471,53 @@ test('every local image exists, with the width and height its markup says', () =
   }
 });
 
+/**
+ * One section of a page, from its opening tag to the next </section>.
+ * @param {string} html - Page markup.
+ * @param {string} id - The section's id.
+ * @returns {string} The section markup.
+ */
+function sectionOf(html, id) {
+  const start = html.indexOf(` id="${id}"`);
+  assert.ok(start > -1, `section #${id}`);
+  return html.slice(start).split('</section>')[0];
+}
+
+test('how it works: four steps and the departure point with its distances', () => {
+  for (const [file, words] of [['index.html', ['Amber Cove', 'Taíno Bay', 'Cabarete', 'airport']], ['es/index.html', ['Amber Cove', 'Taíno Bay', 'Cabarete', 'aeropuerto']]]) {
+    const how = sectionOf(read(file), 'how');
+    assert.equal((how.match(/<li class="how__step"/g) || []).length, 4, `${file}: four steps`);
+    for (const fact of ['45 min', '30 min', '10–15 min', '10 min', ...words]) assert.ok(how.includes(fact), `${file}: ${fact}`);
+    assert.ok(how.includes('Sosúa'), `${file}: Sosúa`);
+  }
+});
+
+test('FAQ: the same questions on the page and in the JSON-LD FAQPage, in both languages', () => {
+  for (const file of MAIN_PAGES) {
+    const html = read(file);
+    const questions = [...html.matchAll(/<span data-i18n="faq\.\d+\.q">([^<]*)<\/span>/g)].map((match) => match[1].replace(/&#39;|&apos;/g, "'"));
+    assert.ok(questions.length >= 8, `${file}: ${questions.length} questions`);
+    const faq = graphOf(html).find((node) => node['@type'] === 'FAQPage');
+    assert.deepEqual(faq.mainEntity.map((entry) => entry.name), questions, file);
+    assert.equal((html.match(/data-faq-trigger/g) || []).length, questions.length, `${file}: one button per question`);
+  }
+  assert.ok(/assets\/js\/faq\.js\?v=/.test(read('index.html')), 'faq.js loads');
+  const llms = read('llms.txt');
+  assert.ok(llms.includes('### Is the price per person or for the whole boat?'), 'llms.txt carries the FAQ');
+});
+
+test('the FAQ says availability first, then the deposit, and the cancellation policy', () => {
+  const en = sectionOf(read('index.html'), 'faq');
+  for (const fact of ['availability', 'deposit', '10 or more days', '100%', '50%', '90%', 'PayPal, Zelle or Cash App']) {
+    assert.ok(en.includes(fact), `EN FAQ: ${fact}`);
+  }
+  const es = sectionOf(read('es/index.html'), 'faq');
+  for (const fact of ['disponibilidad', 'depósito', '10 días o más', '100%', '50%', '90%']) {
+    assert.ok(es.includes(fact), `ES FAQ: ${fact}`);
+  }
+  assert.doesNotMatch(en, /weather|rain|storm/i, 'no weather rule (the policy is copied unchanged)');
+});
+
 test('sitemap lists both versions of every page with alternates', () => {
   const xml = read('sitemap.xml');
   assert.ok(xml.startsWith('<?xml'), 'XML declaration first');
