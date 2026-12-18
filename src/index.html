@@ -1,0 +1,62 @@
+<!doctype html>
+<!--
+  Pop Catamaran Tours (popcatamarantours.com) — home page (English at /, Spanish at /es/) of a site for the private
+  catamarans and yachts of Puerto Plata Cruise Excursions, leaving from Sosúa beach (Dominican Republic), for
+  cruise passengers, hotel and airport guests and locals.
+  Look: the "Albamar" template (templates/luxury-real-estate). Machinery: the popcruiseexcursions build.
+  Source: src/index.html is the template; tools/build.mjs turns it into one static page per language
+  (/ = English, /es/). The published index.html files are generated, never edit them. After any change run
+  "node tools/build.mjs" and commit the results. Markers in double braces pull partials from src/partials/ or are
+  filled per page and language (see tools/build.mjs).
+  Spanish copy lives in this template (base language); English copy lives in assets/js/translations.js. A key
+  without a translation stops the build.
+  Prices live ONLY in the price tables of src/partials/fleet.html: the build (tools/lib/prices.mjs), prices.js and
+  booking.js read them from there.
+  Styles: assets/css/styles.css · Behaviour: assets/js/*.js · Icons from Lucide (ISC License).
+-->
+<html lang="es">
+<head>
+  <!-- Template only (removed by the build): keeps this source file out of search results if /src/ is ever crawled. -->
+  <meta name="robots" content="noindex" data-template-only>
+{{include:head.html}}
+  <title data-i18n="meta.title">Catamaranes y yates privados en Sosúa, Puerto Plata</title>
+  <meta name="description" content="Alquila un catamarán o un yate completo para tu grupo: 4 horas por la costa de Puerto Plata desde la playa de Sosúa. Para cruceristas, hoteles y residentes." data-i18n-content="meta.description">
+  <!-- Link preview (WhatsApp, Facebook…) uses the same title and description. Canonical, hreflang alternates,
+       og:url, og:locale and the JSON-LD are written per page by tools/build.mjs. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pop Catamaran Tours">
+  <meta property="og:title" content="Catamaranes y yates privados en Sosúa, Puerto Plata" data-i18n-content="meta.title">
+  <meta property="og:description" content="Alquila un catamarán o un yate completo para tu grupo: 4 horas por la costa de Puerto Plata desde la playa de Sosúa. Para cruceristas, hoteles y residentes." data-i18n-content="meta.description">
+  <meta property="og:image" content="https://popcatamarantours.com/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {{seo-head}}
+</head>
+<body>
+{{include:sprite.html}}
+
+{{include:header.html}}
+
+  <main id="main" data-menu-inert>
+    <!-- ============ Hero (Task 5 gives it Albamar's look) ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title" data-hero>
+      <h1 class="hero__title" id="hero-title" data-i18n="hero.title">Tu propio barco en la costa norte</h1>
+    </section>
+
+    <!-- ============ The fleet: six cards, each opening its boat sheet (src/partials/fleet.html) ============ -->
+    <section class="fleet" id="fleet" aria-labelledby="fleet-title">
+      <header class="section-head container">
+        <p class="tag" data-reveal="fade" data-i18n="fleet.tag">La flota</p>
+        <h2 class="section-head__title" id="fleet-title" data-words data-i18n="fleet.title">Catamaranes y yates privados</h2>
+        <p class="section-head__lead" data-words data-i18n="fleet.lead">Seis barcos, cada uno solo para tu grupo durante 4 horas. Toca uno para ver sus fotos, qué incluye y su precio.</p>
+      </header>
+      <div class="container">
+{{include:fleet.html}}
+      </div>
+    </section>
+  </main>
+
+{{include:footer.html}}
+</body>
+</html>

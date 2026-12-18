@@ -1,0 +1,111 @@
+/**
+ * schema.test.mjs — Tests for the JSON-LD graph of each page (tools/lib/schema.mjs).
+ * Run with: node --test "tools/test/*.test.mjs"
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildGraph } from '../lib/schema.mjs';
+
+const ORIGIN = 'https://popcatamarantours.com';
+const SITE = {
+  name: 'Pop Catamaran Tours',
+  origin: ORIGIN,
+  phone: '+1-829-627-7733',
+  phoneDisplay: '+1 (829) 627-7733',
+  email: 'popcruiseexcursions@gmail.com',
+  whatsappUrl: 'https://wa.me/18296277733',
+  logo: 'assets/img/favicon-192.png',
+  image: 'assets/img/og-image.jpg',
+  priceRange: 'US$900–US$1,300',
+  sameAs: [],
+  paymentAccepted: ['PayPal', 'Zelle', 'Cash App'],
+  knowsLanguage: ['es', 'en'],
+  areaServed: ['Sosúa', 'Puerto Plata'],
+  parent: { name: 'Puerto Plata Cruise Excursions', url: 'https://popcruiseexcursions.com/' },
+  languages: ['en', 'es']
+};
+const BOATS = [
+  { id: 'fp43', name: "Fountaine Pajot 43'", image: 'assets/img/boat-fp43.webp', price: 1100, capacity: 15 },
+  { id: 'libreterre', name: "Libreterre · Privilege 52'", image: 'assets/img/boat-libreterre.webp', price: 1250, capacity: 20 }
+];
+const FLEET = { name: 'Private catamarans and yachts', description: 'The whole boat for your group, 4 hours.' };
+const FAQ = [{ q: 'Is the price per person?', a: 'For the whole boat.' }];
+
+/**
+ * Finds the graph nodes of one @type.
+ * @param {object} graph - Result of buildGraph.
+ * @param {string} type - Schema.org type.
+ * @returns {object[]} Matching nodes.
+ */
+function nodes(graph, type) {
+  return graph['@graph'].filter((node) => node['@type'] === type);
+}
+
+/**
+ * Graph of a home page version.
+ * @param {string} lang - "en" or "es".
+ * @returns {object} The graph.
+ */
+function homeGraph(lang = 'en') {
+  const url = lang === 'en' ? `${ORIGIN}/` : `${ORIGIN}/es/`;
+  return buildGraph({
+    origin: ORIGIN, site: SITE, lang, url, homeUrl: url, pageType: 'home', title: 'Title', description: 'Description',
+    audience: 'Tourists', fleet: FLEET, boats: BOATS, faq: FAQ
+  });
+}
+
+test('home graph: TravelAgency with its parent, one trip with an offer per boat', () => {
+  const graph = homeGraph();
+  const [agency] = nodes(graph, 'TravelAgency');
+  assert.equal(agency.name, 'Pop Catamaran Tours');
+  assert.equal(agency['@id'], `${ORIGIN}/#org`);
+  assert.deepEqual(agency.parentOrganization, {
+    '@type': 'Organization', name: 'Puerto Plata Cruise Excursions', url: 'https://popcruiseexcursions.com/'
+  });
+  assert.equal(agency.paymentAccepted, 'PayPal, Zelle, Cash App');
+  const [trip] = nodes(graph, 'TouristTrip');
+  assert.equal(trip['@id'], `${ORIGIN}/#fleet`);
+  assert.equal(trip.name, FLEET.name);
+  assert.equal(trip.touristType, 'Tourists');
+  assert.deepEqual(trip.provider, { '@id': `${ORIGIN}/#org` });
+  assert.deepEqual(trip.offers.map((offer) => offer.price), [1100, 1250]);
+  assert.deepEqual(trip.offers.map((offer) => offer.eligibleQuantity.maxValue), [15, 20]);
+  assert.equal(trip.offers[1].url, `${ORIGIN}/#boat-libreterre-card`);
+  assert.equal(trip.offers[1].priceCurrency, 'USD');
+  assert.equal(trip.offers[1].name, "Libreterre · Privilege 52'");
+});
+
+test('home graph: the page, the site and the FAQ', () => {
+  const graph = homeGraph('es');
+  const [page] = nodes(graph, 'WebPage');
+  assert.equal(page.inLanguage, 'es');
+  assert.equal(page['@id'], `${ORIGIN}/es/#webpage`);
+  assert.deepEqual(nodes(graph, 'WebSite')[0].inLanguage, ['en', 'es']);
+  assert.equal(nodes(graph, 'FAQPage')[0].mainEntity[0].name, 'Is the price per person?');
+  assert.equal(nodes(graph, 'TouristTrip')[0]['@id'], `${ORIGIN}/es/#fleet`);
+});
+
+test('no FAQPage when the page has no questions', () => {
+  const graph = buildGraph({
+    origin: ORIGIN, site: SITE, lang: 'en', url: `${ORIGIN}/`, homeUrl: `${ORIGIN}/`, pageType: 'home', title: 'T',
+    description: 'D', audience: 'Tourists', fleet: FLEET, boats: BOATS, faq: []
+  });
+  assert.equal(nodes(graph, 'FAQPage').length, 0);
+});
+
+test('legal graph: the business, the site, the page and its breadcrumbs only', () => {
+  const url = `${ORIGIN}/privacy/`;
+  const graph = buildGraph({
+    origin: ORIGIN, site: SITE, lang: 'en', url, homeUrl: `${ORIGIN}/`, pageType: 'legal', title: 'Privacy',
+    description: 'D', audience: 'Tourists', fleet: FLEET, boats: BOATS, faq: [],
+    legalPage: { homeName: 'Home', pageName: 'Privacy policy' }
+  });
+  assert.deepEqual(graph['@graph'].map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', 'BreadcrumbList']);
+  const [crumbs] = nodes(graph, 'BreadcrumbList');
+  assert.deepEqual(crumbs.itemListElement.map((item) => item.name), ['Home', 'Privacy policy']);
+});
+
+test('never ratings or reviews', () => {
+  const text = JSON.stringify(homeGraph());
+  assert.ok(!/aggregateRating|review/i.test(text), text);
+});

@@ -1,0 +1,24 @@
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{{root-redirect}}
+  <meta name="theme-color" content="#1a1a1a">
+  <!-- Site icons: favicon.ico lives at the site root, where crawlers and browsers also ask for it without a link
+       (the "root" marker is the path back to the root from this page); then a 192 px PNG (Android, search results)
+       and the apple-touch-icon (180 px, opaque with square corners: iOS rounds them itself). -->
+  <link rel="icon" href="{{root}}favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <!--
+    Runs before first paint: flags JS support (CSS then hides what only the scripts reveal). Each language has
+    its own static page, so nothing is translated here. The timeout is a safety net: if the scripts fail, the
+    preloader is dismissed and the content is shown anyway.
+  -->
+  <script>
+    (function (root) {
+      root.classList.add('js');
+      setTimeout(function () { root.classList.add('is-loaded'); }, 10000);
+    })(document.documentElement);
+  </script>
+
+  <link rel="stylesheet" href="assets/css/styles.css">

@@ -60,37 +60,39 @@ test('jsonLdScript escapes "<"', () => {
   assert.deepEqual(JSON.parse(script.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, '')), { text: '</script><b>' });
 });
 
-test('llmsTxt lists the business, tours and pages', () => {
+test('llmsTxt lists the business, the boats with their prices, the transport and the pages', () => {
   const text = llmsTxt({
-    site: SITE,
-    summary: 'Local tour operator for cruise passengers.',
-    tours: [{
-      name: 'Damajagua Waterfalls',
-      url: 'https://popcatamarantours.com/#tour-damajagua',
-      description: 'Jump, swim and slide.',
-      from: 'US$50',
-      priceLines: ['1 to 5 people: US$100 with zipline, US$75 no zipline']
+    site: { ...SITE, name: 'Pop Catamaran Tours' },
+    summary: 'Private catamaran and yacht charters from Sosúa beach.',
+    boats: [{
+      name: 'Libreterre · Privilege 52\'',
+      url: 'https://popcatamarantours.com/#boat-libreterre-card',
+      description: 'A 52-foot sailing catamaran with a jacuzzi.',
+      priceLines: ['US$1,250 for the whole boat (up to 20 people), +US$25 per extra person; US$550 deposit to book']
     }],
-    ports: [{ title: 'Amber Cove shore excursions', url: 'https://popcatamarantours.com/amber-cove-excursions/' }],
+    transport: ['1 to 8 people: US$160 for the group'],
     languages: [{ title: 'Español', url: 'https://popcatamarantours.com/es/' }],
-    faq: [{ q: 'Will I make it back to my ship on time?', a: 'We plan every tour around your ship.' }]
+    faq: [{ q: 'Is the price per person or for the boat?', a: 'For the whole boat.' }]
   });
-  assert.ok(text.startsWith('# Puerto Plata Cruise Excursions'), text);
+  assert.ok(text.startsWith('# Pop Catamaran Tours'), text);
   assert.ok(text.includes('+1 (829) 627-7733'), text);
-  assert.ok(text.includes('[Damajagua Waterfalls](https://popcatamarantours.com/#tour-damajagua)'), text);
-  assert.ok(text.includes('From US$50'), text);
-  assert.ok(text.includes('1 to 5 people: US$100 with zipline'), text);
-  assert.ok(text.includes('https://popcatamarantours.com/amber-cove-excursions/'), text);
+  assert.ok(text.includes('## Private boats'), text);
+  assert.ok(text.includes('[Libreterre · Privilege 52\'](https://popcatamarantours.com/#boat-libreterre-card)'), text);
+  assert.ok(text.includes('  - US$1,250 for the whole boat (up to 20 people), +US$25 per extra person; US$550 deposit to book'), text);
+  assert.ok(text.includes('## Transport from the cruise port'), text);
+  assert.ok(text.includes('- 1 to 8 people: US$160 for the group'), text);
+  assert.ok(!text.includes('## Cruise ports'), text);
+  assert.ok(!text.includes('## Tours'), text);
   assert.ok(text.includes('https://popcatamarantours.com/es/'), text);
-  assert.ok(text.includes('Will I make it back to my ship on time?'), text);
+  assert.ok(text.includes('### Is the price per person or for the boat?'), text);
 });
 
 test('llmsTxt lists the legal pages before the booking questions', () => {
   const text = llmsTxt({
     site: SITE,
-    summary: 'Local tour operator for cruise passengers.',
-    tours: [],
-    ports: [],
+    summary: 'Private boats.',
+    boats: [],
+    transport: [],
     policies: [{ title: 'Booking terms', url: 'https://popcatamarantours.com/booking-terms/' }],
     languages: [],
     faq: [{ q: 'How do I pay?', a: 'A deposit, then the rest in person.' }]

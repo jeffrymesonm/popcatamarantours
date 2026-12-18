@@ -111,22 +111,23 @@ function linkList(links) {
 /**
  * llms.txt: a plain-English summary of the business for AI assistants (llmstxt.org format).
  * @param {{
- *   site: {name: string, origin: string, phoneDisplay: string, whatsappUrl: string, email: string},
+ *   site: {name: string, origin: string, phoneDisplay: string, whatsappUrl: string, email: string,
+ *     paymentAccepted?: string[]},
  *   summary: string,
- *   tours: Array<{name: string, url: string, description: string, from: string|null, priceLines: string[]}>,
- *   ports: Array<{title: string, url: string}>,
+ *   boats: Array<{name: string, url: string, description: string, priceLines: string[]}>,
+ *   transport: string[],
  *   policies?: Array<{title: string, url: string}>,
  *   languages: Array<{title: string, url: string}>,
  *   faq: Array<{q: string, a: string}>
  * }} input
- *   policies = the legal pages (privacy policy, booking terms), listed before the booking questions.
+ *   transport = one line per group size of the round trip cruise port ↔ Sosúa; policies = the legal pages (privacy
+ *   policy, booking terms), listed before the booking questions.
  * @returns {string} Markdown document.
  */
-export function llmsTxt({ site, summary, tours, ports, policies = [], languages, faq }) {
-  const tourBlocks = tours.map((tour) => {
-    const price = tour.from ? ` From ${tour.from}.` : ' Price on request (depends on group size).';
-    const details = tour.priceLines.map((line) => `  - ${line}`).join('\n');
-    return `- [${tour.name}](${tour.url}): ${tour.description}${price}${details ? `\n${details}` : ''}`;
+export function llmsTxt({ site, summary, boats, transport, policies = [], languages, faq }) {
+  const boatBlocks = boats.map((boat) => {
+    const details = boat.priceLines.map((line) => `  - ${line}`).join('\n');
+    return `- [${boat.name}](${boat.url}): ${boat.description}${details ? `\n${details}` : ''}`;
   });
   const questions = faq.map(({ q, a }) => `### ${q}\n\n${a}`);
   return [
@@ -137,18 +138,20 @@ export function llmsTxt({ site, summary, tours, ports, policies = [], languages,
     `- Website: ${site.origin}/`,
     `- WhatsApp: ${site.phoneDisplay} (${site.whatsappUrl})`,
     `- Email: ${site.email}`,
-    '- Location: Puerto Plata, Dominican Republic',
+    '- Departure: Sosúa beach, Puerto Plata, Dominican Republic',
     ...(site.paymentAccepted && site.paymentAccepted.length ? [`- Payment: ${site.paymentAccepted.join(', ')}`] : []),
     '',
-    '## Tours',
+    '## Private boats',
     '',
-    'Prices in US dollars. Per-person prices depend on the size of the group.',
+    'Prices in US dollars, for the whole boat (not per person), for 4 hours. Each person above a boat\'s capacity pays extra.',
     '',
-    ...tourBlocks,
+    ...boatBlocks,
     '',
-    '## Cruise ports',
+    '## Transport from the cruise port',
     '',
-    linkList(ports),
+    'Optional round trip between the cruise port (Amber Cove or Taíno Bay) and Sosúa beach, for the whole group. From hotels and the airport it is quoted on WhatsApp.',
+    '',
+    ...transport.map((line) => `- ${line}`),
     '',
     '## Booking and policies',
     '',

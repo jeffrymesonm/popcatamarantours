@@ -1,0 +1,55 @@
+  <a class="skip-link" href="#main" data-i18n="nav.skip">Saltar al contenido</a>
+
+  <!-- ============ Top bar + fullscreen menu (menu.js). Shared partial src/partials/header.html. ============
+       The language links go to this page in the other language (lang-url marker); the current one carries
+       aria-current. i18n.js remembers the choice for the root redirect. -->
+  <header class="site-nav" data-menu-root>
+    <div class="site-nav__bar container">
+      <a class="site-nav__logo" href="{{home}}" aria-label="Pop Catamaran Tours, ir al inicio" data-i18n-aria-label="nav.home">Pop Catamaran Tours</a>
+      <div class="site-nav__actions">
+        <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria-label="nav.language">
+          <a class="lang-switch__option" href="{{lang-url:en}}" hreflang="en" lang="en" data-lang-option="en"{{current:en}} title="English">EN</a>
+          <a class="lang-switch__option" href="{{lang-url:es}}" hreflang="es" lang="es" data-lang-option="es"{{current:es}} title="Español">ES</a>
+        </div>
+        <a class="btn btn--primary site-nav__cta" href="{{home}}#booking" data-i18n="nav.book">Reservar</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
+                aria-label="Abrir menú" data-i18n-aria-label="nav.openMenu" data-menu-toggle>
+          <span class="menu-toggle__line"></span>
+          <span class="menu-toggle__line"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="menu" id="site-menu" aria-label="Menú principal" data-i18n-aria-label="nav.main" data-menu inert>
+      <ul class="menu__list">
+        <li class="menu__item">
+          <a class="menu__link" href="{{home}}#fleet" style="--i: 0">
+            <span class="menu__label" data-i18n="nav.fleet">La flota</span>
+            <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+        </li>
+        <li class="menu__item">
+          <a class="menu__link" href="{{home}}#how" style="--i: 1">
+            <span class="menu__label" data-i18n="nav.how">Cómo funciona</span>
+            <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+        </li>
+        <li class="menu__item">
+          <a class="menu__link" href="{{home}}#faq" style="--i: 2">
+            <span class="menu__label" data-i18n="nav.faq">Preguntas</span>
+            <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+        </li>
+        <li class="menu__item">
+          <a class="menu__link" href="{{home}}#booking" style="--i: 3">
+            <span class="menu__label" data-i18n="nav.booking">Reservar</span>
+            <svg class="menu__icon" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+        </li>
+      </ul>
+      <div class="lang-switch lang-switch--menu" role="group" aria-label="Idioma" data-i18n-aria-label="nav.language">
+        <a class="lang-switch__option" href="{{lang-url:en}}" hreflang="en" lang="en" data-lang-option="en"{{current:en}}>English</a>
+        <a class="lang-switch__option" href="{{lang-url:es}}" hreflang="es" lang="es" data-lang-option="es"{{current:es}}>Español</a>
+      </div>
+    </nav>
+  </header>
