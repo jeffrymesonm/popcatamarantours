@@ -1374,6 +1374,313 @@ html:not(.js) .faq__icon {
   color: rgba(255, 255, 255, 0.75);
 }
 
+/* Booking form inside the frosted card (booking.js). White text on glass, as Albamar's contact form. */
+.booking-card__lead {
+  margin: -0.75rem 0 1.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9375rem;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.booking-form__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.125rem;
+}
+
+.booking-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.booking-field__label {
+  padding: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.8125rem;
+}
+
+.field--select {
+  padding-right: 2.75rem;
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 1rem center;
+  background-repeat: no-repeat;
+  background-size: 1.125rem;
+  cursor: pointer;
+}
+
+.field--select option {
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* Native date and time pickers drawn for a dark field. */
+.booking-form input[type="date"],
+.booking-form input[type="time"] {
+  color-scheme: dark;
+}
+
+.booking-field__error {
+  color: var(--color-error);
+  font-size: 0.8125rem;
+}
+
+.booking-origin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.booking-origin__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Origin choices: radio buttons drawn as frosted pills; the chosen one turns cream. */
+.choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: inline-flex;
+  align-items: center;
+  height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.9375rem;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.choice input:checked + span {
+  border-color: var(--color-bg);
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.booking-origin[aria-invalid="true"] .choice span {
+  border-color: var(--color-error);
+}
+
+.booking-group {
+  display: grid;
+  gap: 1.125rem;
+  padding: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.booking-group[hidden] {
+  display: none;
+}
+
+/* On/off switch: a checkbox drawn as a track with a knob. */
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  width: 2.5rem;
+  height: 1.5rem;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.switch__track {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background-color 0.2s ease;
+}
+
+.switch__track::after {
+  content: "";
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--color-white);
+  transition: transform 0.2s ease;
+}
+
+.switch input:checked + .switch__track {
+  background: var(--color-accent);
+}
+
+.switch input:checked + .switch__track::after {
+  transform: translateX(1rem);
+}
+
+.switch input:focus-visible + .switch__track {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.booking-estimate {
+  padding: 1rem 1.125rem;
+  border-radius: var(--radius);
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.booking-estimate__empty {
+  font-size: 0.9375rem;
+  opacity: 0.8;
+}
+
+.booking-estimate__list {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+}
+
+.booking-estimate__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9375rem;
+}
+
+.booking-estimate__row dt {
+  opacity: 0.8;
+}
+
+.booking-estimate__row dd {
+  margin: 0;
+  text-align: right;
+}
+
+.booking-estimate__row--total {
+  margin-top: 0.25rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.booking-estimate__row--total dt {
+  opacity: 1;
+}
+
+.booking-estimate__row--deposit {
+  color: #ecd8ae;
+}
+
+.booking-form__notice {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.8125rem;
+}
+
+.booking-form__actions {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.contact-form__submit,
+.booking-form__email {
+  gap: 0.5rem;
+}
+
+.contact-form__submit svg,
+.booking-form__email svg,
+.booking-card__link svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+
+.booking-form__email {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 3.25rem;
+  padding: 0 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: var(--radius);
+  color: var(--color-white);
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+}
+
+.booking-form__email:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.booking-form__status {
+  font-size: 0.875rem;
+}
+
+.booking-form__status:empty {
+  display: none;
+}
+
+.booking-form__status.is-error {
+  color: var(--color-error);
+}
+
+.booking-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.booking-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+}
+
+.booking-card__link:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
 /* ============ Footer ============ */
 .site-footer {
   padding: var(--section-space) 0 2.5rem;
@@ -1570,6 +1877,16 @@ html:not(.js) .faq__icon {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* The booking form is longer than Albamar's contact form: its card takes the full width on tablets. */
+  .booking-card {
+    width: 100%;
+  }
+
+  .booking-form__row,
+  .booking-form__actions {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
   .footer-col {
     width: auto;
   }
@@ -1650,6 +1967,10 @@ html:not(.js) .faq__icon {
   .contact-card {
     width: 41.6667%;
   }
+
+  .booking-card {
+    width: 58.3333%;
+  }
 }
 
 @media (min-width: 1280px) {
@@ -1692,6 +2013,17 @@ html:not(.js) .faq__icon {
   .contact-card__title {
     font-size: 2.25rem;
     line-height: 2.5rem;
+  }
+}
+
+/* Phones: the booking card uses the page width (Albamar's extra side padding left only ~280px for the form). */
+@media (max-width: 767px) {
+  .booking .contact__wrap {
+    padding-inline: 0;
+  }
+
+  .booking-card {
+    padding: 1.25rem;
   }
 }
 

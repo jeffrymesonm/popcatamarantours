@@ -518,6 +518,72 @@ test('the FAQ says availability first, then the deposit, and the cancellation po
   assert.doesNotMatch(en, /weather|rain|storm/i, 'no weather rule (the policy is copied unchanged)');
 });
 
+/**
+ * The booking form of a page.
+ * @param {string} html - Page markup.
+ * @returns {string} The <form data-booking-form> markup.
+ */
+function bookingForm(html) {
+  const match = html.match(/<form\b[^>]*data-booking-form[^>]*>[\s\S]*?<\/form>/);
+  assert.ok(match, 'booking form');
+  return match[0];
+}
+
+test('booking form: method="dialog", boats in fleet order, origin radios with none checked, no PayPal', () => {
+  for (const file of MAIN_PAGES) {
+    const html = read(file);
+    const form = bookingForm(html);
+    assert.match(form, /^<form\b[^>]*\smethod="dialog"/, `${file}: method dialog`);
+    const select = form.match(/<select\b[^>]*\bid="booking-boat"[^>]*>([\s\S]*?)<\/select>/)[1];
+    assert.deepEqual([...select.matchAll(/<option value="([^"]+)"/g)].map((match) => match[1]), BOAT_IDS, `${file}: boats`);
+    const radios = [...form.matchAll(/<input\b[^>]*\bname="origin"[^>]*>/g)].map((match) => match[0]);
+    assert.deepEqual(radios.map((radio) => radio.match(/value="([^"]+)"/)[1]), ['cruise', 'hotel', 'own'], `${file}: origins`);
+    assert.ok(radios.every((radio) => !/\schecked\b/.test(radio)), `${file}: no origin preselected`);
+    for (const name of ['date', 'people', 'name', 'occasion', 'ship', 'allAboard', 'port', 'portTransfer', 'hotel', 'hotelTransfer']) {
+      assert.match(form, new RegExp(`\\sname="${name}"`), `${file}: field ${name}`);
+    }
+    assert.doesNotMatch(form, /\sname="email"/, `${file}: no email field (as in Pop Cruise)`);
+    assert.doesNotMatch(html, /paypal\.com|data-paypal/i, `${file}: no PayPal`);
+    assert.match(html, /<section class="contact booking" id="booking"/, `${file}: booking section`);
+  }
+});
+
+test('booking form: cruise fields (port, ship, all aboard, port transfer) and hotel fields (hotel, transfer) start hidden', () => {
+  for (const file of MAIN_PAGES) {
+    const form = bookingForm(read(file));
+    assert.ok(/<div class="booking-group" data-origin-group="cruise" hidden>/.test(form), `${file}: cruise group hidden`);
+    assert.ok(/<div class="booking-group" data-origin-group="hotel" hidden>/.test(form), `${file}: hotel group hidden`);
+    const cruisePart = form.split('data-origin-group="cruise"')[1].split('data-origin-group="hotel"')[0];
+    for (const name of ['port', 'ship', 'allAboard', 'portTransfer']) assert.match(cruisePart, new RegExp(`\\sname="${name}"`), `${file}: ${name} in the cruise group`);
+    const hotelPart = form.split('data-origin-group="hotel"')[1];
+    for (const name of ['hotel', 'hotelTransfer']) assert.match(hotelPart, new RegExp(`\\sname="${name}"`), `${file}: ${name} in the hotel group`);
+    assert.match(form, /<option value="unsure" selected/, `${file}: port defaults to "not sure yet"`);
+    assert.match(form, /<input\b[^>]*\sname="people"[^>]*\smin="1"[^>]*\smax="50"/, `${file}: 1 to 50 people`);
+  }
+});
+
+test('without JavaScript the WhatsApp and email buttons still reach the business', () => {
+  for (const file of MAIN_PAGES) {
+    const html = read(file);
+    const booking = html.split('id="booking"')[1].split('</section>')[0];
+    assert.match(booking, /<a\b[^>]*href="https:\/\/wa\.me\/18296277733"/, `${file}: WhatsApp link`);
+    assert.match(booking, /<a\b[^>]*href="mailto:popcruiseexcursions@gmail\.com"/, `${file}: email link`);
+    assert.match(booking, /<button class="contact-form__submit" type="submit"/, `${file}: WhatsApp button`);
+    assert.match(booking, /<button\b[^>]*type="button"[^>]*data-booking-email="popcruiseexcursions@gmail\.com"/, `${file}: email button`);
+    assert.match(booking, /<noscript>/, `${file}: no-JS note`);
+  }
+});
+
+test('scripts load in order: translations, i18n, prices, booking-core, whatsapp, booking', () => {
+  const order = ['translations', 'i18n', 'prices', 'booking-core', 'whatsapp', 'booking'];
+  for (const file of MAIN_PAGES) {
+    const scripts = [...read(file).matchAll(/<script src="(?:\.\.\/)?assets\/js\/([\w-]+)\.js\?v=[0-9a-f]{8}" defer><\/script>/g)].map((match) => match[1]);
+    const positions = order.map((name) => scripts.indexOf(name));
+    assert.ok(positions.every((position) => position > -1), `${file}: all present (${scripts.join(', ')})`);
+    assert.deepEqual([...positions].sort((a, b) => a - b), positions, `${file}: in order`);
+  }
+});
+
 test('sitemap lists both versions of every page with alternates', () => {
   const xml = read('sitemap.xml');
   assert.ok(xml.startsWith('<?xml'), 'XML declaration first');
