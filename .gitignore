@@ -1,0 +1,19 @@
+# Purpose: keep internal notes, agent scratch and raw media out of the public GitHub Pages repo.
+
+# Internal notes (pending client items, project summary). Kept local only.
+/README.md
+/PROJECT_INFO.md
+
+# Raw client videos (sources of assets/video). The page does not use them.
+/*.mp4
+
+# OS / editor / tooling noise
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.playwright-mcp/
+
+# Internal design docs, plans and agent scratch (not part of the public site)
+/docs/
+/.superpowers/
