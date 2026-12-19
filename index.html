@@ -46,7 +46,7 @@
 
   <link rel="preload" href="assets/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=e4d55b57">
+  <link rel="stylesheet" href="assets/css/styles.css?v=991c3204">
   <title data-i18n="meta.title">Private Catamarans and Yachts in Sosúa, Puerto Plata</title>
   <meta name="description" content="Charter a whole catamaran or yacht for your group: 4 hours along the Puerto Plata coast from Sosúa beach. For cruise passengers, hotel guests and locals." data-i18n-content="meta.description">
   <meta property="og:type" content="website">
@@ -75,6 +75,18 @@
     </symbol>
     <symbol id="icon-plus" viewBox="0 0 24 24">
       <path d="M5 12h14M12 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 18-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <path d="M9 5v14M15 5v14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M7 4.5 19 12 7 19.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
     </symbol>
     <symbol id="icon-check" viewBox="0 0 24 24">
       <path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
@@ -167,8 +179,20 @@
   <main id="main" data-menu-inert>
     <div class="hero hero--still" id="top" data-hero>
       <section class="hero__stage" aria-labelledby="hero-title">
-        <video class="hero__video" poster="assets/img/hero-catamaran.webp" muted playsinline preload="none"
-               aria-hidden="true" data-hero-video></video>
+        <div class="hero__slides" role="group" aria-label="Photos of the boats" data-i18n-aria-label="hero.photos" data-hero-carousel>
+          <img class="hero__slide is-active" data-hero-slide="libreterre" src="assets/img/hero-catamaran.webp" width="1280" height="720" fetchpriority="high"
+               alt="Side view of the Libreterre with its name painted on the hull" data-i18n-alt="boats.libreterre.alt2" decoding="async">
+          <img class="hero__slide" data-hero-slide="viking" src="assets/img/boat-viking.webp" width="1000" height="750" style="object-position: 50% 60%"
+               alt="The white Viking moored in turquoise water" data-i18n-alt="boats.viking.alt" loading="lazy" decoding="async" hidden>
+          <img class="hero__slide" data-hero-slide="cat-jacuzzi" src="assets/img/boat-cat-jacuzzi-6.webp" width="1000" height="750" style="object-position: 50% 40%"
+               alt="The catamaran at anchor beyond some palm-thatched roofs, seen from above" data-i18n-alt="boats.cat-jacuzzi.alt" loading="lazy" decoding="async" hidden>
+          <img class="hero__slide" data-hero-slide="yacht-jacuzzi" src="assets/img/boat-yacht-jacuzzi.webp" width="722" height="1000" style="object-position: 50% 60%"
+               alt="A blue-hulled yacht moored near the shore" data-i18n-alt="boats.yacht-jacuzzi.alt" loading="lazy" decoding="async" hidden>
+          <img class="hero__slide" data-hero-slide="fp43" src="assets/img/boat-fp43.webp" width="720" height="960" style="object-position: 50% 45%"
+               alt="Aerial view of the Fountaine Pajot sailing off Puerto Plata" data-i18n-alt="boats.fp43.alt" loading="lazy" decoding="async" hidden>
+          <img class="hero__slide" data-hero-slide="ocean-king" src="assets/img/boat-ocean-king.webp" width="720" height="523" style="object-position: 60% 50%"
+               alt="The Ocean King IV moored in turquoise water" data-i18n-alt="boats.ocean-king.alt" loading="lazy" decoding="async" hidden>
+        </div>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="hero__blur" aria-hidden="true"></div>
         <div class="hero__content container" data-hero-content>
@@ -181,6 +205,26 @@
             </div>
           </div>
         </div>
+        <div class="hero__controls container" data-hero-controls hidden>
+          <button class="hero__control" type="button" aria-label="Previous photo" data-i18n-aria-label="hero.prev" data-hero-prev>
+            <svg aria-hidden="true" focusable="false"><use href="#icon-chevron-left"></use></svg>
+          </button>
+          <div class="hero__dots">
+            <button class="hero__dot" type="button" data-hero-dot="libreterre" aria-label="Libreterre · Privilege 52'" aria-current="true"></button>
+            <button class="hero__dot" type="button" data-hero-dot="viking" aria-label="Viking 48'"></button>
+            <button class="hero__dot" type="button" data-hero-dot="cat-jacuzzi" aria-label="Catamaran with jacuzzi" data-i18n-aria-label="boats.cat-jacuzzi.name"></button>
+            <button class="hero__dot" type="button" data-hero-dot="yacht-jacuzzi" aria-label="Yacht with jacuzzi" data-i18n-aria-label="boats.yacht-jacuzzi.name"></button>
+            <button class="hero__dot" type="button" data-hero-dot="fp43" aria-label="Fountaine Pajot 43'"></button>
+            <button class="hero__dot" type="button" data-hero-dot="ocean-king" aria-label="The Ocean King IV"></button>
+          </div>
+          <button class="hero__control" type="button" aria-label="Next photo" data-i18n-aria-label="hero.next" data-hero-next>
+            <svg aria-hidden="true" focusable="false"><use href="#icon-chevron-right"></use></svg>
+          </button>
+          <button class="hero__control" type="button" aria-label="Pause the photos" data-i18n-aria-label="hero.pause" aria-pressed="false" data-hero-toggle>
+            <svg class="hero__pause" aria-hidden="true" focusable="false"><use href="#icon-pause"></use></svg>
+            <svg class="hero__play" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
+          </button>
+        </div>
       </section>
     </div>
 
@@ -188,8 +232,8 @@
       <div class="container statement__inner">
         <h2 class="statement__title" id="statement-title" data-text-fill data-i18n="statement.title">The whole boat, just for your group.</h2>
         <div class="statement__media media-frame">
-          <img class="media-frame__img" src="assets/img/statement.webp" width="1280" height="1101"
-               alt="A girl snorkeling among sergeant major fish, above white sand" data-i18n-alt="statement.alt"
+          <img class="media-frame__img" src="assets/img/boat-cat-jacuzzi-2.webp" width="750" height="1000" style="object-position: 50% 15%"
+               alt="A group celebrating on the catamaran’s top deck, under a clear sky" data-i18n-alt="statement.alt"
                loading="lazy" decoding="async" data-zoom>
         </div>
       </div>
@@ -271,14 +315,12 @@
           <img data-photo="2" src="assets/img/boat-fp43-2.webp" alt="The catamaran from high above, at an angle" data-i18n-alt="boats.fp43.alt2" width="562" height="1000" loading="lazy" decoding="async" hidden>
           <img data-photo="3" src="assets/img/boat-fp43-3.webp" alt="A group aboard the catamaran, photographed from another boat" data-i18n-alt="boats.fp43.alt3" width="562" height="1000" loading="lazy" decoding="async" hidden>
           <img data-photo="4" src="assets/img/boat-snorkel-1.webp" alt="Snorkeler surrounded by striped fish in clear water" data-i18n-alt="boats.snorkel.alt" width="659" height="465" loading="lazy" decoding="async" hidden>
-          <img data-photo="5" src="assets/img/boat-snorkel-2.webp" alt="Girl in a dive mask swimming among fish over a sandy bottom" data-i18n-alt="boats.snorkel.alt2" width="1000" height="860" loading="lazy" decoding="async" hidden>
         </div>
         <div class="boat-gallery__thumbs" role="group" aria-label="Boat photos" data-i18n-aria-label="boats.photos">
           <button class="boat-gallery__thumb" type="button" aria-pressed="true" data-photo-thumb="1"><img src="assets/img/boat-fp43-1-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="2"><img src="assets/img/boat-fp43-2-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="3"><img src="assets/img/boat-fp43-3-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="4"><img src="assets/img/boat-snorkel-1-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
-          <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="5"><img src="assets/img/boat-snorkel-2-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
         </div>
       </figure>
       <div class="boat-sheet__text">
@@ -323,12 +365,10 @@
         <div class="boat-gallery__stage">
           <img data-photo="1" src="assets/img/boat-ocean-king.webp" alt="The Ocean King IV moored in turquoise water" data-i18n-alt="boats.ocean-king.alt" width="720" height="523" loading="lazy" decoding="async">
           <img data-photo="2" src="assets/img/boat-snorkel-1.webp" alt="Snorkeler surrounded by striped fish in clear water" data-i18n-alt="boats.snorkel.alt" width="659" height="465" loading="lazy" decoding="async" hidden>
-          <img data-photo="3" src="assets/img/boat-snorkel-2.webp" alt="Girl in a dive mask swimming among fish over a sandy bottom" data-i18n-alt="boats.snorkel.alt2" width="1000" height="860" loading="lazy" decoding="async" hidden>
         </div>
         <div class="boat-gallery__thumbs" role="group" aria-label="Boat photos" data-i18n-aria-label="boats.photos">
           <button class="boat-gallery__thumb" type="button" aria-pressed="true" data-photo-thumb="1"><img src="assets/img/boat-ocean-king-1-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="2"><img src="assets/img/boat-snorkel-1-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
-          <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="3"><img src="assets/img/boat-snorkel-2-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
         </div>
       </figure>
       <div class="boat-sheet__text">
@@ -375,7 +415,6 @@
           <img data-photo="3" src="assets/img/boat-libreterre-3.webp" alt="The Libreterre’s slide running down from the stern" data-i18n-alt="boats.libreterre.alt3" width="1000" height="563" loading="lazy" decoding="async" hidden>
           <img data-photo="4" src="assets/img/boat-libreterre-4.webp" alt="Skewers and chicken on the onboard grill" data-i18n-alt="boats.libreterre.alt4" width="750" height="1000" loading="lazy" decoding="async" hidden>
           <img data-photo="5" src="assets/img/boat-snorkel-1.webp" alt="Snorkeler surrounded by striped fish in clear water" data-i18n-alt="boats.snorkel.alt" width="659" height="465" loading="lazy" decoding="async" hidden>
-          <img data-photo="6" src="assets/img/boat-snorkel-2.webp" alt="Girl in a dive mask swimming among fish over a sandy bottom" data-i18n-alt="boats.snorkel.alt2" width="1000" height="860" loading="lazy" decoding="async" hidden>
         </div>
         <div class="boat-gallery__thumbs" role="group" aria-label="Boat photos" data-i18n-aria-label="boats.photos">
           <button class="boat-gallery__thumb" type="button" aria-pressed="true" data-photo-thumb="1"><img src="assets/img/boat-libreterre-1-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
@@ -383,7 +422,6 @@
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="3"><img src="assets/img/boat-libreterre-3-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="4"><img src="assets/img/boat-libreterre-4-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="5"><img src="assets/img/boat-snorkel-1-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
-          <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="6"><img src="assets/img/boat-snorkel-2-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
         </div>
       </figure>
       <div class="boat-sheet__text">
@@ -434,7 +472,6 @@
           <img data-photo="6" src="assets/img/boat-cat-jacuzzi-4.webp" alt="An intimate wedding at the front of the catamaran" data-i18n-alt="boats.cat-jacuzzi.alt6" width="1000" height="562" loading="lazy" decoding="async" hidden>
           <img data-photo="7" src="assets/img/boat-cat-jacuzzi-5.webp" alt="Guests eating on board mid-party" data-i18n-alt="boats.cat-jacuzzi.alt7" width="1000" height="664" loading="lazy" decoding="async" hidden>
           <img data-photo="8" src="assets/img/boat-snorkel-1.webp" alt="Snorkeler surrounded by striped fish in clear water" data-i18n-alt="boats.snorkel.alt" width="659" height="465" loading="lazy" decoding="async" hidden>
-          <img data-photo="9" src="assets/img/boat-snorkel-2.webp" alt="Girl in a dive mask swimming among fish over a sandy bottom" data-i18n-alt="boats.snorkel.alt2" width="1000" height="860" loading="lazy" decoding="async" hidden>
         </div>
         <div class="boat-gallery__thumbs" role="group" aria-label="Boat photos" data-i18n-aria-label="boats.photos">
           <button class="boat-gallery__thumb" type="button" aria-pressed="true" data-photo-thumb="1"><img src="assets/img/boat-cat-jacuzzi-6-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
@@ -445,7 +482,6 @@
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="6"><img src="assets/img/boat-cat-jacuzzi-4-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="7"><img src="assets/img/boat-cat-jacuzzi-5-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="8"><img src="assets/img/boat-snorkel-1-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
-          <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="9"><img src="assets/img/boat-snorkel-2-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
         </div>
       </figure>
       <div class="boat-sheet__text">
@@ -490,14 +526,12 @@
           <img data-photo="2" src="assets/img/boat-viking-2.webp" alt="The Viking from a drone, with people on the aft deck" data-i18n-alt="boats.viking.alt2" width="1000" height="696" loading="lazy" decoding="async" hidden>
           <img data-photo="3" src="assets/img/boat-viking-3.webp" alt="A couple holding up two large fish on board" data-i18n-alt="boats.viking.alt3" width="750" height="1000" loading="lazy" decoding="async" hidden>
           <img data-photo="4" src="assets/img/boat-snorkel-1.webp" alt="Snorkeler surrounded by striped fish in clear water" data-i18n-alt="boats.snorkel.alt" width="659" height="465" loading="lazy" decoding="async" hidden>
-          <img data-photo="5" src="assets/img/boat-snorkel-2.webp" alt="Girl in a dive mask swimming among fish over a sandy bottom" data-i18n-alt="boats.snorkel.alt2" width="1000" height="860" loading="lazy" decoding="async" hidden>
         </div>
         <div class="boat-gallery__thumbs" role="group" aria-label="Boat photos" data-i18n-aria-label="boats.photos">
           <button class="boat-gallery__thumb" type="button" aria-pressed="true" data-photo-thumb="1"><img src="assets/img/boat-viking-1-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="2"><img src="assets/img/boat-viking-2-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="3"><img src="assets/img/boat-viking-3-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="4"><img src="assets/img/boat-snorkel-1-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
-          <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="5"><img src="assets/img/boat-snorkel-2-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
         </div>
       </figure>
       <div class="boat-sheet__text">
@@ -545,14 +579,12 @@
           <img data-photo="2" src="assets/img/boat-yacht-jacuzzi-2.webp" alt="The yacht’s front jacuzzi, with paddle boards beside it" data-i18n-alt="boats.yacht-jacuzzi.alt2" width="562" height="1000" loading="lazy" decoding="async" hidden>
           <img data-photo="3" src="assets/img/boat-yacht-jacuzzi-3.webp" alt="Two people enjoying the jacuzzi on deck" data-i18n-alt="boats.yacht-jacuzzi.alt3" width="749" height="1000" loading="lazy" decoding="async" hidden>
           <img data-photo="4" src="assets/img/boat-snorkel-1.webp" alt="Snorkeler surrounded by striped fish in clear water" data-i18n-alt="boats.snorkel.alt" width="659" height="465" loading="lazy" decoding="async" hidden>
-          <img data-photo="5" src="assets/img/boat-snorkel-2.webp" alt="Girl in a dive mask swimming among fish over a sandy bottom" data-i18n-alt="boats.snorkel.alt2" width="1000" height="860" loading="lazy" decoding="async" hidden>
         </div>
         <div class="boat-gallery__thumbs" role="group" aria-label="Boat photos" data-i18n-aria-label="boats.photos">
           <button class="boat-gallery__thumb" type="button" aria-pressed="true" data-photo-thumb="1"><img src="assets/img/boat-yacht-jacuzzi-1-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="2"><img src="assets/img/boat-yacht-jacuzzi-2-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="3"><img src="assets/img/boat-yacht-jacuzzi-3-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
           <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="4"><img src="assets/img/boat-snorkel-1-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
-          <button class="boat-gallery__thumb" type="button" aria-pressed="false" data-photo-thumb="5"><img src="assets/img/boat-snorkel-2-thumb.webp" alt="" width="240" height="180" loading="lazy" decoding="async"></button>
         </div>
       </figure>
       <div class="boat-sheet__text">
@@ -1029,11 +1061,12 @@
     </div>
   </footer>
 
-  <script src="assets/js/translations.js?v=8606eb32" defer></script>
+  <script src="assets/js/translations.js?v=04a39760" defer></script>
   <script src="assets/js/i18n.js?v=067aea47" defer></script>
   <script src="assets/js/words.js?v=427f3ba5" defer></script>
   <script src="assets/js/hero-video.js?v=d5e7db3f" defer></script>
-  <script src="assets/js/preloader.js?v=0168b0e8" defer></script>
+  <script src="assets/js/preloader.js?v=56a61845" defer></script>
+  <script src="assets/js/hero-carousel.js?v=b43fb7a0" defer></script>
   <script src="assets/js/menu.js?v=4cc95a98" defer></script>
   <script src="assets/js/scroll-effects.js?v=ffdaff1c" defer></script>
   <script src="assets/js/reveal.js?v=1fdf1c35" defer></script>

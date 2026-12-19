@@ -32,13 +32,13 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   {{seo-head}}
-  <!-- The hero photo (the video's poster) is the largest thing above the fold: fetched alongside the CSS. -->
+  <!-- The first photo of the hero is the largest thing above the fold: fetched alongside the CSS. -->
   <link rel="preload" as="image" href="assets/img/hero-catamaran.webp" fetchpriority="high">
 </head>
 <body>
 {{include:sprite.html}}
 
-  <!-- ============ Preloader (only with JS; fades out once the hero photo or video is ready: preloader.js) ============ -->
+  <!-- ============ Preloader (only with JS; fades out once the first hero photo is ready: preloader.js) ============ -->
   <div class="preloader" aria-hidden="true" data-preloader>
     <div class="preloader__inner">
       <p class="preloader__label">
@@ -53,13 +53,26 @@
 
   <main id="main" data-menu-inert>
     <!-- ============ Hero ============
-         Still for now (hero--still): the <video> has only its poster. When the video arrives, add
-         data-src="assets/video/hero.mp4" and data-src-small="assets/video/hero-small.mp4" and drop hero--still:
-         hero-video.js loads it and scroll-effects.js plays it with the scroll. -->
+         One screen (hero--still) with a photo of each boat, changing on their own: hero-carousel.js. Only the first one
+         loads with the page (also preloaded in the head); the others stay hidden until their turn. Each has its dot, in
+         the same order. object-position keeps the boat in view where the screen crops the photo.
+         hero-video.js and the video part of scroll-effects.js do nothing while there is no <video data-hero-video>. -->
     <div class="hero hero--still" id="top" data-hero>
       <section class="hero__stage" aria-labelledby="hero-title">
-        <video class="hero__video" poster="assets/img/hero-catamaran.webp" muted playsinline preload="none"
-               aria-hidden="true" data-hero-video></video>
+        <div class="hero__slides" role="group" aria-label="Fotos de los barcos" data-i18n-aria-label="hero.photos" data-hero-carousel>
+          <img class="hero__slide is-active" data-hero-slide="libreterre" src="assets/img/hero-catamaran.webp" width="1280" height="720" fetchpriority="high"
+               alt="Costado del Libreterre con el nombre pintado en el casco" data-i18n-alt="boats.libreterre.alt2" decoding="async">
+          <img class="hero__slide" data-hero-slide="viking" src="assets/img/boat-viking.webp" width="1000" height="750" style="object-position: 50% 60%"
+               alt="El Viking blanco fondeado en agua turquesa" data-i18n-alt="boats.viking.alt" loading="lazy" decoding="async" hidden>
+          <img class="hero__slide" data-hero-slide="cat-jacuzzi" src="assets/img/boat-cat-jacuzzi-6.webp" width="1000" height="750" style="object-position: 50% 40%"
+               alt="El catamarán anclado detrás de unos techos de palma, visto desde arriba" data-i18n-alt="boats.cat-jacuzzi.alt" loading="lazy" decoding="async" hidden>
+          <img class="hero__slide" data-hero-slide="yacht-jacuzzi" src="assets/img/boat-yacht-jacuzzi.webp" width="722" height="1000" style="object-position: 50% 60%"
+               alt="Yate de casco azul fondeado cerca de la orilla" data-i18n-alt="boats.yacht-jacuzzi.alt" loading="lazy" decoding="async" hidden>
+          <img class="hero__slide" data-hero-slide="fp43" src="assets/img/boat-fp43.webp" width="720" height="960" style="object-position: 50% 45%"
+               alt="Vista aérea del Fountaine Pajot navegando frente a Puerto Plata" data-i18n-alt="boats.fp43.alt" loading="lazy" decoding="async" hidden>
+          <img class="hero__slide" data-hero-slide="ocean-king" src="assets/img/boat-ocean-king.webp" width="720" height="523" style="object-position: 60% 50%"
+               alt="El Ocean King IV fondeado en aguas color turquesa" data-i18n-alt="boats.ocean-king.alt" loading="lazy" decoding="async" hidden>
+        </div>
         <div class="hero__shade" aria-hidden="true"></div>
         <div class="hero__blur" aria-hidden="true"></div>
         <div class="hero__content container" data-hero-content>
@@ -72,6 +85,26 @@
             </div>
           </div>
         </div>
+        <div class="hero__controls container" data-hero-controls hidden>
+          <button class="hero__control" type="button" aria-label="Foto anterior" data-i18n-aria-label="hero.prev" data-hero-prev>
+            <svg aria-hidden="true" focusable="false"><use href="#icon-chevron-left"></use></svg>
+          </button>
+          <div class="hero__dots">
+            <button class="hero__dot" type="button" data-hero-dot="libreterre" aria-label="Libreterre · Privilege 52'" aria-current="true"></button>
+            <button class="hero__dot" type="button" data-hero-dot="viking" aria-label="Viking 48'"></button>
+            <button class="hero__dot" type="button" data-hero-dot="cat-jacuzzi" aria-label="Catamarán con jacuzzi" data-i18n-aria-label="boats.cat-jacuzzi.name"></button>
+            <button class="hero__dot" type="button" data-hero-dot="yacht-jacuzzi" aria-label="Yate con jacuzzi" data-i18n-aria-label="boats.yacht-jacuzzi.name"></button>
+            <button class="hero__dot" type="button" data-hero-dot="fp43" aria-label="Fountaine Pajot 43'"></button>
+            <button class="hero__dot" type="button" data-hero-dot="ocean-king" aria-label="The Ocean King IV"></button>
+          </div>
+          <button class="hero__control" type="button" aria-label="Foto siguiente" data-i18n-aria-label="hero.next" data-hero-next>
+            <svg aria-hidden="true" focusable="false"><use href="#icon-chevron-right"></use></svg>
+          </button>
+          <button class="hero__control" type="button" aria-label="Pausar las fotos" data-i18n-aria-label="hero.pause" aria-pressed="false" data-hero-toggle>
+            <svg class="hero__pause" aria-hidden="true" focusable="false"><use href="#icon-pause"></use></svg>
+            <svg class="hero__play" aria-hidden="true" focusable="false"><use href="#icon-play"></use></svg>
+          </button>
+        </div>
       </section>
     </div>
 
@@ -80,8 +113,8 @@
       <div class="container statement__inner">
         <h2 class="statement__title" id="statement-title" data-text-fill data-i18n="statement.title">El barco completo, solo para tu grupo.</h2>
         <div class="statement__media media-frame">
-          <img class="media-frame__img" src="assets/img/statement.webp" width="1280" height="1101"
-               alt="Niña haciendo snorkel entre peces sargento, sobre arena blanca" data-i18n-alt="statement.alt"
+          <img class="media-frame__img" src="assets/img/boat-cat-jacuzzi-2.webp" width="750" height="1000" style="object-position: 50% 15%"
+               alt="Grupo celebrando en la terraza superior del catamarán, bajo un cielo despejado" data-i18n-alt="statement.alt"
                loading="lazy" decoding="async" data-zoom>
         </div>
       </div>
@@ -320,6 +353,7 @@
   <script src="assets/js/words.js" defer></script>
   <script src="assets/js/hero-video.js" defer></script>
   <script src="assets/js/preloader.js" defer></script>
+  <script src="assets/js/hero-carousel.js" defer></script>
   <script src="assets/js/menu.js" defer></script>
   <script src="assets/js/scroll-effects.js" defer></script>
   <script src="assets/js/reveal.js" defer></script>

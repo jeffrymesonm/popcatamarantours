@@ -5,7 +5,7 @@ h1: What to bring for your day on the boat
 slug: what-to-bring-boat-day
 date: 2026-12-19
 updated: 2026-12-19
-image: assets/img/boat-snorkel-2.webp
+image: assets/img/boat-libreterre-3.webp
 ---
 
 Bring a swimsuit, a towel, sunscreen and a hat. The food, the drinks and the snorkel gear are already on the boat, so the rest of this list is about being comfortable.

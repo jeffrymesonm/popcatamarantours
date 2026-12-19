@@ -6,7 +6,7 @@
  *   shown), no-faq (every answer open), no-dialog (boat sheets inline), is-loaded (preloader gone);
  * - the inline script of src/partials/booking.html makes "Book on WhatsApp" and "Book by email" reach the business
  *   until booking.js marks the form data-ready;
- * - with no hero video, the preloader waits at most POSTER_WAIT_MS for the poster photo.
+ * - with no hero video, the preloader waits at most POSTER_WAIT_MS for the first photo of the hero.
  * The inline scripts run in a sandbox with small fakes of the document and window.
  * Run with: node --test "tools/test/*.test.mjs"
  */
@@ -158,11 +158,12 @@ test('booking fallback: once booking.js is ready it stands aside', () => {
 });
 
 /**
- * Runs assets/js/preloader.js with a hero video that has, or has not, a source, and records its timers.
- * @param {boolean} hasVideo - Whether the <video> carries data-src.
+ * Runs assets/js/preloader.js with a hero video, or with the photo carousel, and records its timers.
+ * @param {boolean} hasVideo - Whether the hero is a <video> with data-src (else, the carousel).
+ * @param {string[]} [waitedFor] - Receives the photos it waits for.
  * @returns {number[]} The delays of the timers it set, in ms.
  */
-function preloaderTimers(hasVideo) {
+function preloaderTimers(hasVideo, waitedFor = []) {
   const delays = [];
   const video = {
     readyState: 0,
@@ -174,10 +175,11 @@ function preloaderTimers(hasVideo) {
   const context = vm.createContext({
     document: {
       documentElement: { classList: classList() },
-      querySelector: (selector) => ({ '[data-preloader]': preloader, '[data-hero-video]': video }[selector] || null)
+      querySelector: (selector) => ({ '[data-preloader]': preloader, '[data-hero-video]': hasVideo ? video : null,
+        '[data-hero-slide]': { src: 'assets/img/hero-catamaran.webp' } }[selector] || null)
     },
     matchMedia: () => ({ matches: false }),
-    Image: function Image() { this.complete = false; },
+    Image: class { constructor() { this.complete = false; } set src(url) { waitedFor.push(url); } },
     CustomEvent: function CustomEvent() {},
     dispatchEvent: () => {},
     setTimeout: (fn, ms) => { delays.push(ms); return delays.length; },
@@ -188,7 +190,9 @@ function preloaderTimers(hasVideo) {
   return delays;
 }
 
-test('preloader: with no video it waits at most 2.5 s for the poster photo; with a video, up to 8 s', () => {
-  assert.ok(Math.max(...preloaderTimers(false)) <= 2500, String(preloaderTimers(false)));
+test('preloader: with no video it waits at most 2.5 s for the first photo; with a video, up to 8 s', () => {
+  const photos = [];
+  assert.equal(Math.max(...preloaderTimers(false, photos)), 2500);
+  assert.deepEqual(photos, ['assets/img/hero-catamaran.webp']);
   assert.equal(Math.max(...preloaderTimers(true)), 8000);
 });

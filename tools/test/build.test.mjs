@@ -217,14 +217,34 @@ test('llms.txt lists the six boats with price, extra person and deposit, and the
   assert.ok(text.includes(`${ORIGIN}/es/`), 'Spanish version listed');
 });
 
-test('hero ships as a still: hero--still, poster hero-catamaran, no video source', () => {
+test('hero: a carousel with a photo of each boat; only the first one loads with the page', () => {
   for (const file of MAIN_PAGES) {
     const html = read(file);
     assert.match(html, /<div class="hero hero--still" id="top" data-hero>/, file);
-    const video = html.match(/<video\b[^>]*data-hero-video[^>]*>/);
-    assert.ok(video, `${file}: hero video element`);
-    assert.match(video[0], /poster="(?:\.\.\/)?assets\/img\/hero-catamaran\.webp"/, file);
-    assert.doesNotMatch(video[0], /data-src/, file);
+    const hero = html.split('data-hero-carousel')[1].split('</section>')[0];
+    const slides = [...hero.matchAll(/<img\b[^>]*data-hero-slide="([\w-]+)"[^>]*>/g)];
+    assert.deepEqual(slides.map((slide) => slide[1]).sort(), [...BOAT_IDS].sort(), `${file}: every boat once`);
+    slides.forEach(([tag, id], index) => {
+      assert.equal(/\shidden\b/.test(tag), index > 0, `${file}: ${id} hidden until its turn`);
+      assert.equal(/\sloading="lazy"/.test(tag), index > 0, `${file}: ${id} loads when shown`);
+      assert.match(tag, /\salt="[^"]{10,}"/, `${file}: ${id} described`);
+    });
+    assert.match(slides[0][0], /src="(?:\.\.\/)?assets\/img\/hero-catamaran\.webp"[^>]*fetchpriority="high"/, `${file}: first photo, the preloaded one`);
+    assert.deepEqual([...hero.matchAll(/<button\b[^>]*data-hero-dot="([\w-]+)"/g)].map((dot) => dot[1]), slides.map((slide) => slide[1]), `${file}: a dot per photo`);
+    assert.match(hero, /<div class="[^"]*" data-hero-controls hidden>/, `${file}: no controls without JavaScript`);
+    for (const [button] of hero.matchAll(/<button\b[^>]*>/g)) assert.match(button, /aria-label="[^"]+"/, `${file}: ${button}`);
+    for (const control of ['prev', 'next', 'toggle']) assert.ok(hero.includes(`data-hero-${control}`), `${file}: ${control}`);
+    const scripts = [...html.matchAll(/assets\/js\/([\w-]+)\.js\?v=/g)].map((match) => match[1]);
+    assert.ok(scripts.indexOf('hero-carousel') > scripts.indexOf('preloader'), `${file}: hero-carousel after preloader`);
+  }
+});
+
+test('the photo of the girl snorkeling is gone from the whole site (the user asked)', () => {
+  for (const file of result.files.filter((name) => name.endsWith('.html'))) {
+    assert.doesNotMatch(read(file), /boat-snorkel-2|statement\.webp|alt="(?:Niña|A girl|Girl) /, file);
+  }
+  for (const name of ['statement.webp', 'boat-snorkel-2.webp', 'boat-snorkel-2-thumb.webp', 'og/boat-snorkel-2.jpg']) {
+    assert.ok(!fs.existsSync(path.join(ROOT, 'assets/img', name)), name);
   }
 });
 
@@ -290,9 +310,8 @@ test('every page links the site icons with paths that resolve from its folder', 
 
 test('the statement and the hero photo exist at the sizes the markup says', () => {
   const html = read('index.html');
-  const statement = html.match(/<img [^>]*src="assets\/img\/statement\.webp"[^>]*>/);
+  const statement = html.split('class="statement__media')[1].match(/<img [^>]*src="assets\/img\/boat-cat-jacuzzi-2\.webp" width="750" height="1000"/);
   assert.ok(statement, 'statement photo');
-  assert.ok(fs.existsSync(path.join(ROOT, 'assets/img/statement.webp')));
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/img/hero-catamaran.webp')));
   assert.ok(fs.existsSync(path.join(ROOT, 'assets/img/og-image.jpg')));
 });
@@ -329,9 +348,9 @@ test('each sheet: its table with the right deposit, includes, gallery and Book t
       assert.ok(sheet, `${file}: sheet ${id}`);
       assert.ok(sheet[0].includes(`data-prices="boat-${id}" data-tour="boats" data-pricing="charter" data-deposit="${deposits[index]}"`), `${file}: ${id} deposit`);
       assert.match(sheet[0], /<ul class="includes"/, `${file}: ${id} includes`);
-      // The Ocean King IV has one photo of its own, plus the two of the snorkel.
-      assert.ok((sheet[0].match(/data-photo="\d+"/g) || []).length >= 3, `${file}: ${id} gallery`);
-      assert.ok((sheet[0].match(/data-photo-thumb="\d+"/g) || []).length >= 3, `${file}: ${id} thumbnails`);
+      // The Ocean King IV has one photo of its own, plus the one of the snorkel.
+      assert.ok((sheet[0].match(/data-photo="\d+"/g) || []).length >= 2, `${file}: ${id} gallery`);
+      assert.ok((sheet[0].match(/data-photo-thumb="\d+"/g) || []).length >= 2, `${file}: ${id} thumbnails`);
       assert.match(sheet[0], new RegExp(`<a class="btn btn--primary" href="#booking" data-book-boat="${id}"`), `${file}: ${id} book button`);
       assert.match(sheet[0], /data-boat-close/, `${file}: ${id} close button`);
     });

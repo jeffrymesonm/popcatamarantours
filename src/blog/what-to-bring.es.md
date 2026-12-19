@@ -5,7 +5,7 @@ h1: Qué llevar a tu día en barco
 slug: que-llevar-dia-en-barco
 date: 2026-12-19
 updated: 2026-12-19
-image: assets/img/boat-snorkel-2.webp
+image: assets/img/boat-libreterre-3.webp
 ---
 
 Lleva traje de baño, toalla, protector solar y gorra. La comida, la bebida y el equipo de snorkel ya están en el barco, así que el resto de esta lista es para ir cómodo.

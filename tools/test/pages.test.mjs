@@ -624,8 +624,8 @@ test('the Ocean King IV shows only photos of that boat (the other one was the Oc
   for (const urlPath of [...BOAT_URLS['boat-ocean-king'], '/', '/es/']) {
     const gallery = page(urlPath).split('data-gallery="ocean-king"')[1].split('</figure>')[0];
     const photos = [...gallery.matchAll(/<img data-photo="(\d)" src="[./]*assets\/img\/([\w-]+)\.webp"/g)].map((match) => [match[1], match[2]]);
-    assert.deepEqual(photos, [['1', 'boat-ocean-king'], ['2', 'boat-snorkel-1'], ['3', 'boat-snorkel-2']], urlPath);
-    assert.deepEqual([...gallery.matchAll(/data-photo-thumb="(\d)"/g)].map((match) => match[1]), ['1', '2', '3'], urlPath);
+    assert.deepEqual(photos, [['1', 'boat-ocean-king'], ['2', 'boat-snorkel-1']], urlPath);
+    assert.deepEqual([...gallery.matchAll(/data-photo-thumb="(\d)"/g)].map((match) => match[1]), ['1', '2'], urlPath);
   }
   assert.ok(!fs.existsSync(path.join(ROOT, 'assets/img/boat-ocean-king-2.webp')));
 });
