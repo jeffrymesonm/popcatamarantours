@@ -2243,8 +2243,9 @@ html:not(.js) .faq__icon {
   margin-bottom: 2.5rem;
 }
 
-/* The guides have whole titles: their column takes the full width on phones. */
-.footer-col--guides {
+/* The guides have whole titles, and the email address is long: their columns take the full width on phones. */
+.footer-col--guides,
+.footer-col--contact {
   grid-column: 1 / -1;
 }
 
@@ -2275,6 +2276,60 @@ html:not(.js) .faq__icon {
 
 .footer-col a:hover {
   opacity: 0.75;
+}
+
+/* Payment methods: white chips with each brand's mark and color, like the card logos at a checkout. */
+.site-footer__pay {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.site-footer__deposit {
+  font-size: 0.875rem;
+}
+
+.pay-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.pay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid rgba(26, 26, 26, 0.12);
+  border-radius: var(--radius);
+  background: var(--color-white);
+  color: var(--pay-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pay-badge svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--pay-mark, var(--pay-ink));
+}
+
+.pay-badge--paypal {
+  --pay-ink: #003087;
+}
+
+.pay-badge--zelle {
+  --pay-ink: #6d1ed4;
+}
+
+/* Cash App green is too light for text on white (2.3:1), so only the mark is green. */
+.pay-badge--cashapp {
+  --pay-ink: #111;
+  --pay-mark: #00c244;
 }
 
 .site-footer__bottom {
@@ -2452,12 +2507,23 @@ html:not(.js) .faq__icon {
   }
 
   .site-footer__cols {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 2rem;
   }
 
-  .footer-col--guides {
+  .footer-col--guides,
+  .footer-col--contact {
     grid-column: auto;
+  }
+
+  .pay-list {
+    gap: 0.75rem;
+  }
+
+  .pay-badge {
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    font-size: 1rem;
   }
 
   .fleet__grid {
@@ -2592,7 +2658,7 @@ html:not(.js) .faq__icon {
 
   .site-footer__cols {
     /* max-content: the email address stays on one line. */
-    grid-template-columns: 1fr 1fr 1.4fr max-content 1fr;
+    grid-template-columns: 1fr 1fr 1.4fr max-content;
   }
 
   .page-hero--photo {

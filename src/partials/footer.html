@@ -25,18 +25,23 @@
             {{guide-links}}
             <a href="{{page-url:blog}}" data-i18n="footer.allGuides">Todas las guías</a>
           </div>
-          <div class="footer-col" data-reveal style="--delay: 240ms">
+          <div class="footer-col footer-col--contact" data-reveal style="--delay: 240ms">
             <h2 class="footer-col__title" data-i18n="footer.contact">Contacto</h2>
             <a href="https://wa.me/18296277733" target="_blank" rel="noopener" data-wa-link>WhatsApp +1 (829) 627-7733</a>
             <a href="mailto:popcruiseexcursions@gmail.com">popcruiseexcursions@gmail.com</a>
             <a href="{{book-url}}" data-i18n="footer.book">Reservar un barco</a>
           </div>
-          <div class="footer-col" data-reveal style="--delay: 320ms">
-            <h2 class="footer-col__title" data-i18n="footer.payments">Pagos</h2>
-            <p>PayPal · Zelle · Cash App</p>
-            <p data-i18n="footer.deposit">Se reserva con un depósito; el resto, el día del paseo.</p>
-          </div>
         </nav>
+        <!-- Payment methods the business accepts: keep them equal to paymentAccepted (tools/site.config.mjs). -->
+        <div class="site-footer__pay" data-reveal>
+          <h2 class="footer-col__title" id="footer-pay" data-i18n="footer.payments">Aceptamos pagos con</h2>
+          <ul class="pay-list" aria-labelledby="footer-pay">
+            <li class="pay-badge pay-badge--paypal"><svg aria-hidden="true" focusable="false"><use href="#icon-paypal"></use></svg>PayPal</li>
+            <li class="pay-badge pay-badge--zelle"><svg aria-hidden="true" focusable="false"><use href="#icon-zelle"></use></svg>Zelle</li>
+            <li class="pay-badge pay-badge--cashapp"><svg aria-hidden="true" focusable="false"><use href="#icon-cashapp"></use></svg>Cash App</li>
+          </ul>
+          <p class="site-footer__deposit" data-i18n="footer.deposit">Se reserva con un depósito; el resto, el día del paseo.</p>
+        </div>
         <div class="site-footer__bottom">
           <p>© <span data-year>2026</span> Pop Catamaran Tours. <span data-i18n="footer.operated">Operado por Puerto Plata Cruise Excursions.</span></p>
           <p class="site-footer__legal"><a href="{{page-url:privacy}}" hreflang="{{page-lang:privacy}}" data-i18n="footer.privacy">Privacidad</a> · <a href="{{page-url:booking-terms}}" hreflang="{{page-lang:booking-terms}}" data-i18n="footer.terms">Términos de reserva</a></p>

@@ -26,7 +26,7 @@
 
   <link rel="preload" href="../../assets/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=991c3204">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=ecbd8c47">
   <title>Catamarán privado desde el puerto de Taíno Bay</title>
   <meta name="description" content="De Taíno Bay a un catamarán o yate privado en 30 minutos: el barco completo para tu grupo, traslado opcional, precios y cómo se organiza la hora.">
   <meta property="og:type" content="website">
@@ -83,6 +83,15 @@
     <symbol id="icon-map-pin" viewBox="0 0 24 24">
       <path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       <circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="icon-paypal" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087zM19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.612c.34 0 .63-.249.683-.585l.952-6.031a.692.692 0 0 1 .683-.584h2.126a6.793 6.793 0 0 0 6.707-5.752c.306-1.95-.466-3.744-1.89-4.906z"/>
+    </symbol>
+    <symbol id="icon-zelle" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M13.559 24h-2.841a.483.483 0 0 1-.483-.483v-2.765H5.638a.667.667 0 0 1-.666-.666v-2.234a.67.67 0 0 1 .142-.412l8.139-10.382h-7.25a.667.667 0 0 1-.667-.667V3.914c0-.367.299-.666.666-.666h4.23V.483c0-.266.217-.483.483-.483h2.841c.266 0 .483.217.483.483v2.765h4.323c.367 0 .666.299.666.666v2.137a.67.67 0 0 1-.141.41l-8.19 10.481h7.665c.367 0 .666.299.666.666v2.477a.667.667 0 0 1-.666.667h-4.32v2.765a.483.483 0 0 1-.483.483Z"/>
+    </symbol>
+    <symbol id="icon-cashapp" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M23.59 3.475a5.1 5.1 0 00-3.05-3.05c-1.31-.42-2.5-.42-4.92-.42H8.36c-2.4 0-3.61 0-4.9.4a5.1 5.1 0 00-3.05 3.06C0 4.765 0 5.965 0 8.365v7.27c0 2.41 0 3.6.4 4.9a5.1 5.1 0 003.05 3.05c1.3.41 2.5.41 4.9.41h7.28c2.41 0 3.61 0 4.9-.4a5.1 5.1 0 003.06-3.06c.41-1.3.41-2.5.41-4.9v-7.25c0-2.41 0-3.61-.41-4.91zm-6.17 4.63l-.93.93a.5.5 0 01-.67.01 5 5 0 00-3.22-1.18c-.97 0-1.94.32-1.94 1.21 0 .9 1.04 1.2 2.24 1.65 2.1.7 3.84 1.58 3.84 3.64 0 2.24-1.74 3.78-4.58 3.95l-.26 1.2a.49.49 0 01-.48.39H9.63l-.09-.01a.5.5 0 01-.38-.59l.28-1.27a6.54 6.54 0 01-2.88-1.57v-.01a.48.48 0 010-.68l1-.97a.49.49 0 01.67 0c.91.86 2.13 1.34 3.39 1.32 1.3 0 2.17-.55 2.17-1.42 0-.87-.88-1.1-2.54-1.72-1.76-.63-3.43-1.52-3.43-3.6 0-2.42 2.01-3.6 4.39-3.71l.25-1.23a.48.48 0 01.48-.38h1.78l.1.01c.26.06.43.31.37.57l-.27 1.37c.9.3 1.75.77 2.48 1.39l.02.02c.19.2.19.5 0 .68z"/>
     </symbol>
   </svg>
 
@@ -591,18 +600,22 @@
             <a href="../blog/que-llevar-dia-en-barco/">Qué llevar a tu día en barco</a>
             <a href="../blog/" data-i18n="footer.allGuides">Todas las guías</a>
           </div>
-          <div class="footer-col" data-reveal style="--delay: 240ms">
+          <div class="footer-col footer-col--contact" data-reveal style="--delay: 240ms">
             <h2 class="footer-col__title" data-i18n="footer.contact">Contacto</h2>
             <a href="https://wa.me/18296277733" target="_blank" rel="noopener" data-wa-link>WhatsApp +1 (829) 627-7733</a>
             <a href="mailto:popcruiseexcursions@gmail.com">popcruiseexcursions@gmail.com</a>
             <a href="#booking" data-i18n="footer.book">Reservar un barco</a>
           </div>
-          <div class="footer-col" data-reveal style="--delay: 320ms">
-            <h2 class="footer-col__title" data-i18n="footer.payments">Pagos</h2>
-            <p>PayPal · Zelle · Cash App</p>
-            <p data-i18n="footer.deposit">Se reserva con un depósito; el resto, el día del paseo.</p>
-          </div>
         </nav>
+        <div class="site-footer__pay" data-reveal>
+          <h2 class="footer-col__title" id="footer-pay" data-i18n="footer.payments">Aceptamos pagos con</h2>
+          <ul class="pay-list" aria-labelledby="footer-pay">
+            <li class="pay-badge pay-badge--paypal"><svg aria-hidden="true" focusable="false"><use href="#icon-paypal"></use></svg>PayPal</li>
+            <li class="pay-badge pay-badge--zelle"><svg aria-hidden="true" focusable="false"><use href="#icon-zelle"></use></svg>Zelle</li>
+            <li class="pay-badge pay-badge--cashapp"><svg aria-hidden="true" focusable="false"><use href="#icon-cashapp"></use></svg>Cash App</li>
+          </ul>
+          <p class="site-footer__deposit" data-i18n="footer.deposit">Se reserva con un depósito; el resto, el día del paseo.</p>
+        </div>
         <div class="site-footer__bottom">
           <p>© <span data-year>2026</span> Pop Catamaran Tours. <span data-i18n="footer.operated">Operado por Puerto Plata Cruise Excursions.</span></p>
           <p class="site-footer__legal"><a href="../privacidad/" hreflang="es" data-i18n="footer.privacy">Privacidad</a> · <a href="../terminos-de-reserva/" hreflang="es" data-i18n="footer.terms">Términos de reserva</a></p>
@@ -612,7 +625,7 @@
     </div>
   </footer>
 
-  <script src="../../assets/js/translations.js?v=04a39760" defer></script>
+  <script src="../../assets/js/translations.js?v=d59f021e" defer></script>
   <script src="../../assets/js/i18n.js?v=067aea47" defer></script>
   <script src="../../assets/js/menu.js?v=4cc95a98" defer></script>
   <script src="../../assets/js/reveal.js?v=1fdf1c35" defer></script>

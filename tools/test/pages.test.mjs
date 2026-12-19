@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { build } from '../build.mjs';
+import { SITE } from '../site.config.mjs';
 import { loadContent } from '../lib/content.mjs';
 import { plainText, renderMarkdown } from '../lib/markdown.mjs';
 import { ROOT, ORIGIN, BOAT_IDS, makeTempDir, copySources, editSource, removeTempDirs, graphOf, decodeHtml } from './helpers.mjs';
@@ -365,11 +366,27 @@ test('footer of every page: six boats, five plans, the latest guides and all gui
   for (const [, lang, urlPath] of allVersions()) {
     const columns = page(urlPath).split('<footer')[1].split(/<div class="footer-col[ "]/).slice(1).map((column) => linksIn(column.split('</div>')[0], urlPath));
     const inLang = (urls) => Object.values(urls).map((paths) => paths[LANGS.indexOf(lang)]);
-    assert.equal(columns.length, 5, urlPath);
+    assert.equal(columns.length, 4, urlPath);
     assert.deepEqual(columns[0], inLang(BOAT_URLS), `${urlPath}: boats`);
     assert.deepEqual(columns[1], inLang(TOPIC_URLS), `${urlPath}: plan your day`);
     assert.deepEqual(columns[2], [...content.guides.slice(0, 4).map((guide) => guide.versions[lang]), ...inLang(BLOG_URLS)], `${urlPath}: guides`);
     assert.ok(columns[3].some((link) => link.startsWith('https://wa.me/')) && columns[3].some((link) => link.startsWith('mailto:')), `${urlPath}: contact`);
+  }
+});
+
+test('footer of every page: the payment methods with their marks, the same ones the structured data lists', () => {
+  for (const [, lang, urlPath] of allVersions()) {
+    const html = page(urlPath);
+    const footer = html.split('<footer')[1];
+    const pay = footer.split('<div class="site-footer__pay"')[1].split('<div class="site-footer__bottom"')[0];
+    assert.ok(pay.includes(lang === 'en' ? '>We accept</h2>' : '>Aceptamos pagos con</h2>'), urlPath);
+    const badges = [...pay.matchAll(/<li class="pay-badge pay-badge--(\w+)"><svg [^>]*><use href="#icon-(\w+)"><\/use><\/svg>([^<]+)<\/li>/g)];
+    assert.deepEqual(badges.map((badge) => badge[3]), SITE.paymentAccepted, urlPath);
+    for (const [, brand, icon] of badges) {
+      assert.equal(brand, icon, urlPath);
+      assert.ok(html.includes(`<symbol id="icon-${icon}"`), `${urlPath}: ${icon} mark`);
+    }
+    assert.equal(footer.split('PayPal').length - 1, 1, `${urlPath}: named once`);
   }
 });
 

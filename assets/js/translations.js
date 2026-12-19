@@ -240,7 +240,7 @@ window.SITE_TRANSLATIONS = {
     'footer.allGuides': 'All guides',
     'footer.contact': 'Contact',
     'footer.book': 'Book a boat',
-    'footer.payments': 'Payments',
+    'footer.payments': 'We accept',
     'footer.deposit': 'Booked with a deposit; the rest on the day of the trip.',
     'footer.operated': 'Operated by Puerto Plata Cruise Excursions.',
     'footer.place': 'Sosúa, Puerto Plata, Dominican Republic',
