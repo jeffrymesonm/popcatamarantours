@@ -258,6 +258,10 @@ function markerResolver({ page, lang, urlPath, seoHead, readPartial }) {
     if (name === 'root' && arg === null) return rootPrefix(urlPath);
     if (name === 'current' && arg) return arg === lang ? ' aria-current="page"' : '';
     if (name === 'seo-head' && arg === null) return seoHead;
+    // {{booking-defaults}}: what the booking form of this page starts on (PageDef.form), as data-default-* attributes.
+    if (name === 'booking-defaults' && arg === null) {
+      return Object.entries(page.form || {}).map(([field, value]) => ` data-default-${field}="${value}"`).join('');
+    }
     if (name === 'root-redirect' && arg === null) return urlPath === '/' ? readPartial('root-redirect.html') : '';
     if (name === 'lang-url' && arg) {
       // This page in that language; without that version, that language's home page.

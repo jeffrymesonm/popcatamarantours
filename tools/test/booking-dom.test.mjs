@@ -64,11 +64,12 @@ class FakeElement {
 
 /**
  * Builds the fake form, loads the scripts and returns handles to drive it.
- * @param {{lang?: string, placeholder?: boolean, search?: string}} [options] - Page language, whether the boat select
- *   starts on the "choose a boat" placeholder (as the real partial does), and location.search.
+ * @param {{lang?: string, placeholder?: boolean, search?: string, defaults?: Record<string, string>}} [options] - Page
+ *   language, whether the boat select starts on the "choose a boat" placeholder (as the real partial does),
+ *   location.search, and the form's data-default-* attributes.
  * @returns {object} The form pieces, helpers that fire events, and the WhatsApp messages sent.
  */
-function loadForm({ lang = 'en', placeholder = true, search = '' } = {}) {
+function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {} } = {}) {
   const field = (name, extra = {}) => Object.assign(new FakeElement('input', { name }), { name }, extra);
   const boatOptions = [
     ...(placeholder ? [{ value: '', text: 'Choose a boat' }] : []),
@@ -98,7 +99,7 @@ function loadForm({ lang = 'en', placeholder = true, search = '' } = {}) {
   const estimate = new FakeElement('div');
   const status = new FakeElement('p');
   const mailButton = new FakeElement('button', { 'data-booking-email': 'popcruiseexcursions@gmail.com' });
-  const form = new FakeElement('form');
+  const form = new FakeElement('form', defaults);
   form.elements = elements;
   form.querySelector = (selector) => {
     if (selector === '[data-booking-email]') return mailButton;
@@ -114,6 +115,7 @@ function loadForm({ lang = 'en', placeholder = true, search = '' } = {}) {
   form.querySelectorAll = (selector) => {
     if (selector === '[data-origin-group]') return groups;
     if (selector === '[data-error-for]') return Object.values(errorBoxes);
+    if (selector === 'input[name="origin"]') return radios;
     throw new Error(`fake form: unsupported selector ${selector}`);
   };
 
@@ -220,4 +222,27 @@ test('one extra person reads in the singular in the estimate (English and Spanis
 test('?boat= still preselects a boat over the placeholder', () => {
   const page = loadForm({ search: '?boat=libreterre' });
   assert.equal(page.elements.boat.value, 'libreterre');
+});
+
+test('a boat page starts on its boat, and ?boat= wins over it', () => {
+  const page = loadForm({ defaults: { 'data-default-boat': 'fp43' } });
+  assert.equal(page.elements.boat.value, 'fp43');
+  const other = loadForm({ defaults: { 'data-default-boat': 'fp43' }, search: '?boat=libreterre' });
+  assert.equal(other.elements.boat.value, 'libreterre');
+  assert.equal(loadForm({ defaults: { 'data-default-boat': 'nope' } }).elements.boat.value, '', 'an unknown boat is ignored');
+});
+
+test('a port page starts on "cruise ship" with its port, and the visitor can still change it', () => {
+  const page = loadForm({ defaults: { 'data-default-origin': 'cruise', 'data-default-port': 'amber-cove' } });
+  assert.deepEqual(page.radios.map((radio) => radio.checked), [true, false, false]);
+  assert.deepEqual(page.groups.map((group) => group.hidden), [false, true]);
+  assert.equal(page.elements.port.value, 'amber-cove');
+  page.chooseOrigin('own');
+  assert.deepEqual(page.groups.map((group) => group.hidden), [true, true]);
+});
+
+test('without defaults the form starts empty, as on the home page', () => {
+  const page = loadForm();
+  assert.deepEqual(page.radios.map((radio) => radio.checked), [false, false, false]);
+  assert.equal(page.elements.port.value, 'unsure');
 });

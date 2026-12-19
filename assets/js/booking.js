@@ -10,7 +10,8 @@
  *   focus the first one, or open WhatsApp / the email app with the booking already written (SiteBookingCore.
  *   messageLines, in the message language: the page language). Nothing is sent to any server.
  * - The boat comes preselected from "Book this boat" in a boat sheet (the "fleet:book" event of fleet.js) or from
- *   ?boat=<id> in the address. The earliest date is today in the Dominican Republic, wherever the visitor is.
+ *   ?boat=<id> in the address, which wins over the boat of a boat's page (data-default-boat). A cruise port's page
+ *   starts on its port (data-default-origin, data-default-port). The earliest date is today in the Dominican Republic, wherever the visitor is.
  * - If prices.js, booking-core.js, whatsapp.js, i18n.js or the dictionaries did not load (a failed download on a
  *   ship's Wi-Fi), the buttons still reach the business: WhatsApp opens the plain chat and email an empty message
  *   (useDirectChannels). The form never submits (method="dialog"), so no name ever lands in the URL.
@@ -311,7 +312,24 @@
     renderEstimate();
   }
 
+  /**
+   * Starts the form on what its page is about: data-default-boat (a boat's page), data-default-origin and
+   * data-default-port (a cruise port's page). A value the browser kept from before, e.g. on "back", stays.
+   * @returns {void}
+   */
+  function applyDefaults() {
+    if (!boatSelect.value) chooseBoat(form.getAttribute('data-default-boat'));
+    var defaultOrigin = form.getAttribute('data-default-origin');
+    if (!defaultOrigin || origin()) return;
+    form.querySelectorAll('input[name="origin"]').forEach(function (radio) {
+      radio.checked = radio.value === defaultOrigin;
+    });
+    var port = form.getAttribute('data-default-port');
+    if (port) fields.port.value = port;
+  }
+
   fields.date.min = today();
+  applyDefaults();
   chooseBoat(core.boatFromQuery(window.location.search, boatIds));
   syncGroups();
   renderEstimate();

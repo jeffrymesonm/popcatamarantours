@@ -15,7 +15,7 @@
             <h2 class="contact-card__title" id="booking-title" data-i18n="booking.title">Reserva tu barco</h2>
             <p class="booking-card__lead" data-i18n="booking.lead">Llena los datos y mándanos la reserva por WhatsApp o por correo; el mensaje se escribe solo. Antes de cualquier pago confirmamos que el barco esté libre ese día y acordamos la hora.</p>
 
-            <form class="booking-form" method="dialog" novalidate data-booking-form>
+            <form class="booking-form" method="dialog" novalidate data-booking-form{{booking-defaults}}>
               <div class="booking-field">
                 <label class="booking-field__label" for="booking-boat" data-i18n="booking.boat">Barco</label>
                 <select class="field field--select" id="booking-boat" name="boat" required aria-describedby="booking-boat-error">
