@@ -17,7 +17,7 @@ Para una tarde nadie necesita cuatro camarotes, y sin embargo son los que hacen 
 
 ## Cuéntanos qué celebras
 
-El Libreterre es el favorito para despedidas de soltera y cumpleaños, y en él te podemos echar una mano con los extras: decoración, pastel, comida, fotos y video. Pregúntanos por ellos: mándanos la idea por WhatsApp, con la fecha y cuántos van, y te respondemos qué se puede hacer.
+El Libreterre es el favorito para [despedidas de soltera y cumpleaños]({{page:celebrations}}), y en él te podemos echar una mano con los extras: decoración, pastel, comida, fotos y video. Pregúntanos por ellos: mándanos la idea por WhatsApp, con la fecha y cuántos van, y te respondemos qué se puede hacer.
 
 El alquiler ya trae la tripulación, la comida y las bebidas, la música y el equipo de snorkel.
 

@@ -15,7 +15,7 @@ Justo delante, entre los dos cascos, hay una malla bien tensa sobre el mar. Te a
 
 En general, un catamarán se balancea menos que un barco de un solo casco, porque se apoya en dos cascos bien separados. Se agradece cuando en la lista van desde los abuelos hasta los primos pequeños, y los niños son bienvenidos a bordo. Este avanza sereno junto a la orilla: va mejor con un cumpleaños familiar, un aniversario o una boda con la gente más cercana que con un día de ruido y velocidad.
 
-¿Estás preparando algo así? Cuéntalo en los comentarios del [formulario de reserva]({{page:booking}}). Así sabremos qué se celebra antes de responderte y te diremos qué se puede hacer en este barco.
+¿Estás preparando algo así? Cuéntalo en los comentarios del [formulario de reserva]({{page:booking}}). Así sabremos qué se celebra antes de responderte y te diremos qué se puede hacer en este barco. Tienes más ideas en [la página de celebraciones]({{page:celebrations}}).
 
 ## Ven con una toalla, o con un pastel
 

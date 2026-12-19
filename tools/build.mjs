@@ -38,7 +38,7 @@ import { seoHeadTags, sitemapXml, jsonLdScript, llmsTxt, absoluteUrl } from './l
 import { buildGraph } from './lib/schema.mjs';
 import { loadContent } from './lib/content.mjs';
 import { markerResolver as dataMarkers } from './lib/data-markers.mjs';
-import { boatSheet, hiddenPriceTables } from './lib/fragments.mjs';
+import { boatSheet, boatCards, hiddenPriceTables } from './lib/fragments.mjs';
 import { renderTextPage, fillContent } from './lib/text-page.mjs';
 
 /** Template whose price tables (through its fleet include) are the single source of prices. */
@@ -202,12 +202,13 @@ function pageMeta(html) {
 /**
  * The boats in one language, as their fleet cards and price tables describe them.
  * @param {string} cards - The fleet partial in that language.
+ * @param {string} lang - The language.
  * @param {Array<object>} tables - Parsed price tables.
  * @param {string[]} errors - Collects build errors.
- * @returns {Array<{id: string, name: string, type: string, image: string, price: number, capacity: number}>} BoatData
- *   list in page order; type is "Catamaran" or "Yacht" in that language.
+ * @returns {Array<{id: string, name: string, type: string, image: string, url: string, price: number, capacity: number}>}
+ *   BoatData list in page order; type is "Catamaran" or "Yacht" in that language, url the boat's page.
  */
-function boatsOf(cards, tables, errors) {
+function boatsOf(cards, lang, tables, errors) {
   const where = `${PARTIALS_DIR}/${FLEET_PARTIAL}`;
   const textIn = (html) => decodeEntities(html.replace(/<[^>]*>/g, '')).trim();
   return config.BOATS.map((boat) => {
@@ -223,6 +224,7 @@ function boatsOf(cards, tables, errors) {
       name: textIn(name) || boat.id,
       type: textIn(type),
       image: boat.image,
+      url: absoluteUrl(config.SITE.origin, config.PAGES.find((page) => page.boat === boat.id).versions[lang]),
       price: flat ? flat.cells[0] : null,
       capacity: flat ? flat.max : null
     };
@@ -260,8 +262,11 @@ function trailOf(ctx, page, lang, data, where) {
   const here = page.versions[lang];
   const steps = [{ name: name('legal.home'), path: homePath(lang) }];
   if (page.kind === 'legal') return [...steps, { name: name(`${page.textKey}.h1`), path: here }];
-  const boat = ctx.boats[lang].find((item) => item.id === page.boat);
-  return [...steps, { name: name('footer.boats'), path: `${homePath(lang)}#fleet` }, { name: boat.name, path: here }];
+  if (page.kind === 'boat') {
+    const boat = ctx.boats[lang].find((item) => item.id === page.boat);
+    return [...steps, { name: name('footer.boats'), path: `${homePath(lang)}#fleet` }, { name: boat.name, path: here }];
+  }
+  return [...steps, { name: ctx.content.entries.get(`${page.id}:${lang}`).meta.h1, path: here }];
 }
 
 /**
@@ -482,7 +487,7 @@ function validatePage(html, where, errors, warnings) {
 
 /**
  * Places the pieces of the fleet a template asks for, before it is translated: {{boat-sheet}} (the sheet of the
- * page's boat) and {{price-tables}} (hidden copies of the tables the page does not show, for its booking form).
+ * page's boat), {{boat-cards}} (the cards of PageDef.boats, linked to their pages) and {{price-tables}} (hidden copies of the tables the page does not show, for its booking form).
  * @param {string} template - Template, after includes.
  * @param {object} page - PageDef.
  * @param {string} fleet - The fleet partial.
@@ -491,6 +496,7 @@ function validatePage(html, where, errors, warnings) {
 function placeFleet(template, page, fleet) {
   return template
     .replace('{{boat-sheet}}', () => boatSheet(fleet, page.boat))
+    .replace('{{boat-cards}}', () => boatCards(fleet, page.boats))
     .replace('{{price-tables}}', () => hiddenPriceTables(fleet, page.boat ? [page.boat] : []));
 }
 
@@ -538,7 +544,7 @@ function renderVersion(ctx, { page, lang, urlPath, template, data, where }) {
     audience: config.AUDIENCE[lang] || config.AUDIENCE[config.DEFAULT_LANG],
     // The trip is described by the page summary (meta description), not by interface copy ("tap one…").
     fleet: page.kind === 'home' ? { name: textOf(data, 'fleet.title', errors, where), description } : undefined,
-    boats: ctx.boats[lang],
+    boats: page.boats ? page.boats.map((id) => ctx.boats[lang].find((boat) => boat.id === id)) : ctx.boats[lang],
     boat: ctx.boats[lang].find((boat) => boat.id === page.boat),
     faq,
     trail: trail.map(({ name, path: target }) => ({ name, url: absoluteUrl(site.origin, target) }))
@@ -623,10 +629,9 @@ function buildLlms(ctx, rendered) {
   const main = config.DEFAULT_LANG;
   const dictEn = ctx.dictionaries[main] || {};
   const titleOf = (page, lang) => (rendered.get(`${page.id}:${lang}`) || { title: page.id }).title;
-  const homeUrl = absoluteUrl(site.origin, homePath(main));
   const boats = ctx.boats[main].map((boat) => ({
     name: boat.name,
-    url: `${homeUrl}#boat-${boat.id}-card`,
+    url: boat.url,
     description: textOf(dictEn, `boats.${boat.id}.desc`, errors, where),
     priceLines: boatPriceLines(tables.find((table) => table.id === `boat-${boat.id}`))
   }));
@@ -698,7 +703,7 @@ export async function build({ root, outDir = root }) {
     tables,
     dictionaries,
     boats: Object.fromEntries(languages.map((lang) =>
-      [lang, boatsOf(translateHtml(fleet, lang === 'es' ? null : dictionaries[lang] || {}).html, tables, errors)])),
+      [lang, boatsOf(translateHtml(fleet, lang === 'es' ? null : dictionaries[lang] || {}).html, lang, tables, errors)])),
     readPartial,
     versionOf,
     exists: (file) => fs.existsSync(path.join(root, file)),

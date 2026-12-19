@@ -19,7 +19,7 @@ A los demás no tiene por qué importarles la pesca. La cubierta de popa se pres
 
 ## Bajo cubierta
 
-Al bajar los escalones hay un salón, dos camarotes y dos baños. Sirve para descansar un rato del sol, cambiarse de ropa o sentar cómodo a un familiar mayor.
+Al bajar los escalones hay un salón, dos camarotes y dos baños. Sirve para descansar un rato del sol, cambiarse de ropa o sentar cómodo a un familiar mayor. Si dudas entre dos yates, [aquí están uno al lado del otro]({{page:yachts}}).
 
 ## Preguntas frecuentes
 

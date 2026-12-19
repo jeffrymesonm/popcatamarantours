@@ -15,7 +15,7 @@ El jacuzzi de un hotel mira a una pared o a un seto. Este va en la parte delante
 
 Aquí hay poco que planear. La parrillada, la fruta, los nachos con salsa y las bebidas ya están incluidos, así que un grupo de amigos puede decidirse un martes, acordar la fecha y repartir el gasto sin lista de compras ni nevera que llenar. Si quieres poner algo tuyo en la mesa, mételo en el bolso.
 
-También es un buen barco para quien prefiere la línea de un yate, con la proa larga y la torre sobre la cubierta, a la forma ancha de un catamarán. Para lo demás hay equipo de snorkel, y un baño a bordo.
+También es un buen barco para quien prefiere la línea de un yate, con la proa larga y la torre sobre la cubierta, a la forma ancha de un catamarán. En la flota hay otro, hecho para pescar: mira [los dos yates comparados]({{page:yachts}}). Para lo demás hay equipo de snorkel, y un baño a bordo.
 
 ## Para quién
 

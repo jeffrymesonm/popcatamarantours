@@ -21,6 +21,21 @@ const BOAT_URLS = {
   'boat-viking': ['/boats/viking-48/', '/es/barcos/viking-48/'],
   'boat-yacht-jacuzzi': ['/boats/yacht-with-jacuzzi/', '/es/barcos/yate-con-jacuzzi/']
 };
+const TOPIC_URLS = {
+  'amber-cove': ['/catamaran-amber-cove/', '/es/catamaran-amber-cove/'],
+  'taino-bay': ['/catamaran-taino-bay/', '/es/catamaran-taino-bay/'],
+  sosua: ['/catamaran-sosua/', '/es/catamaran-sosua/'],
+  celebrations: ['/boat-party-sosua/', '/es/fiesta-en-barco-sosua/'],
+  yachts: ['/private-yacht-puerto-plata/', '/es/yate-privado-puerto-plata/']
+};
+/** Boats each topic shows, in order. */
+const TOPIC_BOATS = {
+  'amber-cove': BOAT_IDS,
+  'taino-bay': BOAT_IDS,
+  sosua: BOAT_IDS,
+  celebrations: ['libreterre', 'cat-jacuzzi', 'fp43', 'ocean-king'],
+  yachts: ['viking', 'yacht-jacuzzi']
+};
 const LANGS = ['en', 'es'];
 const BOAT_PRICE = { fp43: 1100, 'ocean-king': 1000, libreterre: 1250, 'cat-jacuzzi': 1300, viking: 900, 'yacht-jacuzzi': 950 };
 let result;
@@ -141,7 +156,7 @@ test('boat pages link the other five boats by their name', () => {
 });
 
 test('Book links go to the form on the page; pages without one go to the form of the home page', () => {
-  for (const [, , urlPath] of versions(BOAT_URLS)) {
+  for (const [, , urlPath] of versions({ ...BOAT_URLS, ...TOPIC_URLS })) {
     const html = page(urlPath);
     assert.match(html, /<a class="btn btn--primary site-nav__cta" href="#booking"/, `${urlPath}: top bar`);
     assert.doesNotMatch(html, /href="[^"#]+#booking"/, `${urlPath}: no link leaves for another form`);
@@ -168,6 +183,60 @@ test('JSON-LD of a boat page: agency, site, page, its trip with one offer, bread
     assert.deepEqual(crumbs.slice(0, 2).map((item) => item.name), lang === 'en' ? ['Home', 'Boats'] : ['Inicio', 'Barcos'], urlPath);
     const shown = [...html.split('class="crumbs__list"')[1].split('</ol>')[0].matchAll(/<li[^>]*>(?:<a[^>]*>)?([^<]*)/g)].map((match) => decodeHtml(match[1]));
     assert.deepEqual(shown, crumbs.map((item) => item.name), `${urlPath}: the breadcrumbs on the page are the same`);
+  }
+});
+
+test('five topic pages per language at the URLs of the design', () => {
+  assertPages(TOPIC_URLS);
+});
+
+test('each topic shows its boats in order, linked to their pages, on the page and in the JSON-LD', () => {
+  for (const [id, lang, urlPath] of versions(TOPIC_URLS)) {
+    const html = page(urlPath);
+    const grid = html.split('<ul class="fleet__grid">')[1].split('</ul>')[0];
+    const links = [...grid.matchAll(/<a class="boat-card__open" href="([^"]+)"/g)].map((match) => match[1]);
+    const expected = TOPIC_BOATS[id].map((boat) => `${ORIGIN}${BOAT_URLS[`boat-${boat}`][LANGS.indexOf(lang)]}`);
+    assert.deepEqual(links.map((href) => new URL(href, `${ORIGIN}${urlPath}`).href), expected, `${urlPath}: cards`);
+    const graph = graphOf(html);
+    assert.deepEqual(graph.map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', 'ItemList', 'BreadcrumbList', 'FAQPage'], urlPath);
+    assert.deepEqual(graph.find((node) => node['@type'] === 'ItemList').itemListElement.map((item) => item.url), expected, `${urlPath}: ItemList`);
+    const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList').itemListElement;
+    assert.deepEqual(crumbs.map((item) => item.name), [lang === 'en' ? 'Home' : 'Inicio', content.entries.get(`${id}:${lang}`).meta.h1], urlPath);
+    const faq = content.entries.get(`${id}:${lang}`).faq.map((item) => item.q);
+    assert.ok(faq.length >= 4, `${urlPath}: at least four questions`);
+    assert.deepEqual(shownQuestions(html), faq, urlPath);
+    assert.deepEqual([...priceTables(html)].sort(), [...BOAT_IDS.map((boat) => `boat-${boat}`), 'boats-transfer'].sort(), `${urlPath}: the form has its seven tables`);
+  }
+});
+
+test('every page written as a text file recommends at least three pages', () => {
+  for (const [, , urlPath] of versions({ ...BOAT_URLS, ...TOPIC_URLS })) {
+    const related = page(urlPath).split('class="related"')[1].split('</section>')[0];
+    assert.ok((related.match(/class="related__link"/g) || []).length >= 3, urlPath);
+  }
+});
+
+test('port pages start the form on their port and show the transfer table; the others start on no origin', () => {
+  for (const [id, , urlPath] of versions(TOPIC_URLS)) {
+    const html = page(urlPath);
+    const form = html.match(/<form class="booking-form"[^>]*>/)[0];
+    if (id === 'amber-cove' || id === 'taino-bay') {
+      assert.ok(form.includes(`data-default-origin="cruise" data-default-port="${id}"`), `${urlPath}: ${form}`);
+      const table = html.split('class="prose"')[1].split('</section>')[0].match(/<table>[\s\S]*?<\/table>/)[0];
+      for (const amount of ['US$160', 'US$195', 'US$300', 'US$375', 'US$595']) assert.ok(table.includes(amount), `${urlPath}: ${amount}`);
+    } else {
+      assert.ok(!form.includes('data-default-'), `${urlPath}: ${form}`);
+    }
+  }
+});
+
+test('port pages state the time to Sosúa and the cruise lines of that port', () => {
+  const facts = {
+    'amber-cove': [/45 min/, /Carnival/, /Princess/, /Holland America/],
+    'taino-bay': [/30 min/, /Royal Caribbean/, /Celebrity/, /Norwegian/, /MSC/]
+  };
+  for (const [id, patterns] of Object.entries(facts)) {
+    for (const urlPath of TOPIC_URLS[id]) for (const fact of patterns) assert.match(page(urlPath).split('<div class="prose">')[1], fact, `${urlPath}: ${fact}`);
   }
 });
 

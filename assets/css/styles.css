@@ -1874,6 +1874,41 @@ html:not(.js) .faq__icon {
   color: var(--color-accent);
 }
 
+/* Tables of the texts. On a phone, a table wider than the column scrolls sideways inside its own box. */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.prose > .table-scroll + p {
+  margin-top: 1.5rem;
+}
+
+.table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.table-scroll th,
+.table-scroll td {
+  padding: 0.625rem 1rem 0.625rem 0;
+  border-bottom: 1px solid rgba(26, 26, 26, 0.12);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+
+.table-scroll :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.table-scroll thead th {
+  font-size: 0.8125rem;
+  vertical-align: bottom;
+  opacity: 0.6;
+}
+
 /* Links to related pages: one big link per line. */
 .related {
   padding-top: 1rem;
@@ -2279,6 +2314,17 @@ html:not(.js) .faq__icon {
 
   .fleet__grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Pages that show four boats or two: no empty places in the row. */
+  .fleet__grid:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .fleet__grid:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 50rem;
+    margin-inline: auto;
   }
 
   .how__steps {

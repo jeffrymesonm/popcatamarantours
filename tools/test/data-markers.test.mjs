@@ -32,6 +32,11 @@ test('a total within the capacity is the price of the boat', () => {
   assert.equal(fill('{{total:fp43/10}} {{total:fp43/15}} {{total:fp43/16}}').html, 'US$1,100 US$1,100 US$1,125');
 });
 
+test('the transfer for a group is the price of its size in the table, and larger groups have none', () => {
+  assert.equal(fill('{{transfer:1}} {{transfer:8}} {{transfer:9}} {{transfer:45}}').html, 'US$160 US$160 US$195 US$595');
+  assert.deepEqual(fill('{{transfer:46}} {{transfer:0}} {{transfer:x}}').unknown, ['transfer:0', 'transfer:46', 'transfer:x']);
+});
+
 test('unknown markers, boats, pages and group sizes are reported, not filled', () => {
   const { html, unknown } = fill('{{price:nope}} {{page:nope}} {{prize:fp43}} {{total:fp43/99}} {{total:fp43}}');
   assert.equal(unknown.length, 5, unknown.join(', '));

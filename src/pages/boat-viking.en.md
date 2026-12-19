@@ -19,7 +19,7 @@ The others do not have to care about fishing at all. The aft deck is made for a 
 
 ## Below deck
 
-Going down the steps you find a lounge, two cabins and two bathrooms. It is the place to get out of the sun for a while, change clothes or sit an older relative down somewhere comfortable.
+Going down the steps you find a lounge, two cabins and two bathrooms. It is the place to get out of the sun for a while, change clothes or sit an older relative down somewhere comfortable. If you are torn between two yachts, [here they are side by side]({{page:yachts}}).
 
 ## Frequently asked questions
 

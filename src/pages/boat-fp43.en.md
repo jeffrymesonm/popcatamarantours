@@ -15,7 +15,7 @@ Between the two hulls, right at the front, there is a net stretched tight over t
 
 As a rule, a catamaran rolls less than a boat with a single hull, because it rests on two hulls set well apart. That helps when the guest list runs from grandparents to small cousins, and children are welcome on board. This one moves gently along the shore, so it suits a family birthday, an anniversary or a wedding with only the closest people present better than a day of noise and speed.
 
-Planning one of those? Write it in the comments of the [booking form]({{page:booking}}). We will know what the day is for before we answer, and we can tell you what is possible on this boat.
+Planning one of those? Write it in the comments of the [booking form]({{page:booking}}). We will know what the day is for before we answer, and we can tell you what is possible on this boat. There are more ideas in [our guide to celebrating on board]({{page:celebrations}}).
 
 ## Come with a towel, or with a cake
 

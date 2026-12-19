@@ -15,7 +15,7 @@ A jacuzzi at a hotel looks at a wall or a hedge. This one is at the front of a y
 
 There is very little to plan here. The grill, the fruit, the nachos and salsa and the drinks are already included, so a group of friends can decide on a Tuesday, agree on the date and share the cost without a shopping list or a cooler to fill. If you do want something of your own on the table, put it in the bag.
 
-It is also a good boat for people who like the look of a yacht, with its long bow and its tower above the deck, more than the wide shape of a catamaran. For the rest of the trip there is snorkel gear, and a bathroom on board.
+It is also a good boat for people who like the look of a yacht, with its long bow and its tower above the deck, more than the wide shape of a catamaran. There is a second one in the fleet, made for fishing: see [both yachts compared]({{page:yachts}}). For the rest of the trip there is snorkel gear, and a bathroom on board.
 
 ## For whom
 

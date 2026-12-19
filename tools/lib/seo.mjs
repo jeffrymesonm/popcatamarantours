@@ -3,15 +3,15 @@
  * <script> tag and llms.txt (a Markdown summary of the business for AI assistants).
  *
  * Page definitions (PageDef) come from tools/site.config.mjs:
- *   { id, kind, template, versions: { <lang>: '<url path>' }, textKey?, boat?, form?, related?, updated? }
+ *   { id, kind, template, versions: { <lang>: '<url path>' }, textKey?, boat?, boats?, form?, related?, updated? }
  * Every version of a page lists all the others (and x-default → the default-language version), so the
  * hreflang annotations are always reciprocal.
  */
 import { escapeAttr } from './translate.mjs';
 
 /**
- * @typedef {{id: string, kind: 'home'|'legal'|'boat', template: string, versions: Record<string, string>,
- *   textKey?: string, boat?: string, form?: {boat?: string, origin?: string, port?: string}, related?: string[],
+ * @typedef {{id: string, kind: 'home'|'legal'|'boat'|'topic', template: string, versions: Record<string, string>,
+ *   textKey?: string, boat?: string, boats?: string[], form?: {boat?: string, origin?: string, port?: string}, related?: string[],
  *   updated?: string}} PageDef
  */
 

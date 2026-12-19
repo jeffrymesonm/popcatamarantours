@@ -17,7 +17,7 @@ Suben todos, cada quien busca su rincón y la terraza de arriba es el sitio evid
 
 ## Lo que incluye y lo que puedes sumar
 
-Con el barco vienen la tripulación, la comida y las bebidas, el equipo de snorkel y un baño. Trae lo que haga tuyo el día: el pastel de bodas, las camisetas iguales, esa botella que tenías guardada. Si hay que dejar algo montado antes de que lleguen los invitados, avísanos al reservar.
+Con el barco vienen la tripulación, la comida y las bebidas, el equipo de snorkel y un baño. Trae lo que haga tuyo el día: el pastel de bodas, las camisetas iguales, esa botella que tenías guardada. Si hay que dejar algo montado antes de que lleguen los invitados, avísanos al reservar. Y si aún dudas con el barco, compáralo con [los otros que proponemos para una fiesta]({{page:celebrations}}).
 
 ## Preguntas frecuentes
 

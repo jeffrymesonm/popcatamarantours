@@ -17,7 +17,7 @@ Nobody needs four cabins for an afternoon, and yet they are the reason a long ce
 
 ## Tell us what you are celebrating
 
-The Libreterre is the favorite for bachelorette parties and birthdays, and it is the boat where we can lend a hand with the extras: decorations, cake, food, photos and video. Ask us about them: send the idea on WhatsApp, with the date and how many you are, and we will answer with what can be done.
+The Libreterre is the favorite for [bachelorette parties and birthdays]({{page:celebrations}}), and it is the boat where we can lend a hand with the extras: decorations, cake, food, photos and video. Ask us about them: send the idea on WhatsApp, with the date and how many you are, and we will answer with what can be done.
 
 The charter itself already brings the crew, food and drinks, music and the snorkel gear.
 

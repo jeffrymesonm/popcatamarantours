@@ -21,7 +21,7 @@ Entre plato y plato vienen las paradas para bañarse. El equipo de snorkel va a 
 
 ## Para la lista que no deja de crecer
 
-Salidas de empresa, reuniones familiares, dos familias que viajan juntas: este es un barco para ser muchos. El precio cubre a {{capacity:ocean-king}} personas y cada una más suma {{extra:ocean-king}}. Cuando se apunte otro primo, cambia el número en el [formulario de reserva]({{page:booking}}) y verás el total nuevo al instante; así le dices a cada quien lo que le toca antes de que confirme.
+Salidas de empresa, reuniones familiares, dos familias que viajan juntas: este es un barco para ser muchos. El precio cubre a {{capacity:ocean-king}} personas y cada una más suma {{extra:ocean-king}}. Cuando se apunte otro primo, cambia el número en el [formulario de reserva]({{page:booking}}) y verás el total nuevo al instante; así le dices a cada quien lo que le toca antes de que confirme. Si el grupo viene en crucero, cuenten también la carretera: 45 minutos desde [Amber Cove]({{page:amber-cove}}), 30 desde [Taíno Bay]({{page:taino-bay}}).
 
 ## Preguntas frecuentes
 

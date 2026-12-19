@@ -21,7 +21,7 @@ Between one plate and the next come the swim stops. The snorkel gear is on board
 
 ## For the list that keeps growing
 
-Office outings, family reunions, two households travelling together: this is a boat for numbers. The price covers {{capacity:ocean-king}} people, and each one beyond that adds {{extra:ocean-king}}. When another cousin signs up, change the number in the [booking form]({{page:booking}}) and the new total appears at once, so you can tell everyone their share before they commit.
+Office outings, family reunions, two households travelling together: this is a boat for numbers. The price covers {{capacity:ocean-king}} people, and each one beyond that adds {{extra:ocean-king}}. When another cousin signs up, change the number in the [booking form]({{page:booking}}) and the new total appears at once, so you can tell everyone their share before they commit. Groups from a cruise ship should count the road too: 45 minutes from [Amber Cove]({{page:amber-cove}}), 30 from [Taíno Bay]({{page:taino-bay}}).
 
 ## Frequently asked questions
 

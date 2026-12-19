@@ -17,7 +17,7 @@ Everyone comes aboard and picks a corner, and the top deck is the obvious place 
 
 ## Included, and what you can add
 
-The crew, food and drinks, snorkel gear and a bathroom come with the boat. Bring whatever makes the day yours: a wedding cake, matching shirts, a bottle you have been keeping. If you need something set up before your guests arrive, say so when you book.
+The crew, food and drinks, snorkel gear and a bathroom come with the boat. Bring whatever makes the day yours: a wedding cake, matching shirts, a bottle you have been keeping. If you need something set up before your guests arrive, say so when you book. And if you are still deciding on the boat, compare it with [the others we suggest for a party]({{page:celebrations}}).
 
 ## Frequently asked questions
 

@@ -206,7 +206,7 @@ test('llms.txt lists the six boats with price, extra person and deposit, and the
   const text = read('llms.txt');
   assert.ok(text.startsWith('# Pop Catamaran Tours'), text);
   for (const line of [
-    "Fountaine Pajot 43'](https://popcatamarantours.com/#boat-fp43-card)",
+    "Fountaine Pajot 43'](https://popcatamarantours.com/boats/fountaine-pajot-43/)",
     'US$1,250 for the whole boat (up to 20 people), +US$25 per extra person; US$550 deposit to book',
     'US$1,300 for the whole boat (up to 15 people), +US$30 per extra person; US$700 deposit to book',
     '- 1 to 8 people: US$160 for the group',

@@ -1,7 +1,8 @@
 /**
  * text-page.mjs — Turns a page written as a text file (tools/lib/content.mjs) into the pieces its template places:
  * {{content:title}}, description, h1, lead (the first paragraph, shown in the title band), body (the rest) and faq
- * (the questions as an accordion, the markup faq.js drives).
+ * (the questions as an accordion, the markup faq.js drives). A page that shows boats also gives their heading,
+ * {{content:boats}}, from the "boats" line of its front matter.
  */
 import { renderMarkdown, plainText } from './markdown.mjs';
 import { fillDataMarkers } from './data-markers.mjs';
@@ -53,6 +54,7 @@ export function renderTextPage(entry, resolve) {
       title: fill(escapeAttr(entry.meta.title)),
       description: fill(escapeAttr(entry.meta.description)),
       h1: fill(escapeAttr(entry.meta.h1)),
+      ...(entry.meta.boats ? { boats: fill(escapeAttr(entry.meta.boats)) } : {}),
       lead: lead[1],
       body: text.slice(lead[0].length).trim(),
       faq: accordion(questions)

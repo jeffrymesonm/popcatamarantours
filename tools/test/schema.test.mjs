@@ -25,8 +25,8 @@ const SITE = {
   languages: ['en', 'es']
 };
 const BOATS = [
-  { id: 'fp43', name: "Fountaine Pajot 43'", image: 'assets/img/boat-fp43.webp', price: 1100, capacity: 15 },
-  { id: 'libreterre', name: "Libreterre · Privilege 52'", image: 'assets/img/boat-libreterre.webp', price: 1250, capacity: 20 }
+  { id: 'fp43', name: "Fountaine Pajot 43'", image: 'assets/img/boat-fp43.webp', url: `${ORIGIN}/boats/fountaine-pajot-43/`, price: 1100, capacity: 15 },
+  { id: 'libreterre', name: "Libreterre · Privilege 52'", image: 'assets/img/boat-libreterre.webp', url: `${ORIGIN}/boats/libreterre-52/`, price: 1250, capacity: 20 }
 ];
 const FLEET = { name: 'Private catamarans and yachts', description: 'The whole boat for your group, 4 hours.' };
 const FAQ = [{ q: 'Is the price per person?', a: 'For the whole boat.' }];
@@ -70,7 +70,7 @@ test('home graph: TravelAgency with its parent, one trip with an offer per boat'
   assert.deepEqual(trip.provider, { '@id': `${ORIGIN}/#org` });
   assert.deepEqual(trip.offers.map((offer) => offer.price), [1100, 1250]);
   assert.deepEqual(trip.offers.map((offer) => offer.eligibleQuantity.maxValue), [15, 20]);
-  assert.equal(trip.offers[1].url, `${ORIGIN}/#boat-libreterre-card`);
+  assert.equal(trip.offers[1].url, `${ORIGIN}/boats/libreterre-52/`, 'each offer links its boat page');
   assert.equal(trip.offers[1].priceCurrency, 'USD');
   assert.equal(trip.offers[1].name, "Libreterre · Privilege 52'");
 });
@@ -128,6 +128,22 @@ test('boat graph: one trip on the page itself, with the offer of that boat and t
   const [crumbs] = nodes(graph, 'BreadcrumbList');
   assert.deepEqual(crumbs.itemListElement.map((item) => [item.position, item.name, item.item]),
     [[1, 'Home', `${ORIGIN}/`], [2, 'Boats', `${ORIGIN}/#fleet`], [3, "Libreterre · Privilege 52'", url]]);
+});
+
+test('topic graph: the page, the list of the boats it shows with their addresses, breadcrumbs and questions', () => {
+  const url = `${ORIGIN}/catamaran-sosua/`;
+  const graph = buildGraph({
+    origin: ORIGIN, site: SITE, lang: 'en', url, homeUrl: `${ORIGIN}/`, kind: 'topic', title: 'Sosúa', description: 'D',
+    audience: 'Tourists', boats: BOATS, faq: FAQ, trail: [{ name: 'Home', url: `${ORIGIN}/` }, { name: 'Sosúa', url }]
+  });
+  assert.deepEqual(graph['@graph'].map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', 'ItemList', 'BreadcrumbList', 'FAQPage']);
+  const [list] = nodes(graph, 'ItemList');
+  assert.equal(list['@id'], `${url}#boats`);
+  assert.equal(list.numberOfItems, 2);
+  assert.deepEqual(list.itemListElement[1], { '@type': 'ListItem', position: 2, name: "Libreterre · Privilege 52'", url: `${ORIGIN}/boats/libreterre-52/` });
+  const [page] = nodes(graph, 'WebPage');
+  assert.deepEqual(page.mainEntity, { '@id': `${url}#boats` });
+  assert.deepEqual(page.about, { '@id': `${ORIGIN}/#org` });
 });
 
 test('never ratings or reviews', () => {
