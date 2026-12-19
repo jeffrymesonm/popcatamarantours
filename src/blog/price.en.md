@@ -32,7 +32,7 @@ The transfer is optional and is charged per group, there and back, between Amber
 
 {{transfer-table}}
 
-From a hotel or the airport we send you a price on WhatsApp, because it depends on where you are.
+From a hotel or the airport the transfer is separate from the total, and its price depends on where you are. Ask us for it on [WhatsApp](https://wa.me/18296277733) or by [email](mailto:popcruiseexcursions@gmail.com).
 
 ## What you get for that
 

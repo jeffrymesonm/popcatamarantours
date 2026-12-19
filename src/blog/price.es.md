@@ -32,7 +32,7 @@ El traslado es opcional y se cobra por grupo, ida y vuelta, entre Amber Cove o T
 
 {{transfer-table}}
 
-Desde un hotel o el aeropuerto te mandamos el precio por WhatsApp, porque depende de dónde estés.
+Desde un hotel o el aeropuerto el traslado va aparte del total, y su precio depende de dónde estés. Pídenoslo por [WhatsApp](https://wa.me/18296277733) o por [correo](mailto:popcruiseexcursions@gmail.com).
 
 ## Qué recibes por ese precio
 

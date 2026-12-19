@@ -165,7 +165,7 @@ export function llmsTxt({ site, summary, boats, transport, topics = [], guides =
     '',
     '## Transport from the cruise port',
     '',
-    'Optional round trip between the cruise port (Amber Cove or Taíno Bay) and Sosúa beach, for the whole group. From hotels and the airport it is quoted on WhatsApp.',
+    'Optional round trip between the cruise port (Amber Cove or Taíno Bay) and Sosúa beach, for the whole group. From hotels and the airport it is separate from the total and quoted on WhatsApp or by email.',
     '',
     ...transport.map((line) => `- ${line}`),
     '',

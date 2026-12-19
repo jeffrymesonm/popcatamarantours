@@ -36,11 +36,11 @@ El aeropuerto queda tan cerca que el barco puede ser tu primer plan o el último
 
 ### ¿Necesito transporte si mi hotel está en Sosúa?
 
-Lo más probable es que no. Los barcos salen de la playa del pueblo, así que, según el hotel, puedes llegar caminando o en un taxi corto. Si tu hotel queda más lejos, pregúntanos y te cotizamos el traslado.
+Lo más probable es que no. Los barcos salen de la playa del pueblo, así que, según el hotel, puedes llegar caminando o en un taxi corto. Si tu hotel queda más lejos, pídenos el precio del traslado por [WhatsApp](https://wa.me/18296277733) o por [correo](mailto:popcruiseexcursions@gmail.com); va aparte del precio del barco.
 
 ### ¿Cómo llego desde Cabarete?
 
-Por la carretera de la costa, en unos 10 minutos. Ven por tu cuenta y nos encontramos en la playa, o pide el transporte en el formulario y te mandamos su precio por WhatsApp.
+Por la carretera de la costa, en unos 10 minutos. Ven por tu cuenta y nos encontramos en la playa, o pide el transporte en el formulario y te mandamos su precio por WhatsApp o por correo.
 
 ### ¿Y desde el aeropuerto de Puerto Plata?
 

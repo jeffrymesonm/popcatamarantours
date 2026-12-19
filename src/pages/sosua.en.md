@@ -36,11 +36,11 @@ The airport is so close that the boat can be your first plan or your last one. G
 
 ### Do I need transport if my hotel is in Sosúa?
 
-Probably not. The boats leave from the town's own beach, so depending on the hotel you can walk or take a short taxi ride. If your hotel is further out, ask us and we will quote the transfer.
+Probably not. The boats leave from the town's own beach, so depending on the hotel you can walk or take a short taxi ride. If your hotel is further out, ask us for the price of the transfer on [WhatsApp](https://wa.me/18296277733) or by [email](mailto:popcruiseexcursions@gmail.com); it is separate from the price of the boat.
 
 ### How do I get there from Cabarete?
 
-By the coastal road, about 10 minutes. Come on your own and we meet at the beach, or ask for a transfer in the form and we will send you its price on WhatsApp.
+By the coastal road, about 10 minutes. Come on your own and we meet at the beach, or ask for a transfer in the form and we will send you its price on WhatsApp or by email.
 
 ### And from Puerto Plata airport?
 

@@ -14,7 +14,7 @@
  * Prices (from SitePrices): a boat costs its flat price for up to `capacity` people, plus `extra` for each person
  * above that (no extra price: no extras). Cruise guests can add the round trip cruise port ↔ Sosúa, priced by group
  * size from the transfer rows; a group above the largest row gets it quoted. Hotel and airport transfers are always
- * quoted on WhatsApp. The deposit is the boat's fixed amount.
+ * quoted on WhatsApp or by email, apart from the total. The deposit is the boat's fixed amount.
  *
  * Exposes window.SiteBookingCore = { todayIn, quoteBoat, quoteTransfer, estimate, validate, messageLines,
  *   boatFromQuery }.

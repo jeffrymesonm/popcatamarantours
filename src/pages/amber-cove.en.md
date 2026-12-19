@@ -24,7 +24,7 @@ The price is for your whole group, there and back.
 
 {{transfer-table}}
 
-More than 45 of you? We work that one out on WhatsApp. And if you already have a ride, leave the transfer unticked and meet us at the beach.
+More than 45 of you? We work that one out with you on WhatsApp or by email. And if you already have a ride, leave the transfer unticked and meet us at the beach.
 
 ## Frequently asked questions
 

@@ -24,7 +24,7 @@ El precio es por todo tu grupo, ida y vuelta.
 
 {{transfer-table}}
 
-¿Son más de 45? Ese lo calculamos contigo por WhatsApp. Y si ya tienes quien te lleve, deja el traslado sin marcar y nos vemos en la playa.
+¿Son más de 45? Ese lo calculamos contigo por WhatsApp o por correo. Y si ya tienes quien te lleve, deja el traslado sin marcar y nos vemos en la playa.
 
 ## Preguntas frecuentes
 

@@ -602,6 +602,24 @@ test('what the operator confirmed on 2026-12-19: snorkel at Sosúa beach, life j
   }
 });
 
+test('the price of a transfer that is quoted can be asked for on WhatsApp or by email, and is never part of the total', () => {
+  const texts = [...allVersions().map(([, , urlPath]) => [urlPath, decodeHtml(page(urlPath).split(/<main[^>]*>/)[1].split('</main>')[0].replace(/<\/(?:p|li|h\d|td|th|div)>/g, '.\n').replace(/<[^>]+>/g, ''))]),
+    ['llms.txt', fs.readFileSync(path.join(outDir, 'llms.txt'), 'utf8')]];
+  for (const [where, text] of texts) {
+    for (const sentence of text.split(/(?<=[.!?])\s+/)) {
+      if (/WhatsApp/.test(sentence) && /\bquote|\bprice|precio|cotiz|work that one out|calculamos/i.test(sentence)) assert.match(sentence, /email|correo/i, `${where}: ${sentence.trim()}`);
+    }
+  }
+  for (const [urlPath, question, separate] of [['/', 'Does the price include transport?', /separate/], ['/es/', '¿El transporte viene incluido?', /aparte/]]) {
+    const { acceptedAnswer } = graphOf(page(urlPath)).find((node) => node['@type'] === 'FAQPage').mainEntity.find((item) => item.name === question);
+    assert.match(acceptedAnswer.text, separate, urlPath);
+    assert.match(acceptedAnswer.text, /email|correo/, urlPath);
+  }
+  const strings = fs.readFileSync(path.join(ROOT, 'assets/js/translations.js'), 'utf8').match(/'booking\.est\.transferQuote': '[^']*'/g);
+  assert.match(strings[0], /Aparte.*WhatsApp o correo/);
+  assert.match(strings[1], /Separate.*WhatsApp or email/);
+});
+
 test('the Ocean King IV shows only photos of that boat (the other one was the Ocean King III)', () => {
   for (const urlPath of [...BOAT_URLS['boat-ocean-king'], '/', '/es/']) {
     const gallery = page(urlPath).split('data-gallery="ocean-king"')[1].split('</figure>')[0];
