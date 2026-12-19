@@ -49,5 +49,5 @@ window.SITE_TRANSLATIONS.en = Object.assign(window.SITE_TRANSLATIONS.en || {}, {
   'terms.cancel.title': 'Cancellations and refunds',
   'terms.cancel.text': 'Cancel 10 or more days in advance and you recover 100% of what you paid; with less than 10 days’ notice, 50%. If your cruise ship does not call at Puerto Plata, you recover 90%. To cancel, let us know on WhatsApp or by email.',
   'terms.timing.title': 'Timing',
-  'terms.timing.text': 'We set the departure time with you when we confirm availability. If you come on a cruise ship, tell us which ship and when you must be back on board: we shape the trip so you return to the port in good time.'
+  'terms.timing.text': 'We set the departure time with you when we confirm availability. If you come on a cruise ship, tell us which ship and when you must be back on board: we plan the trip around it.'
 });

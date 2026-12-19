@@ -781,6 +781,32 @@ test('the footer links only this site: no "More in Puerto Plata" column (the use
   }
 });
 
+test('every photo of the catamaran with jacuzzi carries the description of that photo', () => {
+  // One word each description must hold, by file: its gallery order differs from its file numbers.
+  const shows = {
+    'boat-cat-jacuzzi-6': [/roofs/, /techos/], 'boat-cat-jacuzzi-7': [/white/, /blanco/],
+    'boat-cat-jacuzzi': [/jacuzzi/, /jacuzzi/], 'boat-cat-jacuzzi-2': [/top deck/, /terraza/],
+    'boat-cat-jacuzzi-3': [/slide/, /tobogán/], 'boat-cat-jacuzzi-4': [/wedding/, /boda/i],
+    'boat-cat-jacuzzi-5': [/eating/, /comiendo/]
+  };
+  MAIN_PAGES.forEach((file, lang) => {
+    const html = read(file);
+    for (const [photo, words] of Object.entries(shows)) {
+      const tag = html.match(new RegExp(`<img data-photo="\\d+" src="(?:\\.\\./)?assets/img/${photo}\\.webp" alt="([^"]*)"`));
+      assert.ok(tag, `${file}: ${photo}`);
+      assert.match(tag[1], words[lang], `${file}: ${photo}`);
+    }
+  });
+});
+
+test('the copy claims nothing the operator has not confirmed', () => {
+  const claims = [/warm water|agua tibia/i, /they caught|pescaron/i, /each with its (?:own )?bathroom|cada uno con su baño/i,
+    /time to spare|in good time|con margen|con tiempo\b/i, /several stops|varias paradas/i];
+  for (const file of sitePages()) {
+    for (const claim of claims) assert.doesNotMatch(read(file), claim, `${file}: ${claim}`);
+  }
+});
+
 test('sitemap lists both versions of every page with alternates', () => {
   const xml = read('sitemap.xml');
   assert.ok(xml.startsWith('<?xml'), 'XML declaration first');
