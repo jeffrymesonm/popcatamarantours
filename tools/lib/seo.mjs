@@ -104,11 +104,21 @@ export function jsonLdScript(graph) {
 
 /**
  * Markdown list of links.
- * @param {Array<{title: string, url: string}>} links - Links to list.
- * @returns {string} One "- [title](url)" line per link.
+ * @param {Array<{title: string, url: string, description?: string}>} links - Links to list.
+ * @returns {string} One "- [title](url)" line per link, followed by ": description" when it has one.
  */
 function linkList(links) {
-  return links.map(({ title, url }) => `- [${title}](${url})`).join('\n');
+  return links.map(({ title, url, description }) => `- [${title}](${url})${description ? `: ${description}` : ''}`).join('\n');
+}
+
+/**
+ * A section of links, or nothing when there are none.
+ * @param {string} heading - Section title.
+ * @param {Array<{name: string, url: string, description: string}>} pages - Pages to list.
+ * @returns {string[]} Lines.
+ */
+function pageSection(heading, pages) {
+  return pages.length ? [`## ${heading}`, '', linkList(pages.map((page) => ({ ...page, title: page.name }))), ''] : [];
 }
 
 /**
@@ -119,15 +129,18 @@ function linkList(links) {
  *   summary: string,
  *   boats: Array<{name: string, url: string, description: string, priceLines: string[]}>,
  *   transport: string[],
+ *   topics?: Array<{name: string, url: string, description: string}>,
+ *   guides?: Array<{name: string, url: string, description: string}>,
  *   policies?: Array<{title: string, url: string}>,
  *   languages: Array<{title: string, url: string}>,
  *   faq: Array<{q: string, a: string}>
  * }} input
- *   transport = one line per group size of the round trip cruise port ↔ Sosúa; policies = the legal pages (privacy
+ *   transport = one line per group size of the round trip cruise port ↔ Sosúa; topics = the pages about a cruise
+ *   port, Sosúa, celebrations and yachts; guides = the blog index and its guides; policies = the legal pages (privacy
  *   policy, booking terms), listed before the booking questions.
  * @returns {string} Markdown document.
  */
-export function llmsTxt({ site, summary, boats, transport, policies = [], languages, faq }) {
+export function llmsTxt({ site, summary, boats, transport, topics = [], guides = [], policies = [], languages, faq }) {
   const boatBlocks = boats.map((boat) => {
     const details = boat.priceLines.map((line) => `  - ${line}`).join('\n');
     return `- [${boat.name}](${boat.url}): ${boat.description}${details ? `\n${details}` : ''}`;
@@ -156,6 +169,8 @@ export function llmsTxt({ site, summary, boats, transport, policies = [], langua
     '',
     ...transport.map((line) => `- ${line}`),
     '',
+    ...pageSection('Plan your day', topics),
+    ...pageSection('Guides', guides),
     '## Booking and policies',
     '',
     ...(policies.length ? [linkList(policies), ''] : []),

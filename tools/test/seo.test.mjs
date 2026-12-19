@@ -96,6 +96,17 @@ test('llmsTxt lists the business, the boats with their prices, the transport and
   assert.ok(text.includes('### Is the price per person or for the boat?'), text);
 });
 
+test('llmsTxt lists the plans and the guides, each with its description, between the transport and the questions', () => {
+  const text = llmsTxt({
+    site: SITE, summary: 'S', boats: [], transport: ['1 to 8 people: US$160 for the group'],
+    topics: [{ name: 'Sosúa', url: `${ORIGIN}/catamaran-sosua/`, description: 'From Sosúa.' }],
+    guides: [{ name: 'Prices', url: `${ORIGIN}/blog/price/`, description: 'What it costs.' }], languages: [], faq: []
+  });
+  assert.ok(text.includes(`## Plan your day\n\n- [Sosúa](${ORIGIN}/catamaran-sosua/): From Sosúa.\n`), text);
+  assert.ok(text.includes(`## Guides\n\n- [Prices](${ORIGIN}/blog/price/): What it costs.\n`), text);
+  assert.ok(text.indexOf('US$160') < text.indexOf('## Plan your day') && text.indexOf('## Guides') < text.indexOf('## Booking and policies'), text);
+});
+
 test('llmsTxt lists the legal pages before the booking questions', () => {
   const text = llmsTxt({
     site: SITE,

@@ -53,6 +53,8 @@ const PARTIALS_DIR = 'src/partials';
 const FLEET_PARTIAL = 'fleet.html';
 /** Preview images for links shared on social networks: one JPG of 1200×630 per photo a title band shows. */
 const PREVIEW_DIR = 'assets/img/og';
+/** Guides the footer links, the newest ones. */
+const FOOTER_GUIDES = 4;
 /** Lengths above which search results cut the title / description (warnings, not errors). */
 const TITLE_MAX = 65;
 const DESCRIPTION_MAX = 165;
@@ -329,6 +331,20 @@ function guideCardsHtml(ctx, lang, urlPath) {
 }
 
 /**
+ * Links to the newest guides, for the footer.
+ * @param {object} ctx - Build context.
+ * @param {string} lang - Language.
+ * @param {string} urlPath - Path of the page.
+ * @returns {string} One <a> per guide, four at most.
+ */
+function guideLinksHtml(ctx, lang, urlPath) {
+  return ctx.content.guides.slice(0, FOOTER_GUIDES).map((guide) => {
+    const { meta } = ctx.content.entries.get(`${guide.id}:${lang}`);
+    return `<a href="${linkTo(ctx, guide.id, lang, urlPath).url}">${escapeHtml(meta.h1)}</a>`;
+  }).join('\n            ');
+}
+
+/**
  * Links to the pages a page recommends at its end, named by their H1.
  * @param {object} ctx - Build context.
  * @param {object} page - PageDef.
@@ -403,6 +419,7 @@ function markerResolver({ ctx, page, lang, urlPath, seoHead, trail }) {
     if (name === 'crumbs' && arg === null) return crumbsHtml(trail, urlPath);
     if (name === 'related' && arg === null) return relatedHtml(ctx, page, lang, urlPath);
     if (name === 'guide-cards' && arg === null) return guideCardsHtml(ctx, lang, urlPath);
+    if (name === 'guide-links' && arg === null) return guideLinksHtml(ctx, lang, urlPath);
     if (name === 'root-redirect' && arg === null) return urlPath === '/' ? ctx.readPartial('root-redirect.html') : '';
     if (name === 'lang-url' && arg) {
       // This page in that language; without that version, that language's home page.
@@ -691,7 +708,8 @@ function transferLines(tables) {
 /**
  * llms.txt from the English pages.
  * @param {object} ctx - Build context.
- * @param {Map<string, {html: string, faq: object[], title: string}>} rendered - Pages by "<page id>:<lang>".
+ * @param {Map<string, {html: string, faq: object[], title: string, description: string}>} rendered - Pages by
+ *   "<page id>:<lang>".
  * @returns {string} Markdown document.
  */
 function buildLlms(ctx, rendered) {
@@ -706,6 +724,12 @@ function buildLlms(ctx, rendered) {
     description: textOf(dictEn, `boats.${boat.id}.desc`, errors, where),
     priceLines: boatPriceLines(tables.find((table) => table.id === `boat-${boat.id}`))
   }));
+  const listed = (...kinds) => ctx.pages.filter((page) => kinds.includes(page.kind) && rendered.has(`${page.id}:${main}`))
+    .map((page) => ({
+      name: ctx.content.entries.get(`${page.id}:${main}`).meta.h1,
+      url: absoluteUrl(site.origin, page.versions[main]),
+      description: rendered.get(`${page.id}:${main}`).description
+    }));
   const policies = ctx.pages.filter((page) => page.kind === 'legal' && page.versions[main])
     .map((page) => ({ title: titleOf(page, main), url: absoluteUrl(site.origin, page.versions[main]) }));
   const languages = ctx.pages.flatMap((page) => Object.entries(page.versions)
@@ -716,12 +740,16 @@ function buildLlms(ctx, rendered) {
     })));
   const faq = [];
   for (const page of ctx.pages) {
-    for (const entry of rendered.get(`${page.id}:${main}`)?.faq || []) {
-      if (!faq.some((known) => known.q === entry.q)) faq.push(entry);
+    // A question of a text page is about that page ("How many people does the price cover?"): its name goes first.
+    const about = isTextPage(page) ? `${ctx.content.entries.get(`${page.id}:${main}`)?.meta.h1}: ` : '';
+    for (const { q, a } of rendered.get(`${page.id}:${main}`)?.faq || []) {
+      if (!faq.some((known) => known.q === about + q)) faq.push({ q: about + q, a });
     }
   }
   const summary = textOf(dictEn, 'meta.description', errors, where);
-  return llmsTxt({ site, summary, boats, transport: transferLines(tables), policies, languages, faq });
+  return llmsTxt({
+    site, summary, boats, transport: transferLines(tables), topics: listed('topic'), guides: listed('blog', 'guide'), policies, languages, faq
+  });
 }
 
 /**
@@ -809,7 +837,7 @@ export async function build({ root, outDir = root }) {
       const data = lang === 'es' ? spanish : dictionaries[lang] || {};
       try {
         const { html, faq } = renderVersion(ctx, { page, lang, urlPath, template: templates.get(page.id), data, where });
-        rendered.set(`${page.id}:${lang}`, { html, faq, title: pageMeta(html).title });
+        rendered.set(`${page.id}:${lang}`, { html, faq, ...pageMeta(html) });
         outputs.set(outputFile(urlPath), html);
       } catch (error) {
         errors.push(`${where}: ${error.message}`);

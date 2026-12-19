@@ -125,6 +125,30 @@ function newGuide(lang, body = 'A first paragraph about tides.\n\n## More\n\nTex
   return `---\ntitle: Tides ${lang}\ndescription: About tides.\nh1: Tides in ${lang}\nimage: assets/img/boat-viking-3.webp\nslug: tides-${lang}\ndate: 2027-01-05\nupdated: 2027-01-06\n---\n\n${body}\n`;
 }
 
+/**
+ * Every page of the site in both languages, as [page id, language, URL path].
+ * @returns {Array<[string, string, string]>} One entry per version: home, legal pages and text pages.
+ */
+function allVersions() {
+  return versions({
+    home: ['/', '/es/'], privacy: ['/privacy/', '/es/privacidad/'], 'booking-terms': ['/booking-terms/', '/es/terminos-de-reserva/'],
+    ...BOAT_URLS, ...TOPIC_URLS, ...BLOG_URLS, ...GUIDE_URLS
+  });
+}
+
+/**
+ * URL paths of the links in some markup.
+ * @param {string} html - Markup.
+ * @param {string} urlPath - Path of the page that holds it.
+ * @returns {string[]} "/es/blog/" or "/#how", in order; addresses of other sites in full.
+ */
+function linksIn(html, urlPath) {
+  return [...html.matchAll(/<a\b[^>]*\shref="([^"]*)"/g)].map((match) => {
+    const url = new URL(match[1], `${ORIGIN}${urlPath}`);
+    return url.origin === ORIGIN ? `${url.pathname}${url.hash}` : url.href;
+  });
+}
+
 before(async () => {
   outDir = makeTempDir();
   result = await build({ root: ROOT, outDir });
@@ -326,7 +350,81 @@ test('the price guide shows the six boats with the numbers of their tables', () 
   }
 });
 
-test('adding a pair of files is enough: the new guide reaches the index, the other guides and the sitemap', async () => {
+test('menu of every page: the fleet, how it works, questions, blog, book', () => {
+  for (const [id, lang, urlPath] of allVersions()) {
+    const menu = page(urlPath).split('<ul class="menu__list">')[1].split('</ul>')[0];
+    const home = lang === 'en' ? '/' : '/es/';
+    const hasForm = id === 'home' || id in BOAT_URLS || id in TOPIC_URLS;
+    assert.deepEqual(linksIn(menu, urlPath), [`${home}#fleet`, `${home}#how`, `${home}#faq`, BLOG_URLS.blog[LANGS.indexOf(lang)], `${hasForm ? urlPath : home}#booking`], urlPath);
+    assert.match(menu, />Blog<\/span>/, urlPath);
+    assert.deepEqual([...menu.matchAll(/--i: (\d)/g)].map((match) => match[1]), ['0', '1', '2', '3', '4'], urlPath);
+  }
+});
+
+test('footer of every page: six boats, five plans, the latest guides and all guides', () => {
+  for (const [, lang, urlPath] of allVersions()) {
+    const columns = page(urlPath).split('<footer')[1].split(/<div class="footer-col[ "]/).slice(1).map((column) => linksIn(column.split('</div>')[0], urlPath));
+    const inLang = (urls) => Object.values(urls).map((paths) => paths[LANGS.indexOf(lang)]);
+    assert.equal(columns.length, 5, urlPath);
+    assert.deepEqual(columns[0], inLang(BOAT_URLS), `${urlPath}: boats`);
+    assert.deepEqual(columns[1], inLang(TOPIC_URLS), `${urlPath}: plan your day`);
+    assert.deepEqual(columns[2], [...content.guides.slice(0, 4).map((guide) => guide.versions[lang]), ...inLang(BLOG_URLS)], `${urlPath}: guides`);
+    assert.ok(columns[3].some((link) => link.startsWith('https://wa.me/')) && columns[3].some((link) => link.startsWith('mailto:')), `${urlPath}: contact`);
+  }
+});
+
+test('home: every sheet links its boat page, and the departure block links Amber Cove, Taíno Bay and Sosúa', () => {
+  for (const [lang, urlPath] of [['en', '/'], ['es', '/es/']]) {
+    const html = page(urlPath);
+    for (const id of BOAT_IDS) {
+      const sheet = html.match(new RegExp(`<dialog\\b[^>]*\\sid="boat-${id}"[\\s\\S]*?</dialog>`))[0];
+      assert.deepEqual(linksIn(sheet, urlPath), [`${urlPath}#booking`, BOAT_URLS[`boat-${id}`][LANGS.indexOf(lang)]], `${urlPath}: ${id}`);
+    }
+    const departure = html.split('<div class="departure"')[1].split('</section>')[0];
+    assert.deepEqual(linksIn(departure, urlPath).sort(), ['amber-cove', 'taino-bay', 'sosua'].map((id) => TOPIC_URLS[id][LANGS.indexOf(lang)]).sort(), urlPath);
+  }
+});
+
+test('llms.txt: boats, plans and guides link every English page once, with the questions not repeated', () => {
+  const text = fs.readFileSync(path.join(outDir, 'llms.txt'), 'utf8');
+  for (const [id, lang, urlPath] of allVersions()) {
+    if (id === 'home') continue;
+    assert.equal(text.split(`(${ORIGIN}${urlPath})`).length - 1, 1, `${id} (${lang}) is linked once`);
+  }
+  const order = ['## Private boats', '## Transport from the cruise port', '## Plan your day', '## Guides', '## Booking and policies', '## Other languages'].map((title) => text.indexOf(`\n${title}\n`));
+  assert.ok(order.every((at, index) => at > 0 && (index === 0 || at > order[index - 1])), `sections in order: ${order}`);
+  const guides = text.split('## Guides')[1].split('\n## ')[0];
+  for (const id of Object.keys(GUIDE_URLS)) {
+    const { meta } = content.entries.get(`${id}:en`);
+    assert.ok(guides.includes(`[${meta.h1}](${ORIGIN}${GUIDE_URLS[id][0]}): ${meta.description}`), id);
+  }
+  const questions = [...text.matchAll(/^### (.*)$/gm)].map((match) => match[1]);
+  assert.equal(new Set(questions).size, questions.length, 'no question twice');
+  // Away from its page, "How many people does the price cover?" would not say of which boat.
+  for (const question of ["Fountaine Pajot 43' Catamaran: How many people does the price cover?", 'Private catamaran from Amber Cove: Which cruise lines dock at Amber Cove?', 'What if I cancel?']) {
+    assert.ok(questions.includes(question), question);
+  }
+  assert.doesNotMatch(text, /\{\{|<[a-z]+[ >]/, 'no markers or HTML');
+});
+
+test('every internal link of every page reaches a page that exists, and every #fragment an element that exists', () => {
+  for (const file of result.files.filter((name) => name.endsWith('.html'))) {
+    const urlPath = file === '404.html' ? '/404.html' : `/${file.replace(/index\.html$/, '')}`;
+    const html = fs.readFileSync(path.join(outDir, file), 'utf8');
+    for (const [, raw] of html.matchAll(/\shref="([^"]*)"/g)) {
+      const url = new URL(decodeHtml(raw), `${ORIGIN}${urlPath}`);
+      if (url.origin !== ORIGIN) continue;
+      const target = `${url.pathname.slice(1)}${url.pathname.endsWith('/') ? 'index.html' : ''}`;
+      const inSite = result.files.includes(target);
+      assert.ok(inSite || fs.existsSync(path.join(ROOT, target)), `${file}: ${raw} exists`);
+      if (!url.hash || !inSite) continue;
+      const page = target === file ? html : fs.readFileSync(path.join(outDir, target), 'utf8');
+      assert.ok(page.includes(` id="${url.hash.slice(1)}"`), `${file}: ${raw} has its element`);
+    }
+  }
+});
+
+test('adding a pair of files is enough: the new guide reaches the index, the other guides, the footer, the sitemap and llms.txt', async () => {
   const root = copySources();
   for (const lang of LANGS) fs.writeFileSync(path.join(root, `src/blog/tides.${lang}.md`), newGuide(lang));
   const dir = makeTempDir();
@@ -338,6 +436,8 @@ test('adding a pair of files is enough: the new guide reaches the index, the oth
   assert.ok(!graphOf(html).some((node) => node['@type'] === 'FAQPage'));
   assert.equal((html.match(/class="related__link"/g) || []).length, 3, 'three other guides');
   assert.match(page('/es/blog/', dir).split('class="guide-card"')[1], /Tides in es/, 'the newest is first');
+  assert.match(page('/', dir).split('<footer')[1], /href="blog\/tides-en\/">Tides in en</);
+  assert.match(fs.readFileSync(path.join(dir, 'llms.txt'), 'utf8'), /\[Tides in en\]\(https:\/\/popcatamarantours\.com\/blog\/tides-en\/\): About tides\./);
   assert.match(page('/blog/catamaran-or-yacht/', dir).split('class="related"')[1], /Tides in en/);
   assert.match(fs.readFileSync(path.join(dir, 'sitemap.xml'), 'utf8'), /<loc>https:\/\/popcatamarantours\.com\/es\/blog\/tides-es\/<\/loc>\n    <lastmod>2027-01-06<\/lastmod>/);
 });
