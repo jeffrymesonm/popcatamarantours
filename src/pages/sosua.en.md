@@ -48,7 +48,7 @@ It is about 9 kilometers away, 10 to 15 minutes by car. We can send you a price 
 
 ### Will we go snorkeling?
 
-Yes. Every boat carries snorkel gear and snorkeling is part of all the trips.
+Yes, right here, at Sosúa beach. It is part of all the trips, and every boat carries the gear, as well as life jackets.
 
 ### How is the departure time decided?
 

@@ -39,11 +39,11 @@ The one named after it, the yacht with jacuzzi. It is at the bow, in the open ai
 
 ### Which one can we fish from?
 
-The Viking 48'. Tell us when you book that you would like to fish, so we organize the trip around it.
+The Viking 48', with the gear included. Tell us when you book that you would like to fish, so we organize the trip around it.
 
 ### What is included on each?
 
-On the Viking: snacks, beer, soft drinks, water, grill and Bluetooth music. On the yacht with jacuzzi: barbecue, fruit, nachos, salsa and an open bar. Both carry snorkel gear and have a bathroom.
+On the Viking: snacks, beer, soft drinks, water, grill, fishing gear and Bluetooth music. On the yacht with jacuzzi: barbecue, fruit, nachos, salsa and an open bar. Both carry snorkel gear and life jackets and have a bathroom.
 
 ### Should I book a yacht or a catamaran?
 

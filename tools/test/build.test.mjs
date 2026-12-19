@@ -329,8 +329,9 @@ test('each sheet: its table with the right deposit, includes, gallery and Book t
       assert.ok(sheet, `${file}: sheet ${id}`);
       assert.ok(sheet[0].includes(`data-prices="boat-${id}" data-tour="boats" data-pricing="charter" data-deposit="${deposits[index]}"`), `${file}: ${id} deposit`);
       assert.match(sheet[0], /<ul class="includes"/, `${file}: ${id} includes`);
-      assert.ok((sheet[0].match(/data-photo="\d+"/g) || []).length >= 4, `${file}: ${id} gallery`);
-      assert.ok((sheet[0].match(/data-photo-thumb="\d+"/g) || []).length >= 4, `${file}: ${id} thumbnails`);
+      // The Ocean King IV has one photo of its own, plus the two of the snorkel.
+      assert.ok((sheet[0].match(/data-photo="\d+"/g) || []).length >= 3, `${file}: ${id} gallery`);
+      assert.ok((sheet[0].match(/data-photo-thumb="\d+"/g) || []).length >= 3, `${file}: ${id} thumbnails`);
       assert.match(sheet[0], new RegExp(`<a class="btn btn--primary" href="#booking" data-book-boat="${id}"`), `${file}: ${id} book button`);
       assert.match(sheet[0], /data-boat-close/, `${file}: ${id} close button`);
     });
@@ -653,7 +654,7 @@ test('no published file names the template the look comes from', () => {
   }
 });
 
-test('JSON-LD: the trip is described by the page summary, and the business sits in Sosúa', () => {
+test('JSON-LD: the trip is described by the page summary, and the business gives no address (the user asked for none)', () => {
   for (const file of MAIN_PAGES) {
     const html = read(file);
     const graph = graphOf(html);
@@ -662,8 +663,7 @@ test('JSON-LD: the trip is described by the page summary, and the business sits 
     assert.equal(trip.description, description, file);
     assert.doesNotMatch(trip.description, /\bTap\b|\bToca\b/, `${file}: no interface wording`);
     const agency = graph.find((node) => node['@type'] === 'TravelAgency');
-    assert.equal(agency.address.addressLocality, 'Sosúa', file);
-    assert.equal(agency.address.addressRegion, 'Puerto Plata', file);
+    assert.equal(agency.address, undefined, file);
   }
 });
 
@@ -701,13 +701,15 @@ test('the copy claims nothing the operator has not confirmed', () => {
   }
 });
 
-test('every boat sheet says what the operator confirmed for all boats: food and drinks, bathroom, snorkel, extras welcome', () => {
+test('every boat sheet says what the operator confirmed for all boats: food and drinks, bathroom, snorkel, life jackets, extras welcome', () => {
   for (const file of MAIN_PAGES) {
     for (const id of BOAT_IDS) {
       const sheet = sheetOf(file, id);
       assert.match(sheet, /data-i18n="boats\.inc\.(?:food|bar|viking\.drinks)"/, `${file}: ${id} food and drinks`);
       assert.match(sheet, /data-i18n="boats\.inc\.bathroom"/, `${file}: ${id} bathroom`);
       assert.match(sheet, /data-i18n="boats\.inc\.snorkel"/, `${file}: ${id} snorkel`);
+      assert.match(sheet, /data-i18n="boats\.inc\.vests"/, `${file}: ${id} life jackets`);
+      assert.equal(/data-i18n="boats\.inc\.fishing"/.test(sheet), id === 'viking', `${file}: ${id} fishing gear, only on the Viking`);
       assert.match(sheet, /data-i18n="boats\.note"/, `${file}: ${id} extras`);
     }
   }

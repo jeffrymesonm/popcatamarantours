@@ -48,7 +48,7 @@ Son unos 9 kilómetros, de 10 a 15 minutos en carro. Te podemos cotizar el viaje
 
 ### ¿Se hace snorkel?
 
-Sí. Todos los barcos llevan equipo de snorkel, y el snorkel forma parte de todos los paseos.
+Sí, aquí mismo, en la playa de Sosúa. Forma parte de todos los paseos, y cada barco lleva el equipo y también chalecos salvavidas.
 
 ### ¿Cómo se decide la hora de salida?
 

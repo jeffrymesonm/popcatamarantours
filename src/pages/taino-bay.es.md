@@ -2,7 +2,8 @@
 title: Catamarán privado desde el puerto de Taíno Bay
 description: De Taíno Bay a un catamarán o yate privado en 30 minutos: el barco completo para tu grupo, traslado opcional, precios y cómo se organiza la hora.
 h1: Catamarán privado desde Taíno Bay
-image: assets/img/boat-ocean-king-2.webp
+image: assets/img/boat-cat-jacuzzi-2.webp
+focus: 50% 30%
 boats: Seis barcos a media hora de Taíno Bay
 ---
 

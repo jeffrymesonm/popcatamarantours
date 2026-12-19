@@ -36,7 +36,7 @@ Desde un hotel o el aeropuerto te mandamos el precio por WhatsApp, porque depend
 
 ## Qué recibes por ese precio
 
-Todos los barcos incluyen comida y bebidas, equipo de snorkel y baño a bordo. El menú cambia de uno a otro, de la barbacoa con fruta y nachos a las picaderas con parrilla a mano. Cuando nos escribas, pregúntanos por el menú del barco que te guste.
+Todos los barcos incluyen comida y bebidas, equipo de snorkel, chalecos salvavidas y baño a bordo. Lo que hay de comer y de beber cambia de uno a otro, de la barbacoa con fruta y nachos a las picaderas con parrilla a mano. Y siempre puedes llevar algo tuyo.
 
 ## Cuándo se paga
 

@@ -13,7 +13,7 @@ El Viking se diseñó para gente que sale al mar a buscar algo, y por eso su mej
 
 ## Ven a pescar, o simplemente ven
 
-Si en el grupo hay alguien que habla de pescar desde que aterrizaron, este es su barco. Dilo al reservar y preparamos el paseo con esa idea. La captura no la puede prometer nadie, ni aquí ni en ningún mar, pero en la galería hay una pareja con dos peces grandes a bordo.
+Si en el grupo hay alguien que habla de pescar desde que aterrizaron, este es su barco. El equipo de pesca está incluido; dilo al reservar y preparamos el paseo con esa idea. La captura no la puede prometer nadie, ni aquí ni en ningún mar, pero en la galería hay una pareja con dos peces grandes a bordo.
 
 A los demás no tiene por qué importarles la pesca. La cubierta de popa se presta para la fiesta, la parrilla va a bordo y la música suena por Bluetooth, así que manda quien tenga la mejor lista. Hay picaderas, cerveza, refrescos y agua, y equipo de snorkel para darse un baño.
 
@@ -25,7 +25,7 @@ Al bajar los escalones hay un salón, dos camarotes y dos baños. Sirve para des
 
 ### ¿Se puede pescar en el Viking?
 
-Sí. Dínoslo al reservar, para que entre en el plan desde el principio, y pregúntanos por WhatsApp lo que quieras saber antes: qué llevar, qué hay a bordo, cuánto rato dedicarle.
+Sí, y el equipo está incluido. Dínoslo al reservar, para que entre en el plan desde el principio, y cuéntanos cuánto rato le quieres dedicar.
 
 ### ¿Qué es un flybridge?
 

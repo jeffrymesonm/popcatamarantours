@@ -30,10 +30,10 @@ The difference starts under the water. A catamaran stands on two hulls, a yacht 
 | [The Ocean King IV]({{page:boat-ocean-king}}) | Catamaran | {{capacity:ocean-king}} | Two levels and a barbecue |
 | [Libreterre]({{page:boat-libreterre}}) | Catamaran | {{capacity:libreterre}} | Jacuzzi, slide, four cabins |
 | [Catamaran with jacuzzi]({{page:boat-cat-jacuzzi}}) | Catamaran | {{capacity:cat-jacuzzi}} | Front jacuzzi, slide, top deck |
-| [Viking 48']({{page:boat-viking}}) | Yacht | {{capacity:viking}} | Flybridge, two cabins, fishing |
+| [Viking 48']({{page:boat-viking}}) | Yacht | {{capacity:viking}} | Flybridge, two cabins, fishing gear |
 | [Yacht with jacuzzi]({{page:boat-yacht-jacuzzi}}) | Yacht | {{capacity:yacht-jacuzzi}} | Bow jacuzzi, open bar, barbecue |
 
-Food and drinks, snorkel gear and a bathroom come with all six.
+Food and drinks, snorkel gear, life jackets and a bathroom come with all six.
 
 ## If you are still undecided
 
@@ -53,4 +53,4 @@ Children can come on any of the six. With small ones, many parents like the flat
 
 ### And for fishing?
 
-A yacht, and here that is the Viking 48'. Let us know when you book that you want to fish.
+A yacht, and here that is the Viking 48', which brings the gear. Let us know when you book that you want to fish.

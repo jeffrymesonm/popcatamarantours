@@ -2,7 +2,8 @@
 title: Private Catamaran from Taíno Bay Cruise Port
 description: From Taíno Bay to a private catamaran or yacht in 30 minutes: whole boat for your group, optional round-trip transfer, prices and how the timing works.
 h1: Private catamaran from Taíno Bay
-image: assets/img/boat-ocean-king-2.webp
+image: assets/img/boat-cat-jacuzzi-2.webp
+focus: 50% 30%
 boats: Six boats within reach of Taíno Bay
 ---
 

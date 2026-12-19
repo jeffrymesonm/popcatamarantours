@@ -13,7 +13,7 @@ The Viking was designed for people who go out to sea to look for something, so i
 
 ## Come to fish, or simply come
 
-If someone in the group has been talking about fishing since you landed, this is their boat. Say so when you book and we will plan the trip with that in mind. Nobody can promise you a catch, at sea or anywhere else, but the gallery shows a couple holding up two big fish on board.
+If someone in the group has been talking about fishing since you landed, this is their boat. The fishing gear is included; say so when you book and we will plan the trip with that in mind. Nobody can promise you a catch, at sea or anywhere else, but the gallery shows a couple holding up two big fish on board.
 
 The others do not have to care about fishing at all. The aft deck is made for a party, the grill is on board and the music plays over Bluetooth, so whoever has the best playlist is in charge of it. There are snacks, beer, soft drinks and water, and snorkel gear for a swim.
 
@@ -25,7 +25,7 @@ Going down the steps you find a lounge, two cabins and two bathrooms. It is the 
 
 ### Can we fish on the Viking?
 
-Yes. Tell us when you book, so it is part of the plan from the start, and ask us on WhatsApp about anything you would like to know beforehand: what to bring, what is on board, how much of the trip to spend on it.
+Yes, and the gear is included. Tell us when you book, so it is part of the plan from the start, along with how much of the trip you would like to spend on it.
 
 ### What is a flybridge?
 

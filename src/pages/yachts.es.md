@@ -39,11 +39,11 @@ El que lo lleva en el nombre, el yate con jacuzzi. Está en la proa, al aire lib
 
 ### ¿En cuál se puede pescar?
 
-En el Viking 48'. Dinos al reservar que quieren pescar y organizamos el paseo alrededor de eso.
+En el Viking 48', con el equipo incluido. Dinos al reservar que quieren pescar y organizamos el paseo alrededor de eso.
 
 ### ¿Qué incluye cada uno?
 
-El Viking: picaderas, cerveza, refrescos, agua, parrilla y música por Bluetooth. El yate con jacuzzi: barbacoa, fruta, nachos, salsa y bebidas libres. Los dos llevan equipo de snorkel y tienen baño.
+El Viking: picaderas, cerveza, refrescos, agua, parrilla, equipo de pesca y música por Bluetooth. El yate con jacuzzi: barbacoa, fruta, nachos, salsa y bebidas libres. Los dos llevan equipo de snorkel y chalecos salvavidas, y tienen baño.
 
 ### ¿Reservo un yate o un catamarán?
 

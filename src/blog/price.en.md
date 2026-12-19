@@ -36,7 +36,7 @@ From a hotel or the airport we send you a price on WhatsApp, because it depends 
 
 ## What you get for that
 
-Every boat includes food and drinks, snorkel gear and a bathroom on board. The menu changes from one to the next, from a barbecue with fruit and nachos to snacks with a grill at hand. Ask us for the menu of the boat you like when you write to us.
+Every boat includes food and drinks, snorkel gear, life jackets and a bathroom on board. What there is to eat and drink changes from one to the next, from a barbecue with fruit and nachos to snacks with a grill at hand. And you can always bring something of your own.
 
 ## When you pay
 

@@ -22,7 +22,7 @@ Bring a swimsuit, a towel, sunscreen and a hat. The food, the drinks and the sno
 
 ## What you can leave at the hotel
 
-Snorkel gear: we have it. The cooler: there is food and drink on all the boats, and we can tell you what is on yours. Hard-soled shoes and heels: general good manners on any deck, where most people end up barefoot anyway. Jewelry that would ruin your day if it fell in the water.
+Snorkel gear and life jackets: we have them. The cooler: there is food and drink on all the boats. Hard-soled shoes and heels: general good manners on any deck, where most people end up barefoot anyway. Jewelry that would ruin your day if it fell in the water.
 
 ## If you are bringing children
 
@@ -34,7 +34,7 @@ Your ship's card and a photo ID go in the dry bag, not in a pocket. [The guide f
 
 ## Two general tips for the sea
 
-Choose a sunscreen labeled as reef-safe or mineral if you can, since you will be swimming next to living things; [the bay of Sosúa]({{page:sosua}}) has a reef of its own. And if you tend to get seasick, talk to your doctor or pharmacist a few days before, eat something light that morning and spend the ride where you can see the horizon.
+Choose a sunscreen labeled as reef-safe or mineral if you can, since you will be swimming next to living things: we snorkel at [Sosúa beach]({{page:sosua}}), in a bay sheltered by a reef. And if you tend to get seasick, talk to your doctor or pharmacist a few days before, eat something light that morning and spend the ride where you can see the horizon.
 
 ## Frequently asked questions
 

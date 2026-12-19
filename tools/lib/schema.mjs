@@ -52,13 +52,6 @@ function businessNode(origin, site) {
     telephone: site.phone,
     email: site.email,
     priceRange: site.priceRange,
-    address: {
-      '@type': 'PostalAddress',
-      // The boats leave from Sosúa beach, in the province of Puerto Plata.
-      addressLocality: 'Sosúa',
-      addressRegion: 'Puerto Plata',
-      addressCountry: 'DO'
-    },
     areaServed: site.areaServed.map((name) => ({ '@type': 'Place', name })),
     knowsLanguage: site.knowsLanguage,
     contactPoint: {

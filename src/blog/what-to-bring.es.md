@@ -22,7 +22,7 @@ Lleva traje de baño, toalla, protector solar y gorra. La comida, la bebida y el
 
 ## Lo que puedes dejar en el hotel
 
-El equipo de snorkel: lo ponemos nosotros. La nevera: en todos los barcos hay comida y bebida, y te podemos decir qué lleva el tuyo. Los zapatos de suela dura y los tacones: es cortesía en cualquier cubierta, donde además casi todo el mundo acaba descalzo. Y las joyas que te arruinarían el día si cayeran al agua.
+El equipo de snorkel y los chalecos salvavidas: los ponemos nosotros. La nevera: en todos los barcos hay comida y bebida. Los zapatos de suela dura y los tacones: es cortesía en cualquier cubierta, donde además casi todo el mundo acaba descalzo. Y las joyas que te arruinarían el día si cayeran al agua.
 
 ## Si vas con niños
 
@@ -34,7 +34,7 @@ La tarjeta del crucero y una identificación con foto van en la bolsa impermeabl
 
 ## Dos consejos generales para el mar
 
-Si puedes, escoge un protector solar mineral o de los que se anuncian como respetuosos con los arrecifes, porque vas a nadar al lado de seres vivos; [la bahía de Sosúa]({{page:sosua}}) tiene su propio arrecife. Y si sueles marearte, habla con tu médico o farmacéutico unos días antes, desayuna ligero y haz el trayecto donde puedas ver el horizonte.
+Si puedes, escoge un protector solar mineral o de los que se anuncian como respetuosos con los arrecifes, porque vas a nadar al lado de seres vivos: el snorkel se hace en [la playa de Sosúa]({{page:sosua}}), en una bahía protegida por un arrecife. Y si sueles marearte, habla con tu médico o farmacéutico unos días antes, desayuna ligero y haz el trayecto donde puedas ver el horizonte.
 
 ## Preguntas frecuentes
 

@@ -583,14 +583,38 @@ test('the texts hold for every visitor and every boat (findings of the final rev
     const text = [body, ...faq.map((item) => item.a)].join('\n');
     for (const [pattern, why] of wrong) assert.doesNotMatch(text, pattern, `${file}: ${why}`);
   }
-  for (const urlPath of ['/', '/es/']) assert.doesNotMatch(page(urlPath), /eat and drink is on its sheet|beber está en su ficha/, `${urlPath}: three boats only say "Food and drinks"`);
-  // The bow of that photo reads "III The Ocean King".
-  for (const urlPath of BOAT_URLS['boat-ocean-king']) assert.doesNotMatch(page(urlPath).match(/<img data-photo="2"[^>]*>/)[0], /King IV/, urlPath);
+});
+
+test('what the operator confirmed on 2026-12-19: snorkel at Sosúa beach, life jackets, fishing gear on the Viking, no menu', () => {
+  const answerOf = (urlPath, question) => graphOf(page(urlPath)).find((node) => node['@type'] === 'FAQPage').mainEntity
+    .find((item) => question.test(item.name))?.acceptedAnswer.text || '';
+  const facts = [
+    ['/', /Where do we snorkel/, /Sosúa beach/], ['/es/', /Dónde se hace snorkel/, /playa de Sosúa/],
+    ['/catamaran-sosua/', /snorkel/, /Sosúa beach/], ['/es/catamaran-sosua/', /snorkel/, /playa de Sosúa/],
+    ['/', /children/, /life jackets/], ['/es/', /niños/, /chalecos salvavidas/],
+    ['/boats/viking-48/', /fish/, /gear is included/], ['/es/barcos/viking-48/', /pescar/, /equipo (?:de pesca )?está incluido/],
+    ['/private-yacht-puerto-plata/', /fish/, /gear/], ['/es/yate-privado-puerto-plata/', /pescar/, /equipo/]
+  ];
+  for (const [urlPath, question, answer] of facts) assert.match(answerOf(urlPath, question), answer, `${urlPath}: ${question}`);
+  for (const [, , urlPath] of allVersions()) {
+    const text = page(urlPath).split(/<main[^>]*>/)[1].split('</main>')[0].replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(text, /\bmenus?\b|\bmen[úu]s?\b/i, `${urlPath}: there is no menu to ask for`);
+  }
+});
+
+test('the Ocean King IV shows only photos of that boat (the other one was the Ocean King III)', () => {
+  for (const urlPath of [...BOAT_URLS['boat-ocean-king'], '/', '/es/']) {
+    const gallery = page(urlPath).split('data-gallery="ocean-king"')[1].split('</figure>')[0];
+    const photos = [...gallery.matchAll(/<img data-photo="(\d)" src="[./]*assets\/img\/([\w-]+)\.webp"/g)].map((match) => [match[1], match[2]]);
+    assert.deepEqual(photos, [['1', 'boat-ocean-king'], ['2', 'boat-snorkel-1'], ['3', 'boat-snorkel-2']], urlPath);
+    assert.deepEqual([...gallery.matchAll(/data-photo-thumb="(\d)"/g)].map((match) => match[1]), ['1', '2', '3'], urlPath);
+  }
+  assert.ok(!fs.existsSync(path.join(ROOT, 'assets/img/boat-ocean-king-2.webp')));
 });
 
 test('the texts claim nothing the operator has not confirmed', () => {
-  const claims = [/life ?(?:jacket|vest)/i, /chaleco/i, /propina|\btipping\b|\btips? (?:are|is|to the|for your) /i, /gratuit/i, /dinghy|gomón|\blancha/i, /non-swimmer|can'?t swim|cannot swim|no (?:sabe|saben|nada|nadan)\b/i,
-    /fishing (?:gear|rods?|tackle)|cañas?\b|equipo de pesca/i, /\b(?:the )?cheapest|más (?:barat|económic)/i, /guarantee|garantiza/i,
+  const claims = [/(?:child|kid)(?:ren|s)? (?:do not |don't |also )?count|niños (?:no |también )?cuentan/i, /propina|\btipping\b|\btips? (?:are|is|to the|for your) /i, /gratuit/i, /dinghy|gomón|\blancha/i, /non-swimmer|can'?t swim|cannot swim|no (?:sabe|saben|nada|nadan)\b/i,
+    /\b(?:the )?cheapest|más (?:barat|económic)/i, /guarantee|garantiza/i,
     /time to spare|in good time|con margen|con tiempo\b/i, /warm water|agua tibia/i, /dolphin|delfin|whale|ballena|turtle|tortuga/i];
   for (const entry of content.entries.values()) {
     const text = [entry.meta.title, entry.meta.description, entry.meta.h1, entry.body, ...entry.faq.flatMap((item) => [item.q, item.a])].join('\n');

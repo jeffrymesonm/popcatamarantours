@@ -30,10 +30,10 @@ La diferencia empieza debajo del agua. Un catamarán se sostiene sobre dos casco
 | [The Ocean King IV]({{page:boat-ocean-king}}) | Catamarán | {{capacity:ocean-king}} | Dos niveles y barbacoa |
 | [Libreterre]({{page:boat-libreterre}}) | Catamarán | {{capacity:libreterre}} | Jacuzzi, tobogán, cuatro camarotes |
 | [Catamarán con jacuzzi]({{page:boat-cat-jacuzzi}}) | Catamarán | {{capacity:cat-jacuzzi}} | Jacuzzi delantero, tobogán, terraza |
-| [Viking 48']({{page:boat-viking}}) | Yate | {{capacity:viking}} | Flybridge, dos camarotes, pesca |
+| [Viking 48']({{page:boat-viking}}) | Yate | {{capacity:viking}} | Flybridge, dos camarotes, equipo de pesca |
 | [Yate con jacuzzi]({{page:boat-yacht-jacuzzi}}) | Yate | {{capacity:yacht-jacuzzi}} | Jacuzzi en la proa, bebidas libres, barbacoa |
 
-La comida y las bebidas, el equipo de snorkel y el baño van con los seis.
+La comida y las bebidas, el equipo de snorkel, los chalecos salvavidas y el baño van con los seis.
 
 ## Si todavía dudas
 
@@ -53,4 +53,4 @@ Pueden ir niños en cualquiera de los seis. Con los pequeños, a muchos padres l
 
 ### ¿Y para pescar?
 
-Un yate, y aquí ese es el Viking 48'. Avísanos al reservar de que quieren pescar.
+Un yate, y aquí ese es el Viking 48', que trae el equipo. Avísanos al reservar de que quieren pescar.
