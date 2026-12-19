@@ -22,7 +22,7 @@ Bring a swimsuit, a towel, sunscreen and a hat. The food, the drinks and the sno
 
 ## What you can leave at the hotel
 
-Snorkel gear: we have it. The cooler: there is food and drink on all the boats, and each one's page says which. Hard-soled shoes and heels: general good manners on any deck, where most people end up barefoot anyway. Jewelry that would ruin your day if it fell in the water.
+Snorkel gear: we have it. The cooler: there is food and drink on all the boats, and we can tell you what is on yours. Hard-soled shoes and heels: general good manners on any deck, where most people end up barefoot anyway. Jewelry that would ruin your day if it fell in the water.
 
 ## If you are bringing children
 
@@ -30,7 +30,7 @@ They are welcome on every boat. Pack a change of clothes more than you think you
 
 ## If you come from a cruise ship
 
-Your ship's card and a photo ID go in the dry bag, not in a pocket. [The guide for cruise passengers]({{page:guide-from-your-cruise}}) explains the rest of the day, hour by hour of your port call.
+Your ship's card and a photo ID go in the dry bag, not in a pocket. [The guide for cruise passengers]({{page:guide-from-your-cruise}}) explains the rest of the day, step by step.
 
 ## Two general tips for the sea
 

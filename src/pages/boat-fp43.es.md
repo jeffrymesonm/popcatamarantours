@@ -25,7 +25,7 @@ Con la lista de arriba te basta para llegar en traje de baño y con una toalla: 
 
 ### ¿Cuántas personas cubre el precio?
 
-Hasta {{capacity:fp43}}. Es un precio por el barco, no un boleto por asiento, así que una pareja y un barco lleno pagan lo mismo. Por encima de ese número, cada invitado más suma {{extra:fp43}}. Con el barco lleno sale a {{per-person:fp43}} por cabeza.
+Hasta {{capacity:fp43}}. Es un precio por el barco, no un boleto por asiento, así que una pareja y un barco lleno pagan lo mismo. Por encima de ese número, cada invitado más suma {{extra:fp43}}. Con el barco lleno sale a unos {{per-person:fp43}} por cabeza.
 
 ### ¿Qué es la malla de la proa de un catamarán?
 

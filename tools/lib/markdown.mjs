@@ -11,7 +11,7 @@
 import { decodeEntities } from './translate.mjs';
 
 /** Title of the questions section, in each language. */
-const FAQ_HEADING = /^##[ \t]+(?:Preguntas frecuentes|Frequently asked questions)[ \t]*$/m;
+const FAQ_HEADING = /^##[ \t]+(?:Preguntas frecuentes|Frequently asked questions)[ \t]*$/im;
 const LIST_ITEM = { ul: /^-[ \t]+(.*)$/, ol: /^\d+\.[ \t]+(.*)$/ };
 const TABLE_RULE = /^\|?[ \t]*:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)*\|?$/;
 
@@ -47,15 +47,20 @@ export function parseFrontMatter(source) {
  * Takes the questions section out of a body.
  * @param {string} body - Markdown.
  * @returns {{body: string, faq: Array<{q: string, a: string}>}} The rest, and each question with its answer (Markdown).
+ * @throws {Error} When the section holds anything but "### question" + answer pairs: the page would not show it.
  */
 export function splitFaq(body) {
   const text = normalize(body);
   const heading = text.match(FAQ_HEADING);
   if (!heading) return { body: text, faq: [] };
-  const faq = text.slice(heading.index + heading[0].length).split(/^###[ \t]+/m).slice(1).map((piece) => {
+  const [before, ...pieces] = text.slice(heading.index + heading[0].length).split(/^###[ \t]+/m);
+  if (before.trim()) throw new Error(`the questions section may only hold "### question" + answer pairs, not "${before.trim().split('\n')[0]}"`);
+  const faq = pieces.map((piece) => {
     const end = piece.indexOf('\n');
     return end < 0 ? { q: piece.trim(), a: '' } : { q: piece.slice(0, end).trim(), a: piece.slice(end + 1).trim() };
   });
+  const unanswered = faq.find((item) => !item.a);
+  if (unanswered) throw new Error(`question without an answer: ${unanswered.q}`);
   return { body: text.slice(0, heading.index), faq };
 }
 

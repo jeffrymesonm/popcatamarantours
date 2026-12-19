@@ -33,4 +33,4 @@ Four of each, below deck. Above them are the main deck and the upper deck, so ev
 
 ### What does each person pay when the boat is full?
 
-{{per-person:libreterre}}, with {{capacity:libreterre}} on board. If more people join, each one adds {{extra:libreterre}} to the price of the boat. To hold the date you pay a {{deposit:libreterre}} deposit, after we have checked that the Libreterre is available.
+About {{per-person:libreterre}}, with {{capacity:libreterre}} on board. If more people join, each one adds {{extra:libreterre}} to the price of the boat. To hold the date you pay a {{deposit:libreterre}} deposit, after we have checked that the Libreterre is available.

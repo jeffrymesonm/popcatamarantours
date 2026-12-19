@@ -35,4 +35,4 @@ De la parrilla sale la barbacoa, con fruta, nachos y salsa para ir picando. De b
 
 ### ¿Cuánto cuesta para 20 personas?
 
-{{total:ocean-king/20}} entre todos: el precio del barco más {{extra:ocean-king}} por cada invitado a partir de {{capacity:ocean-king}}. Se reserva con un depósito de {{deposit:ocean-king}} cuando te confirmamos que está libre, y lo demás se paga el día del paseo.
+{{total:ocean-king/20}} entre todos: el precio del barco más {{extra:ocean-king}} por cada invitado por encima de {{capacity:ocean-king}}. Se reserva con un depósito de {{deposit:ocean-king}} cuando te confirmamos que está libre, y lo demás se paga el día del paseo.

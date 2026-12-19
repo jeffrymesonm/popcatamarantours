@@ -16,7 +16,7 @@ Amber Cove está en la bahía de Maimón, al oeste de Puerto Plata y a unos 12 k
 
 Haz la suma. Cuarenta y cinco minutos hasta la playa, cuatro horas en el barco y otros cuarenta y cinco de regreso dan cinco horas y media. A eso se añade lo que tardes en bajar del crucero y en cruzar de nuevo el puerto antes del embarque.
 
-Si tu barco se queda más que eso, lo demás es ponernos de acuerdo en la hora. Nuestras salidas no tienen un horario fijo: se organizan según tu crucero. Por eso el [formulario de reserva]({{page:booking}}) te pide el puerto, el nombre del crucero y la hora de embarque, y por eso miramos esos tres datos antes de confirmarte nada.
+Si tu crucero se queda más que eso, lo demás es ponernos de acuerdo en la hora. Nuestras salidas no tienen un horario fijo: se organizan según su horario. Por eso el [formulario de reserva]({{page:booking}}) te pide el puerto, el nombre del crucero y la hora de embarque, y por eso miramos esos tres datos antes de confirmarte nada.
 
 ## Cuánto cuesta el traslado
 
@@ -42,7 +42,7 @@ Sobre todo las de Carnival Corporation: Carnival, Princess, Holland America y P&
 
 ### ¿Dónde nos encontramos?
 
-En el puerto. El punto exacto te lo decimos por WhatsApp cuando el barco queda confirmado, así que ten ese chat a mano ese día.
+Si agregaste el traslado, en el puerto; si vienes por tu cuenta, en la playa de Sosúa. El punto exacto te lo mandamos por WhatsApp cuando el barco queda confirmado, así que ten ese chat a mano ese día.
 
 ### ¿Qué pasa si mi crucero no para en Puerto Plata?
 

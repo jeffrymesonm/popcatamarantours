@@ -42,7 +42,7 @@ The price of the Libreterre covers {{capacity:libreterre}} and that of the catam
 
 ### What does it cost per guest?
 
-With {{capacity:libreterre}} friends on the Libreterre, {{per-person:libreterre}} each. With {{capacity:fp43}} relatives on the Fountaine Pajot, {{per-person:fp43}}. Food and drinks are included in both.
+With {{capacity:libreterre}} friends on the Libreterre, about {{per-person:libreterre}} each. With {{capacity:fp43}} relatives on the Fountaine Pajot, about {{per-person:fp43}}. Food and drinks are included in both.
 
 ### May we bring our own drinks, cake or flowers?
 

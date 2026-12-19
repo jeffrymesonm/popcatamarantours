@@ -42,7 +42,7 @@ Mainly the ones that belong to Carnival Corporation, such as Carnival, Princess,
 
 ### Where do we meet you?
 
-At the port. We tell you the exact spot on WhatsApp once the boat is confirmed, so keep that chat at hand on the day.
+If you added the transfer, at the port; if you come on your own, at Sosúa beach. We send you the exact spot on WhatsApp once the boat is confirmed, so keep that chat at hand on the day.
 
 ### What happens if my ship skips Puerto Plata?
 

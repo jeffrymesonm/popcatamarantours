@@ -13,7 +13,7 @@ Some boats are for getting somewhere. This one is for being on. There is a jacuz
 
 ## How a day on it might go
 
-Everyone comes aboard and picks a corner, and the top deck is the obvious place to start. Once the boat stops for a swim, the slide and the snorkel gear come into their own. Then comes food, then the jacuzzi with a drink, then the slow way back along the coast. It is four hours, and the order is up to you: tell the crew what you feel like doing.
+Everyone comes aboard and picks a corner, and the top deck is the obvious place to start. Once the boat stops for a swim, the slide and the snorkel gear come into their own. Then comes food, then the jacuzzi with a drink, then the slow way back along the coast. Take it as an example, not a timetable: tell the crew what you feel like doing first.
 
 ## Included, and what you can add
 
@@ -23,11 +23,11 @@ The crew, food and drinks, snorkel gear and a bathroom come with the boat. Bring
 
 ### Can we get married on board?
 
-Yes, an intimate wedding fits well here: the space beside the jacuzzi, at the front, has already been used for one. We provide the boat, the crew, the food and the drinks. The person who marries you, the flowers and the paperwork are up to you, so write to us early and we will go through the details together.
+Yes, an intimate wedding fits well here: the space beside the jacuzzi, at the front, has already been used for one. The boat comes with the crew, the food and the drinks. For the ceremony itself, from the person who marries you to the flowers and the paperwork, write to us early and we will tell you what is possible.
 
 ### What sets it apart from the Libreterre?
 
-Both have a jacuzzi and a slide. This one covers {{capacity:cat-jacuzzi}} people and places its jacuzzi at the very front. The [Libreterre]({{page:boat-libreterre}}) covers {{capacity:libreterre}}, adds four cabins, and is the boat for which we help with decorations, photos and video.
+Both have a jacuzzi and a slide. This one covers {{capacity:cat-jacuzzi}} people and places its jacuzzi at the very front. The [Libreterre]({{page:boat-libreterre}}) is 52 feet long, covers {{capacity:libreterre}}, and is the boat for which we help with decorations, photos and video.
 
 ### How much is the deposit?
 

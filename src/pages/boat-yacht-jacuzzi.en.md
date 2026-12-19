@@ -33,4 +33,4 @@ Rum, beer, soft drinks, juice and water for your group during the trip. If you d
 
 ### Yacht or catamaran with jacuzzi?
 
-Choose by the shape of your day. The [catamaran]({{page:boat-cat-jacuzzi}}) is wider and adds a slide and a top deck, which suits a party that moves around. The yacht is for sitting down to a cookout and letting the coast go by. The price of the catamaran covers {{capacity:cat-jacuzzi}} people and that of the yacht, {{capacity:yacht-jacuzzi}}.
+Choose by the shape of your day. The [catamaran]({{page:boat-cat-jacuzzi}}), with its slide and its terrace upstairs, suits a party that moves around. The yacht is for sitting down to a cookout and letting the coast go by. Look at the photos of both with your group: that usually settles it.

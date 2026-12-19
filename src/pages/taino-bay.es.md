@@ -24,7 +24,7 @@ Si agregas el traslado, recogemos al grupo entero en Taíno Bay, lo llevamos has
 
 {{transfer-table}}
 
-A partir de 45 personas se cotiza aparte. También puedes venir en taxi o con un amigo; en ese caso nos vemos en la arena, en el punto que te enviemos.
+Si son más de 45, se cotiza aparte. También puedes venir en taxi o con un amigo; en ese caso nos vemos en la arena, en el punto que te enviemos.
 
 ## Preguntas frecuentes
 
@@ -46,4 +46,4 @@ Depende de tus horas. El casco antiguo está a un paseo de 10 a 15 minutos del c
 
 ### ¿Cómo les aviso mi hora de embarque?
 
-Escríbela en el formulario, junto al nombre del crucero. Es la hora límite que aparece en el programa del día del barco, y con ella organizamos todo.
+Escríbela en el formulario, junto al nombre del crucero. Es la hora límite que aparece en el programa del día del crucero, y con ella organizamos todo.

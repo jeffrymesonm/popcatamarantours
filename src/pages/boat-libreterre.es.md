@@ -33,4 +33,4 @@ Cuatro y cuatro, bajo cubierta. Encima quedan la cubierta principal y la terraza
 
 ### ¿Cuánto paga cada uno con el barco lleno?
 
-{{per-person:libreterre}}, si van {{capacity:libreterre}}. Si se suma más gente, cada persona añade {{extra:libreterre}} al precio del barco. Para apartar la fecha se paga un depósito de {{deposit:libreterre}}, después de que comprobemos que el Libreterre está disponible.
+Unos {{per-person:libreterre}}, si van {{capacity:libreterre}}. Si se suma más gente, cada persona añade {{extra:libreterre}} al precio del barco. Para apartar la fecha se paga un depósito de {{deposit:libreterre}}, después de que comprobemos que el Libreterre está disponible.

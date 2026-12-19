@@ -42,7 +42,7 @@ El precio del Libreterre cubre a {{capacity:libreterre}} y el del catamarán con
 
 ### ¿A cuánto sale por invitado?
 
-Con {{capacity:libreterre}} amigas en el Libreterre, a {{per-person:libreterre}} cada una. Con {{capacity:fp43}} familiares en el Fountaine Pajot, a {{per-person:fp43}}. En los dos casos, con comida y bebidas.
+Con {{capacity:libreterre}} amigas en el Libreterre, a unos {{per-person:libreterre}} cada una. Con {{capacity:fp43}} familiares en el Fountaine Pajot, a unos {{per-person:fp43}}. En los dos casos, con comida y bebidas.
 
 ### ¿Podemos llevar nuestras bebidas, el pastel o las flores?
 

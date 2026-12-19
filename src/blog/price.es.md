@@ -22,7 +22,7 @@ La tercera columna dice a cuántas personas cubre el precio. La quinta, a cuánt
 
 **Una familia de 20 que viene en crucero.** En el [Ocean King IV]({{page:boat-ocean-king}}) el barco sale a {{total:ocean-king/20}}, con los invitados adicionales ya contados. El traslado desde el puerto para un grupo así son {{transfer:20}}, ida y vuelta.
 
-**Una despedida de soltera en el catamarán más grande.** En el [Libreterre]({{page:boat-libreterre}}), hasta {{capacity:libreterre}} invitadas pagan {{price:libreterre}} entre todas, y cada una de más suma {{extra:libreterre}}.
+**Una despedida de soltera en el catamarán de 52 pies.** En el [Libreterre]({{page:boat-libreterre}}), hasta {{capacity:libreterre}} invitadas pagan {{price:libreterre}} entre todas, y cada una de más suma {{extra:libreterre}}.
 
 Para hacer tu propia cuenta, pon el barco y el número de personas en el [formulario de reserva]({{page:booking}}): te enseña el total antes de que envíes nada.
 
@@ -36,7 +36,7 @@ Desde un hotel o el aeropuerto te mandamos el precio por WhatsApp, porque depend
 
 ## Qué recibes por ese precio
 
-Todos los barcos incluyen comida y bebidas, equipo de snorkel y baño a bordo. El menú cambia de uno a otro, de la barbacoa con fruta y nachos a las picaderas con parrilla a mano. La lista completa está en la página de cada barco.
+Todos los barcos incluyen comida y bebidas, equipo de snorkel y baño a bordo. El menú cambia de uno a otro, de la barbacoa con fruta y nachos a las picaderas con parrilla a mano. Cuando nos escribas, pregúntanos por el menú del barco que te guste.
 
 ## Cuándo se paga
 

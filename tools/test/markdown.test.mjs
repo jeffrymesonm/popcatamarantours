@@ -57,6 +57,13 @@ test('the FAQ section becomes questions, in both languages', () => {
   assert.deepEqual(splitFaq('Sin preguntas').faq, []);
 });
 
+test('questions: the title counts with any capitals, and nothing under it is dropped in silence', () => {
+  assert.deepEqual(splitFaq('Text.\n\n## Frequently Asked Questions\n\n### One?\n\nYes.').faq, [{ q: 'One?', a: 'Yes.' }]);
+  assert.throws(() => splitFaq('Text.\n\n## Frequently asked questions\n\nAn introduction.\n\n### One?\n\nYes.'), /An introduction/);
+  assert.throws(() => splitFaq('Texto.\n\n## Preguntas frecuentes\n\n**¿Uno?**\n\nSí.'), /### question/);
+  assert.throws(() => splitFaq('Text.\n\n## Frequently asked questions\n\n### One?\n\n### Two?\n\nNo.'), /One\?/);
+});
+
 test('plainText', () => {
   assert.equal(plainText('<p>Sí &amp; <strong>no</strong></p>\n<p>b</p>'), 'Sí & no b');
   assert.equal(plainText('<ul>\n<li>a</li>\n<li>b</li>\n</ul>'), 'a b');

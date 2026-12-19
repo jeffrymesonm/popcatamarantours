@@ -22,7 +22,7 @@ The third column is the number of people the price covers. The fifth shows what 
 
 **A family of 20 from a cruise ship.** On the [Ocean King IV]({{page:boat-ocean-king}}) the boat comes to {{total:ocean-king/20}}, extra guests included. The transfer from the port for a group that size is {{transfer:20}}, round trip.
 
-**A bachelorette party on the biggest catamaran.** On the [Libreterre]({{page:boat-libreterre}}), up to {{capacity:libreterre}} guests pay {{price:libreterre}} between them, and each one above that adds {{extra:libreterre}}.
+**A bachelorette party on the 52-foot catamaran.** On the [Libreterre]({{page:boat-libreterre}}), up to {{capacity:libreterre}} guests pay {{price:libreterre}} between them, and each one above that adds {{extra:libreterre}}.
 
 For your own sum, put the boat and the number of people in the [booking form]({{page:booking}}): it shows the total before you send anything.
 
@@ -36,7 +36,7 @@ From a hotel or the airport we send you a price on WhatsApp, because it depends 
 
 ## What you get for that
 
-Every boat includes food and drinks, snorkel gear and a bathroom on board. The menu changes from one to the next, from a barbecue with fruit and nachos to snacks with a grill at hand. The page of each boat has its full list.
+Every boat includes food and drinks, snorkel gear and a bathroom on board. The menu changes from one to the next, from a barbecue with fruit and nachos to snacks with a grill at hand. Ask us for the menu of the boat you like when you write to us.
 
 ## When you pay
 

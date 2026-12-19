@@ -71,6 +71,30 @@ test('focus, the part of the photo to keep in view, is two percentages', () => {
   assert.match(errors[0], /price\.en\.md: focus/);
 });
 
+test('mistakes that would reach visitors as raw text, a stale price or a broken link are reported', () => {
+  const mistakes = [
+    ['It costs $1,100.', /\$1,100/], ['It costs US $900.', /US \$900/], ['It costs 900 dollars.', /900 dollars/], ['Cuesta 900 dólares.', /900 dólares/],
+    ['It costs USD 900.', /USD 900/], ['It costs 900 USD.', /900 USD/],
+    ['From {price:fp43}.', /\{price:fp43\}/], ['From {{ price:fp43 }}.', /\{\{ price:fp43 \}\}/],
+    ['See [this](/boats/ "Boats").', /\]\(/], ['See [this](https://example.com/a_(b)).', /\]\(/],
+    ['* one\n* two', /\* one/], ['- one\n  - two', /- two/], ['#### Small', /####/], ['> quoted', /> quoted/], ['A **bold text.', /\*\*/],
+    ['See [this](https://popcatamarantours.com/boats/viking-48/).', /\{\{page:/], ['Catamar\uFFFDn.', /UTF-8/]
+  ];
+  for (const [text, expected] of mistakes) {
+    const { errors } = load(pair(guide({}, `Lead.\n\n${text}`), guide({ slug: 'guia' })));
+    assert.ok(errors.some((error) => error.includes('src/blog/price.en.md') && expected.test(error)), `${text} → ${errors.join(' | ') || 'no error'}`);
+    const inAnswer = load(pair(guide({}, `Lead.\n\n## Frequently asked questions\n\n### One?\n\n${text}`), guide({ slug: 'guia' })));
+    assert.ok(inAnswer.errors.length, `${text}: also inside an answer`);
+  }
+  const fine = 'Rounded up to the dollar, 4 hours, 45 min, *soft* and **strong**, [a](https://example.com/), {{price:fp43}}.\n\n- one\n- two\n\n1. first';
+  assert.deepEqual(load(pair(guide({}, `Lead.\n\n${fine}`), guide({ slug: 'guia' }))).errors, []);
+});
+
+test('both languages of a guide carry the same dates', () => {
+  const { errors } = load(pair(guide({ updated: '2027-01-02' }), guide({ slug: 'guia' })));
+  assert.ok(errors.some((error) => /src\/blog\/price\..*updated/.test(error)), errors.join(' | '));
+});
+
 test('a site without text pages loads nothing', () => {
   assert.deepEqual(load({ 'README.md': 'x' }).errors, []);
 });

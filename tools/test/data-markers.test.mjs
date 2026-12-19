@@ -32,9 +32,10 @@ test('a total within the capacity is the price of the boat', () => {
   assert.equal(fill('{{total:fp43/10}} {{total:fp43/15}} {{total:fp43/16}}').html, 'US$1,100 US$1,100 US$1,125');
 });
 
-test('the transfer for a group is the price of its size in the table, and larger groups have none', () => {
-  assert.equal(fill('{{transfer:1}} {{transfer:8}} {{transfer:9}} {{transfer:45}}').html, 'US$160 US$160 US$195 US$595');
-  assert.deepEqual(fill('{{transfer:46}} {{transfer:0}} {{transfer:x}}').unknown, ['transfer:0', 'transfer:46', 'transfer:x']);
+test('the transfer price of "up to n people", only when the table has a row that ends there', () => {
+  assert.equal(fill('{{transfer:8}} {{transfer:15}} {{transfer:45}}').html, 'US$160 US$195 US$595');
+  // Only the largest group of a row: the texts say "for up to 8 people", which a changed row must not turn false.
+  assert.deepEqual(fill('{{transfer:7}} {{transfer:46}} {{transfer:x}}').unknown, ['transfer:46', 'transfer:7', 'transfer:x']);
 });
 
 test('unknown markers, boats, pages and group sizes are reported, not filled', () => {

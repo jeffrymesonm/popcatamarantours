@@ -21,7 +21,7 @@ De la playa de Sosúa, en la costa de Puerto Plata, salen dos yates privados: el
 
 ## El Viking, si quieres hacer cosas
 
-Es un yate de pesca y se le nota: un puente alto para otear, una popa abierta donde está la acción y una cabina abajo para descansar entre medias. Va con el grupo que tiene a un pescador empedernido y a nueve que vinieron por la música. Mira el [Viking 48']({{page:boat-viking}}) con sus fotos.
+Es un yate de pesca y se le nota: un puente alto para otear, una popa abierta donde está la acción y una cabina abajo para descansar un rato. Va con el grupo que tiene a un pescador empedernido y a nueve que vinieron por la música. Mira el [Viking 48']({{page:boat-viking}}) con sus fotos.
 
 ## El del jacuzzi, si no quieres hacer nada
 
@@ -43,7 +43,7 @@ En el Viking 48'. Dinos al reservar que quieren pescar y organizamos el paseo al
 
 ### ¿Qué incluye cada uno?
 
-El Viking: tripulación, picaderas, cerveza, refrescos, agua, parrilla y música por Bluetooth. El yate con jacuzzi: barbacoa, fruta, nachos, salsa y bebidas libres. Los dos llevan equipo de snorkel y tienen baño.
+El Viking: picaderas, cerveza, refrescos, agua, parrilla y música por Bluetooth. El yate con jacuzzi: barbacoa, fruta, nachos, salsa y bebidas libres. Los dos llevan equipo de snorkel y tienen baño.
 
 ### ¿Reservo un yate o un catamarán?
 

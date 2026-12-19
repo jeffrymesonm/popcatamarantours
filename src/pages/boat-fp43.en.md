@@ -25,7 +25,7 @@ The list above is enough to turn up with a swimsuit and a towel: somebody else h
 
 ### How many people does the price cover?
 
-Up to {{capacity:fp43}}. It is one price for the boat, not a ticket per seat, so a couple and a full boat pay the same. Above that number, every additional guest adds {{extra:fp43}}. With the boat full, it comes to {{per-person:fp43}} each.
+Up to {{capacity:fp43}}. It is one price for the boat, not a ticket per seat, so a couple and a full boat pay the same. Above that number, every additional guest adds {{extra:fp43}}. With the boat full, it comes to about {{per-person:fp43}} each.
 
 ### What is the net at the front of a catamaran?
 

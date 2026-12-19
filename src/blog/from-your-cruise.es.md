@@ -33,7 +33,7 @@ Miramos a la vez el calendario del barco y las horas de tu crucero. Si las dos c
 
 ## 6. El día del paseo
 
-Lleva la tarjeta del crucero y una identificación con foto: te las piden para volver a entrar al puerto. Ten el teléfono en la hora del barco o en la local, pero sabiendo cuál estás mirando, porque no siempre coinciden. Y deja abierto nuestro chat de WhatsApp antes de perder el wifi del crucero.
+Lleva la tarjeta del crucero y una identificación con foto: te las piden para volver a entrar al puerto. Ten el teléfono en la hora del crucero o en la local, pero sabiendo cuál estás mirando, porque no siempre coinciden. Y deja abierto nuestro chat de WhatsApp antes de perder el wifi del crucero.
 
 ## Preguntas frecuentes
 

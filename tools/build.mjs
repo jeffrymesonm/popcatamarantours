@@ -363,6 +363,22 @@ function relatedHtml(ctx, page, lang, urlPath) {
 }
 
 /**
+ * Whether a file exists under exactly that name. Windows finds "Boat.webp" when asked for "boat.webp"; the server the
+ * site is published on does not.
+ * @param {string} root - Repository root.
+ * @param {string} file - Path relative to it, "/"-separated.
+ * @returns {boolean} True when every folder and the file are spelled the same.
+ */
+function existsExactly(root, file) {
+  let folder = root;
+  return file.split('/').every((name) => {
+    const found = fs.existsSync(folder) && fs.readdirSync(folder).includes(name);
+    folder = path.join(folder, name);
+    return found;
+  });
+}
+
+/**
  * Preview image of a page for links shared on social networks: the JPG of its photo, or the site's.
  * @param {object} ctx - Build context.
  * @param {{meta: {image: string}, file: string}} entry - The page's text file.
@@ -805,7 +821,7 @@ export async function build({ root, outDir = root }) {
       [lang, boatsOf(translateHtml(fleet, lang === 'es' ? null : dictionaries[lang] || {}).html, lang, tables, errors)])),
     readPartial,
     versionOf,
-    exists: (file) => fs.existsSync(path.join(root, file)),
+    exists: (file) => existsExactly(root, file),
     errors,
     warnings
   };

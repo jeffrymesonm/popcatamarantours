@@ -43,7 +43,7 @@ The Viking 48'. Tell us when you book that you would like to fish, so we organiz
 
 ### What is included on each?
 
-On the Viking: crew, snacks, beer, soft drinks, water, grill and Bluetooth music. On the yacht with jacuzzi: barbecue, fruit, nachos, salsa and an open bar. Both carry snorkel gear and have a bathroom.
+On the Viking: snacks, beer, soft drinks, water, grill and Bluetooth music. On the yacht with jacuzzi: barbecue, fruit, nachos, salsa and an open bar. Both carry snorkel gear and have a bathroom.
 
 ### Should I book a yacht or a catamaran?
 

@@ -13,7 +13,7 @@ Hay barcos para llegar a un sitio y barcos para quedarse en ellos. Este es de lo
 
 ## Cómo puede ir el día
 
-Suben todos, cada quien busca su rincón y la terraza de arriba es el sitio evidente para empezar. Cuando el barco se detiene para el baño, les toca al tobogán y al equipo de snorkel. Luego viene la comida, después el jacuzzi con algo de beber y, al final, la vuelta tranquila junto a la costa. Son cuatro horas y el orden lo pones tú: dile a la tripulación qué les apetece.
+Suben todos, cada quien busca su rincón y la terraza de arriba es el sitio evidente para empezar. Cuando el barco se detiene para el baño, les toca al tobogán y al equipo de snorkel. Luego viene la comida, después el jacuzzi con algo de beber y, al final, la vuelta tranquila junto a la costa. Tómalo como un ejemplo y no como un horario: dile a la tripulación qué les apetece hacer primero.
 
 ## Lo que incluye y lo que puedes sumar
 
@@ -23,11 +23,11 @@ Con el barco vienen la tripulación, la comida y las bebidas, el equipo de snork
 
 ### ¿Podemos casarnos a bordo?
 
-Sí, una boda íntima encaja muy bien: el espacio junto al jacuzzi, en la proa, ya se ha usado para una. Nosotros ponemos el barco, la tripulación, la comida y la bebida. Quien los case, las flores y los papeles corren por su cuenta, así que escríbenos pronto y vemos juntos los detalles.
+Sí, una boda íntima encaja muy bien: el espacio junto al jacuzzi, en la proa, ya se ha usado para una. El barco viene con la tripulación, la comida y la bebida. Para la ceremonia en sí, desde quien los case hasta las flores y los papeles, escríbenos pronto y te decimos qué se puede hacer.
 
 ### ¿En qué se diferencia del Libreterre?
 
-Los dos tienen jacuzzi y tobogán. Este cubre a {{capacity:cat-jacuzzi}} personas y lleva el jacuzzi en la misma proa. El [Libreterre]({{page:boat-libreterre}}) cubre a {{capacity:libreterre}}, suma cuatro camarotes y es el barco en el que ayudamos con decoración, fotos y video.
+Los dos tienen jacuzzi y tobogán. Este cubre a {{capacity:cat-jacuzzi}} personas y lleva el jacuzzi en la misma proa. El [Libreterre]({{page:boat-libreterre}}) mide 52 pies, cubre a {{capacity:libreterre}} y es el barco en el que ayudamos con decoración, fotos y video.
 
 ### ¿Cuánto es el depósito?
 

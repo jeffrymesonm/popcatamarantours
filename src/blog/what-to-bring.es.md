@@ -22,7 +22,7 @@ Lleva traje de baño, toalla, protector solar y gorra. La comida, la bebida y el
 
 ## Lo que puedes dejar en el hotel
 
-El equipo de snorkel: lo ponemos nosotros. La nevera: en todos los barcos hay comida y bebida, y la página de cada uno dice cuál. Los zapatos de suela dura y los tacones: es cortesía en cualquier cubierta, donde además casi todo el mundo acaba descalzo. Y las joyas que te arruinarían el día si cayeran al agua.
+El equipo de snorkel: lo ponemos nosotros. La nevera: en todos los barcos hay comida y bebida, y te podemos decir qué lleva el tuyo. Los zapatos de suela dura y los tacones: es cortesía en cualquier cubierta, donde además casi todo el mundo acaba descalzo. Y las joyas que te arruinarían el día si cayeran al agua.
 
 ## Si vas con niños
 
@@ -30,7 +30,7 @@ Son bienvenidos en todos los barcos. Mete una muda más de las que crees necesar
 
 ## Si vienes en crucero
 
-La tarjeta del barco y una identificación con foto van en la bolsa impermeable, no en el bolsillo. [La guía para cruceristas]({{page:guide-from-your-cruise}}) explica el resto del día, paso a paso.
+La tarjeta del crucero y una identificación con foto van en la bolsa impermeable, no en el bolsillo. [La guía para cruceristas]({{page:guide-from-your-cruise}}) explica el resto del día, paso a paso.
 
 ## Dos consejos generales para el mar
 

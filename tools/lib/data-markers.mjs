@@ -8,7 +8,7 @@
  * {{per-person:<boat>}}   the price shared by a full boat, rounded up to the dollar
  * {{total:<boat>/<n>}}    the boat for n people          {{min-price}}        the cheapest boat
  * {{boats-table}}         every boat with its numbers    {{transfer-table}}   the cruise port transfer by group size
- * {{transfer:<n>}}        round trip port ↔ Sosúa for a group of n people
+ * {{transfer:<n>}}        round trip port ↔ Sosúa for "up to n people": n ends a row of the transfer table
  * {{page:<page id>}}      address of another page, in the same language ("booking" = the booking form)
  * The two tables stand alone in their paragraph. <boat> is a boat id: fp43, ocean-king, libreterre, cat-jacuzzi,
  * viking, yacht-jacuzzi.
@@ -86,7 +86,7 @@ export function markerResolver({ tables, boats, pageUrl, lang }) {
       return tableHtml(words.transfer, rows.map((row) => [words.range(row.min, row.max), formatUsd(row.cells[0])]));
     }
     if (name === 'transfer' && arg) {
-      const row = tables.find((item) => item.pricing === 'transfer').rows.find((item) => Number(arg) >= item.min && Number(arg) <= item.max);
+      const row = tables.find((item) => item.pricing === 'transfer').rows.find((item) => String(item.max) === arg);
       return row ? formatUsd(row.cells[0]) : undefined;
     }
     if (name === 'total' && arg) {

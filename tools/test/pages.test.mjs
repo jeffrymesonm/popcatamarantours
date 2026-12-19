@@ -517,6 +517,13 @@ test('a page whose photo does not exist stops the build and names its file', asy
   assert.deepEqual(failed.files, []);
 });
 
+test('a photo named with other capitals stops the build: it would work on Windows and break online', async () => {
+  const root = copySources();
+  editSource(root, 'src/pages/boat-viking.es.md', (text) => text.replace('image: assets/img/boat-viking.webp', 'image: assets/img/Boat-Viking.webp'));
+  const failed = await build({ root, outDir: makeTempDir() });
+  assert.ok(failed.errors.some((error) => error.includes('src/pages/boat-viking.es.md') && error.includes('Boat-Viking.webp')), failed.errors.join('\n') || 'no error');
+});
+
 test('a photo without its preview image falls back to the one of the site, with a warning', async () => {
   const root = copySources();
   fs.rmSync(path.join(root, 'assets/img/og/boat-viking.jpg'));
@@ -555,6 +562,30 @@ test('every page but the blog index has at least 300 words of its own, and no tw
       }
     }
   }
+});
+
+test('the texts hold for every visitor and every boat (findings of the final review)', () => {
+  const entry = (key) => content.entries.get(key);
+  const answer = (key, question) => entry(key).faq.find((item) => question.test(item.q)).a;
+  assert.match(answer('amber-cove:en', /Where do we meet/), /Sosúa beach/, 'without the transfer, the beach');
+  assert.match(answer('amber-cove:es', /Dónde nos encontramos/), /playa de Sosúa/, 'sin traslado, la playa');
+  const wrong = [
+    [/paperwork are up to you|papeles corren por su cuenta/, 'who handles a wedding is not confirmed'],
+    [/a partir de \{\{capacity|A partir de 45/, '"a partir de" includes the last person the price covers'],
+    [/is wider and adds|es más ancho y suma|adds four cabins|suma cuatro camarotes/, 'says another boat lacks it'],
+    [/(?:On the Viking|El Viking): (?:crew|tripulación)/, 'says the other yacht has no crew'],
+    [/biggest catamaran|catamarán más grande/, 'two catamarans have no published length'],
+    [/each one's page says which|la página de cada uno dice cuál|page of each boat has its full list|lista completa está en la página/, 'three boats only say "Food and drinks"'],
+    [/hour by hour|order is up to you|orden lo pones tú/, 'promises more than there is'],
+    [/La tarjeta del barco|en la hora del barco|Si tu barco se queda|programa del día del barco/, 'the cruise ship is "crucero", "barco" is ours']
+  ];
+  for (const { file, body, faq } of content.entries.values()) {
+    const text = [body, ...faq.map((item) => item.a)].join('\n');
+    for (const [pattern, why] of wrong) assert.doesNotMatch(text, pattern, `${file}: ${why}`);
+  }
+  for (const urlPath of ['/', '/es/']) assert.doesNotMatch(page(urlPath), /eat and drink is on its sheet|beber está en su ficha/, `${urlPath}: three boats only say "Food and drinks"`);
+  // The bow of that photo reads "III The Ocean King".
+  for (const urlPath of BOAT_URLS['boat-ocean-king']) assert.doesNotMatch(page(urlPath).match(/<img data-photo="2"[^>]*>/)[0], /King IV/, urlPath);
 });
 
 test('the texts claim nothing the operator has not confirmed', () => {
