@@ -1,0 +1,61 @@
+/**
+ * data-markers.test.mjs — Tests for the {{markers}} that bring prices, capacities, tables and page links into the
+ * pages written as text (tools/lib/data-markers.mjs), on the real tables of src/partials/fleet.html.
+ * Run with: node --test "tools/test/*.test.mjs"
+ */
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { markerResolver, fillDataMarkers } from '../lib/data-markers.mjs';
+import { parsePriceTables } from '../lib/prices.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+const tables = parsePriceTables(fs.readFileSync(path.join(ROOT, 'src/partials/fleet.html'), 'utf8'));
+const BOATS = [
+  { id: 'fp43', name: "Fountaine Pajot 43'", type: 'Catamaran' }, { id: 'ocean-king', name: 'The Ocean King IV', type: 'Catamaran' },
+  { id: 'libreterre', name: "Libreterre · Privilege 52'", type: 'Catamaran' }, { id: 'cat-jacuzzi', name: 'Catamaran with jacuzzi', type: 'Catamaran' },
+  { id: 'viking', name: "Viking 48'", type: 'Yacht' }, { id: 'yacht-jacuzzi', name: 'Yacht with jacuzzi', type: 'Yacht' }
+];
+const pageUrl = (id) => ({ 'boat-viking': '../boats/viking-48/', booking: '../#booking' }[id]);
+const resolve = markerResolver({ tables, boats: BOATS, pageUrl, lang: 'en' });
+const fill = (text) => fillDataMarkers(text, resolve);
+
+test('one value per marker', () => {
+  const values = { 'price:fp43': 'US$1,100', 'capacity:libreterre': '20', 'extra:ocean-king': 'US$45', 'deposit:cat-jacuzzi': 'US$700',
+    'per-person:fp43': 'US$74', 'per-person:libreterre': 'US$63', 'per-person:viking': 'US$60', 'total:ocean-king/20': 'US$1,225', 'min-price': 'US$900' };
+  for (const [marker, value] of Object.entries(values)) assert.equal(fill(`{{${marker}}}`).html, value, marker);
+});
+
+test('a total within the capacity is the price of the boat', () => {
+  assert.equal(fill('{{total:fp43/10}} {{total:fp43/15}} {{total:fp43/16}}').html, 'US$1,100 US$1,100 US$1,125');
+});
+
+test('unknown markers, boats, pages and group sizes are reported, not filled', () => {
+  const { html, unknown } = fill('{{price:nope}} {{page:nope}} {{prize:fp43}} {{total:fp43/99}} {{total:fp43}}');
+  assert.equal(unknown.length, 5, unknown.join(', '));
+  assert.match(html, /\{\{price:nope\}\}/);
+});
+
+test('page links', () => {
+  assert.equal(fill('<a href="{{page:boat-viking}}">x</a> <a href="{{page:booking}}">y</a>').html, '<a href="../boats/viking-48/">x</a> <a href="../#booking">y</a>');
+});
+
+test('boats-table replaces its paragraph: six rows with the numbers of the tables, names linked when the boat has a page', () => {
+  const { html, unknown } = fill('<p>a</p>\n<p>{{boats-table}}</p>\n<p>b</p>');
+  assert.deepEqual(unknown, []);
+  assert.doesNotMatch(html, /<p><div|<\/div><\/p>/);
+  const rows = [...html.matchAll(/<tr><th scope="row">([\s\S]*?)<\/tr>/g)].map((match) => match[1].replace(/<[^>]+>/g, '|').replace(/\|+/g, '|'));
+  assert.equal(rows.length, 6);
+  assert.equal(rows[0], "Fountaine Pajot 43'|Catamaran|15|US$1,100|US$74|US$25|US$400|");
+  assert.match(html, /<th scope="row"><a href="\.\.\/boats\/viking-48\/">Viking 48'<\/a><\/th>/);
+});
+
+test('transfer-table: five group sizes, in both languages', () => {
+  const en = fill('<p>{{transfer-table}}</p>').html;
+  assert.equal((en.match(/<tr><th scope="row">/g) || []).length, 5);
+  assert.match(en, /1 to 8 people<\/th><td>US\$160/);
+  const es = fillDataMarkers('<p>{{transfer-table}}</p>', markerResolver({ tables, boats: BOATS, pageUrl, lang: 'es' })).html;
+  assert.match(es, /29 a 45 personas<\/th><td>US\$595/);
+});
