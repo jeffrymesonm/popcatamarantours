@@ -807,6 +807,33 @@ test('the copy claims nothing the operator has not confirmed', () => {
   }
 });
 
+test('every boat sheet says what the operator confirmed for all boats: food and drinks, bathroom, snorkel, extras welcome', () => {
+  for (const file of MAIN_PAGES) {
+    for (const id of BOAT_IDS) {
+      const sheet = sheetOf(file, id);
+      assert.match(sheet, /data-i18n="boats\.inc\.(?:food|bar|viking\.drinks)"/, `${file}: ${id} food and drinks`);
+      assert.match(sheet, /data-i18n="boats\.inc\.bathroom"/, `${file}: ${id} bathroom`);
+      assert.match(sheet, /data-i18n="boats\.inc\.snorkel"/, `${file}: ${id} snorkel`);
+      assert.match(sheet, /data-i18n="boats\.note"/, `${file}: ${id} extras`);
+    }
+  }
+  assert.match(sheetOf('index.html', 'viking'), /fish from it/, 'the Viking: fishing');
+  assert.match(sheetOf('es/index.html', 'viking'), /se puede pescar/, 'el Viking: pesca');
+  for (const [file, word] of [['index.html', 'children'], ['es/index.html', 'niños']]) {
+    assert.ok(sectionOf(read(file), 'faq').includes(word), `${file}: the FAQ answers about children`);
+  }
+});
+
+/**
+ * One boat's sheet on a home page.
+ * @param {string} file - Generated page.
+ * @param {string} id - Boat id.
+ * @returns {string} The <dialog> markup.
+ */
+function sheetOf(file, id) {
+  return read(file).match(new RegExp(`<dialog class="boat-sheet" id="boat-${id}"[\\s\\S]*?</dialog>`))[0];
+}
+
 test('sitemap lists both versions of every page with alternates', () => {
   const xml = read('sitemap.xml');
   assert.ok(xml.startsWith('<?xml'), 'XML declaration first');
