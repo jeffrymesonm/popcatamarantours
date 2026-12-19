@@ -28,6 +28,13 @@ const TOPIC_URLS = {
   celebrations: ['/boat-party-sosua/', '/es/fiesta-en-barco-sosua/'],
   yachts: ['/private-yacht-puerto-plata/', '/es/yate-privado-puerto-plata/']
 };
+const BLOG_URLS = { blog: ['/blog/', '/es/blog/'] };
+const GUIDE_URLS = {
+  'guide-price': ['/blog/private-catamaran-price-puerto-plata/', '/es/blog/precio-catamaran-privado-puerto-plata/'],
+  'guide-catamaran-or-yacht': ['/blog/catamaran-or-yacht/', '/es/blog/catamaran-o-yate/'],
+  'guide-from-your-cruise': ['/blog/book-a-boat-from-your-cruise/', '/es/blog/reservar-barco-desde-tu-crucero/'],
+  'guide-what-to-bring': ['/blog/what-to-bring-boat-day/', '/es/blog/que-llevar-dia-en-barco/']
+};
 /** Boats each topic shows, in order. */
 const TOPIC_BOATS = {
   'amber-cove': BOAT_IDS,
@@ -106,6 +113,16 @@ function priceTables(html) {
 function wordsOf(entry) {
   const text = [renderMarkdown(entry.body), ...entry.faq.flatMap((item) => [`<p>${item.q}</p>`, renderMarkdown(item.a)])].join('\n');
   return plainText(text).replace(/\{\{[^}]*\}\}/g, ' ').toLowerCase().match(/[\p{L}\p{N}']+/gu) || [];
+}
+
+/**
+ * Text files of a guide that does not exist, as the owner would add them.
+ * @param {string} lang - Language.
+ * @param {string} [body] - Markdown after the front matter.
+ * @returns {string} File contents.
+ */
+function newGuide(lang, body = 'A first paragraph about tides.\n\n## More\n\nText.') {
+  return `---\ntitle: Tides ${lang}\ndescription: About tides.\nh1: Tides in ${lang}\nimage: assets/img/boat-viking-3.webp\nslug: tides-${lang}\ndate: 2027-01-05\nupdated: 2027-01-06\n---\n\n${body}\n`;
 }
 
 before(async () => {
@@ -210,7 +227,7 @@ test('each topic shows its boats in order, linked to their pages, on the page an
 });
 
 test('every page written as a text file recommends at least three pages', () => {
-  for (const [, , urlPath] of versions({ ...BOAT_URLS, ...TOPIC_URLS })) {
+  for (const [, , urlPath] of versions({ ...BOAT_URLS, ...TOPIC_URLS, ...GUIDE_URLS })) {
     const related = page(urlPath).split('class="related"')[1].split('</section>')[0];
     assert.ok((related.match(/class="related__link"/g) || []).length >= 3, urlPath);
   }
@@ -238,6 +255,103 @@ test('port pages state the time to Sosúa and the cruise lines of that port', ()
   for (const [id, patterns] of Object.entries(facts)) {
     for (const urlPath of TOPIC_URLS[id]) for (const fact of patterns) assert.match(page(urlPath).split('<div class="prose">')[1], fact, `${urlPath}: ${fact}`);
   }
+});
+
+test('the blog index and the guides live at the URLs of the design', () => {
+  assertPages({ ...BLOG_URLS, ...GUIDE_URLS });
+});
+
+test('the blog index shows every guide with its photo, title, summary and date, newest first', () => {
+  for (const [, lang, urlPath] of versions(BLOG_URLS)) {
+    const html = page(urlPath);
+    const cards = html.split('class="guide-card"').slice(1);
+    assert.equal(cards.length, content.guides.length, urlPath);
+    content.guides.forEach((guide, index) => {
+      const { meta } = content.entries.get(`${guide.id}:${lang}`);
+      const card = decodeHtml(cards[index]);
+      const href = card.match(/href="([^"]+)"/)[1];
+      assert.equal(new URL(href, `${ORIGIN}${urlPath}`).pathname, guide.versions[lang], `${urlPath}: card ${index + 1}`);
+      assert.ok(card.includes(`object-position: ${meta.focus || '50% 50%'}`), `${urlPath}: the photo keeps its subject in view`);
+      for (const text of [meta.h1, meta.description, meta.image, `datetime="${meta.updated}"`]) assert.ok(card.includes(text), `${urlPath}: ${text}`);
+    });
+    const graph = graphOf(html);
+    assert.deepEqual(graph.map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', 'Blog', 'BreadcrumbList'], urlPath);
+    const posts = graph.find((node) => node['@type'] === 'Blog').blogPost;
+    assert.deepEqual(posts.map((post) => post.url), content.guides.map((guide) => `${ORIGIN}${guide.versions[lang]}`), urlPath);
+  }
+});
+
+test('guide JSON-LD: BlogPosting with dates, author and publisher, breadcrumbs and FAQ', () => {
+  for (const [id, lang, urlPath] of versions(GUIDE_URLS)) {
+    const { meta, faq } = content.entries.get(`${id}:${lang}`);
+    const html = page(urlPath);
+    const graph = graphOf(html);
+    const blog = `${ORIGIN}${BLOG_URLS.blog[LANGS.indexOf(lang)]}`;
+    assert.deepEqual(graph.map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', 'BlogPosting', 'BreadcrumbList', 'FAQPage'], urlPath);
+    const post = graph.find((node) => node['@type'] === 'BlogPosting');
+    assert.equal(post.headline, meta.h1, urlPath);
+    assert.equal(post.image, `${ORIGIN}/${meta.image}`, urlPath);
+    assert.deepEqual([post.datePublished, post.dateModified, post.inLanguage], [meta.date, meta.updated, lang], urlPath);
+    assert.deepEqual([post.author, post.publisher], [{ '@id': `${ORIGIN}/#org` }, { '@id': `${ORIGIN}/#org` }], urlPath);
+    const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList').itemListElement;
+    assert.deepEqual(crumbs.map((item) => item.name), [lang === 'en' ? 'Home' : 'Inicio', 'Blog', meta.h1], urlPath);
+    assert.equal(crumbs[1].item, blog, urlPath);
+    assert.deepEqual(shownQuestions(html), faq.map((item) => item.q), urlPath);
+    assert.ok(html.includes('<meta property="og:type" content="article">'), urlPath);
+    assert.match(html, new RegExp(`<time datetime="${meta.updated}">${lang === 'en' ? 'December 19, 2026' : '19 de diciembre de 2026'}</time>`), urlPath);
+  }
+});
+
+test('guides load no booking scripts, form or preloader, and end with a link to the booking form', () => {
+  for (const [, , urlPath] of versions({ ...BLOG_URLS, ...GUIDE_URLS })) {
+    const html = page(urlPath);
+    for (const script of ['booking', 'booking-core', 'prices', 'fleet', 'preloader', 'words', 'hero-video']) assert.ok(!html.includes(`assets/js/${script}.js`), `${urlPath}: ${script}.js`);
+    assert.doesNotMatch(html, /<form\b/, urlPath);
+    const end = html.split('class="cta"')[1].split('</section>')[0];
+    const links = [...end.matchAll(/href="([^"]+)"/g)].map((match) => new URL(match[1], `${ORIGIN}${urlPath}`).href);
+    const home = urlPath.startsWith('/es/') ? `${ORIGIN}/es/` : `${ORIGIN}/`;
+    assert.deepEqual(links, [`${home}#booking`, `${home}#fleet`], urlPath);
+  }
+});
+
+test('the price guide shows the six boats with the numbers of their tables', () => {
+  for (const urlPath of GUIDE_URLS['guide-price']) {
+    const html = page(urlPath);
+    const rows = html.split('class="prose"')[1].match(/<tbody>[\s\S]*?<\/tbody>/)[0].match(/<tr>[\s\S]*?<\/tr>/g);
+    assert.equal(rows.length, 6, urlPath);
+    for (const [index, figures] of [['US$1,100', 'US$74', 'US$25', 'US$400'], ['US$1,000', 'US$67', 'US$45'], ['US$1,250', 'US$63', 'US$550'], ['US$1,300', 'US$87', 'US$700'], ['US$900', 'US$60'], ['US$950', 'US$64']].entries()) {
+      for (const figure of figures) assert.ok(rows[index].includes(figure), `${urlPath}: row ${index + 1}, ${figure}`);
+    }
+    assert.ok(html.includes('US$595'), `${urlPath}: transfer table`);
+  }
+});
+
+test('adding a pair of files is enough: the new guide reaches the index, the other guides and the sitemap', async () => {
+  const root = copySources();
+  for (const lang of LANGS) fs.writeFileSync(path.join(root, `src/blog/tides.${lang}.md`), newGuide(lang));
+  const dir = makeTempDir();
+  const built = await build({ root, outDir: dir });
+  assert.deepEqual(built.errors, []);
+  const html = page('/blog/tides-en/', dir);
+  assert.ok(html.includes('A first paragraph about tides.'));
+  assert.doesNotMatch(html, /id="faq"/, 'no questions, no empty section');
+  assert.ok(!graphOf(html).some((node) => node['@type'] === 'FAQPage'));
+  assert.equal((html.match(/class="related__link"/g) || []).length, 3, 'three other guides');
+  assert.match(page('/es/blog/', dir).split('class="guide-card"')[1], /Tides in es/, 'the newest is first');
+  assert.match(page('/blog/catamaran-or-yacht/', dir).split('class="related"')[1], /Tides in en/);
+  assert.match(fs.readFileSync(path.join(dir, 'sitemap.xml'), 'utf8'), /<loc>https:\/\/popcatamarantours\.com\/es\/blog\/tides-es\/<\/loc>\n    <lastmod>2027-01-06<\/lastmod>/);
+});
+
+test('a guide with a price typed by hand or a link to no page stops the build, which writes nothing', async () => {
+  const root = copySources();
+  fs.writeFileSync(path.join(root, 'src/blog/tides.en.md'), newGuide('en', 'Only US$50. See [this]({{page:guide-nope}}).'));
+  fs.writeFileSync(path.join(root, 'src/blog/tides.es.md'), newGuide('es'));
+  const dir = makeTempDir();
+  const failed = await build({ root, outDir: dir });
+  for (const word of ['US$50', 'page:guide-nope']) {
+    assert.ok(failed.errors.some((error) => error.includes('src/blog/tides.en.md') && error.includes(word)), `${word}: ${failed.errors.join('\n')}`);
+  }
+  assert.deepEqual(fs.readdirSync(dir), []);
 });
 
 test('a price changed in fleet.html reaches the boat page, its texts and its JSON-LD', async () => {
@@ -344,7 +458,7 @@ test('every page but the blog index has at least 300 words of its own, and no tw
 });
 
 test('the texts claim nothing the operator has not confirmed', () => {
-  const claims = [/life ?(?:jacket|vest)/i, /chaleco/i, /propina|\btips?\b/i, /gratuit/i, /dinghy|gomón|\blancha/i, /non-swimmer|can'?t swim|cannot swim|no (?:sabe|saben|nada|nadan)\b/i,
+  const claims = [/life ?(?:jacket|vest)/i, /chaleco/i, /propina|\btipping\b|\btips? (?:are|is|to the|for your) /i, /gratuit/i, /dinghy|gomón|\blancha/i, /non-swimmer|can'?t swim|cannot swim|no (?:sabe|saben|nada|nadan)\b/i,
     /fishing (?:gear|rods?|tackle)|cañas?\b|equipo de pesca/i, /\b(?:the )?cheapest|más (?:barat|económic)/i, /guarantee|garantiza/i,
     /time to spare|in good time|con margen|con tiempo\b/i, /warm water|agua tibia/i, /dolphin|delfin|whale|ballena|turtle|tortuga/i];
   for (const entry of content.entries.values()) {

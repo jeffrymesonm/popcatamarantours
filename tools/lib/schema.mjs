@@ -3,7 +3,7 @@
  * business (with the operator that runs the boats as its parent), the site, the page, the fleet as one private
  * charter trip with one offer per boat, and the FAQ. Every other page carries its breadcrumbs, and besides: a boat's
  * page, the trip on that boat with its offer; a topic (a cruise port, Sosúa, celebrations, yachts), the list of the
- * boats it shows; a legal page (privacy policy, booking terms), nothing more.
+ * boats it shows; a guide, the article; the blog index, the list of guides; a legal page (privacy policy, booking terms), nothing more.
  * Never emits ratings or reviews: the business has no published reviews yet.
  *
  * @id rule: an id that repeats on several pages always carries the same content. The business and the site read
@@ -20,6 +20,8 @@
  * @typedef {{id: string, name: string, image: string, url: string, price: number, capacity: number}} BoatData
  *   One boat in the page language: url = its page (absolute); price = the whole boat for up to `capacity` people (USD).
  * @typedef {{name: string, description: string}} FleetData - The fleet section's title and the page summary.
+ * @typedef {{headline: string, image: string, date: string, updated: string, blogUrl: string}} ArticleData - A guide:
+ *   its H1, photo, dates (YYYY-MM-DD) and the blog index it belongs to (absolute).
  * @typedef {{name: string, url: string}} Crumb - One step of the breadcrumbs: its name and absolute URL.
  */
 
@@ -151,6 +153,55 @@ function boatListNode(url, boats) {
 }
 
 /**
+ * A guide of the blog, written and published by the business.
+ * @param {string} origin - Site origin.
+ * @param {string} url - Page URL.
+ * @param {ArticleData} article - The guide.
+ * @param {string} description - The page's description.
+ * @param {string} lang - Page language.
+ * @returns {object} BlogPosting node.
+ */
+function articleNode(origin, url, article, description, lang) {
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: article.headline,
+    description,
+    url,
+    image: toAbsolute(origin, article.image),
+    datePublished: article.date,
+    dateModified: article.updated,
+    inLanguage: lang,
+    author: { '@id': `${origin}/#org` },
+    publisher: { '@id': `${origin}/#org` },
+    isPartOf: { '@id': `${article.blogUrl}#blog` }
+  };
+}
+
+/**
+ * The blog, with its guides.
+ * @param {string} origin - Site origin.
+ * @param {string} url - URL of the index.
+ * @param {{name: string, description: string, lang: string}} page - Title, description and language of the index.
+ * @param {Array<{headline: string, url: string, date: string, updated: string}>} guides - The guides, newest first.
+ * @returns {object} Blog node.
+ */
+function blogNode(origin, url, page, guides) {
+  return {
+    '@type': 'Blog',
+    '@id': `${url}#blog`,
+    name: page.name,
+    description: page.description,
+    url,
+    inLanguage: page.lang,
+    publisher: { '@id': `${origin}/#org` },
+    blogPost: guides.map((guide) => ({
+      '@type': 'BlogPosting', headline: guide.headline, url: guide.url, datePublished: guide.date, dateModified: guide.updated
+    }))
+  };
+}
+
+/**
  * The page's questions and answers.
  * @param {string} url - Page URL.
  * @param {Array<{q: string, a: string}>} faq - Questions in the page language.
@@ -184,15 +235,16 @@ function breadcrumbNode(url, trail) {
 
 /**
  * JSON-LD graph for one page version.
- * @param {{origin: string, site: SiteInfo, lang: string, url: string, homeUrl: string, kind: 'home'|'legal'|'boat'|'topic',
+ * @param {{origin: string, site: SiteInfo, lang: string, url: string, homeUrl: string, kind: 'home'|'legal'|'boat'|'topic'|'blog'|'guide',
  *   title: string, description: string, audience: string, faq: Array<{q: string, a: string}>, trail?: Crumb[],
- *   fleet?: FleetData, boats?: BoatData[], boat?: BoatData}} input
+ *   fleet?: FleetData, boats?: BoatData[], boat?: BoatData, article?: ArticleData, guides?: object[]}} input
  *   homeUrl = home page URL in the page language; trail = breadcrumbs of every page but the home page;
- *   fleet = home page; boats = the boats the home page or a topic shows; boat = a boat's page.
+ *   fleet = home page; boats = the boats the home page or a topic shows; boat = a boat's page;
+ *   article = a guide; guides = the blog index.
  * @returns {{'@context': string, '@graph': object[]}} The graph.
  */
 export function buildGraph({
-  origin, site, lang, url, homeUrl, kind, title, description, audience, faq, trail = [], fleet, boats, boat
+  origin, site, lang, url, homeUrl, kind, title, description, audience, faq, trail = [], fleet, boats, boat, article, guides
 }) {
   const page = {
     '@type': 'WebPage',
@@ -205,7 +257,7 @@ export function buildGraph({
   };
   // What the page is about: the fleet, one boat, or (every other page) the business.
   const trip = { home: `${homeUrl}#fleet`, boat: `${url}#trip` }[kind];
-  const subject = kind === 'topic' ? `${url}#boats` : trip;
+  const subject = trip || { topic: `${url}#boats`, blog: `${url}#blog`, guide: `${url}#article` }[kind];
   page.about = { '@id': trip || `${origin}/#org` };
   if (trail.length) page.breadcrumb = { '@id': `${url}#breadcrumb` };
   if (subject) page.mainEntity = { '@id': subject };
@@ -217,6 +269,8 @@ export function buildGraph({
   if (kind === 'home') graph.push(fleetNode(origin, homeUrl, fleet, boats, audience));
   if (kind === 'boat') graph.push(boatNode(origin, url, boat, description, audience));
   if (kind === 'topic') graph.push(boatListNode(url, boats));
+  if (kind === 'blog') graph.push(blogNode(origin, url, { name: title, description, lang }, guides));
+  if (kind === 'guide') graph.push(articleNode(origin, url, article, description, lang));
   if (trail.length) graph.push(breadcrumbNode(url, trail));
   if (faq.length) graph.push(faqNode(url, faq));
   return { '@context': 'https://schema.org', '@graph': graph };

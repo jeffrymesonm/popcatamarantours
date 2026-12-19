@@ -39,7 +39,7 @@ import { buildGraph } from './lib/schema.mjs';
 import { loadContent } from './lib/content.mjs';
 import { markerResolver as dataMarkers } from './lib/data-markers.mjs';
 import { boatSheet, boatCards, hiddenPriceTables } from './lib/fragments.mjs';
-import { renderTextPage, fillContent } from './lib/text-page.mjs';
+import { renderTextPage, fillContent, dateHtml } from './lib/text-page.mjs';
 
 /** Template whose price tables (through its fleet include) are the single source of prices. */
 const MAIN_TEMPLATE = 'src/index.html';
@@ -110,6 +110,16 @@ function isTextPage(page) {
 }
 
 /**
+ * Page definition by id.
+ * @param {object} ctx - Build context.
+ * @param {string} pageId - Page id, e.g. "boat-fp43" or "guide-price".
+ * @returns {object|undefined} PageDef, or undefined when there is no such page.
+ */
+function pageOf(ctx, pageId) {
+  return ctx.pages.find((page) => page.id === pageId);
+}
+
+/**
  * Link from a page to another one in the same language (its default-language version when it has none).
  * @param {object} ctx - Build context.
  * @param {string} pageId - Page id, e.g. "boat-fp43".
@@ -118,7 +128,7 @@ function isTextPage(page) {
  * @returns {{url: string, lang: string}|undefined} Relative URL and language of the target, or undefined for an unknown page.
  */
 function linkTo(ctx, pageId, lang, urlPath) {
-  const target = ctx.pages.find((page) => page.id === pageId);
+  const target = pageOf(ctx, pageId);
   if (!target) return undefined;
   const targetLang = target.versions[lang] ? lang : config.DEFAULT_LANG;
   return { url: relativeUrl(urlPath, target.versions[targetLang]) || './', lang: targetLang };
@@ -266,7 +276,10 @@ function trailOf(ctx, page, lang, data, where) {
     const boat = ctx.boats[lang].find((item) => item.id === page.boat);
     return [...steps, { name: name('footer.boats'), path: `${homePath(lang)}#fleet` }, { name: boat.name, path: here }];
   }
-  return [...steps, { name: ctx.content.entries.get(`${page.id}:${lang}`).meta.h1, path: here }];
+  // The blog index names its step with "crumb" ("Blog"), shorter than its H1.
+  const metaOf = (id) => ctx.content.entries.get(`${id}:${lang}`).meta;
+  if (page.kind === 'guide') steps.push({ name: metaOf('blog').crumb, path: pageOf(ctx, 'blog').versions[lang] });
+  return [...steps, { name: metaOf(page.id).crumb || metaOf(page.id).h1, path: here }];
 }
 
 /**
@@ -284,15 +297,47 @@ function crumbsHtml(trail, urlPath) {
 }
 
 /**
+ * Pages a page recommends at its end: the ones the config lists, or on a guide the three newest other guides.
+ * @param {object} ctx - Build context.
+ * @param {object} page - PageDef.
+ * @returns {string[]} Page ids.
+ */
+function relatedIds(ctx, page) {
+  if (page.kind !== 'guide') return page.related || [];
+  return ctx.content.guides.map((guide) => guide.id).filter((id) => id !== page.id).slice(0, 3);
+}
+
+/**
+ * Cards of the guides for the blog index, newest first.
+ * @param {object} ctx - Build context.
+ * @param {string} lang - Language.
+ * @param {string} urlPath - Path of the index.
+ * @returns {string} One <li> per guide.
+ */
+function guideCardsHtml(ctx, lang, urlPath) {
+  return ctx.content.guides.map((guide, index) => {
+    const { meta } = ctx.content.entries.get(`${guide.id}:${lang}`);
+    return `<li class="guide-card" data-reveal style="--delay: ${(index % 3) * 80}ms">
+            <a class="guide-card__link" href="${linkTo(ctx, guide.id, lang, urlPath).url}">
+              <span class="guide-card__media media-frame"><img class="media-frame__img" src="${meta.image}" style="object-position: ${meta.focus || '50% 50%'}" alt="" loading="lazy" decoding="async"></span>
+              <h2 class="guide-card__title">${escapeHtml(meta.h1)}</h2>
+            </a>
+            <p class="guide-card__text">${escapeHtml(meta.description)}</p>
+            <p class="guide-card__date">${dateHtml(meta.updated, lang)}</p>
+          </li>`;
+  }).join('\n          ');
+}
+
+/**
  * Links to the pages a page recommends at its end, named by their H1.
  * @param {object} ctx - Build context.
- * @param {object} page - PageDef with related page ids.
+ * @param {object} page - PageDef.
  * @param {string} lang - Language.
  * @param {string} urlPath - Path of the page.
  * @returns {string|undefined} One <li> per page; undefined (an unknown marker) when an id has no text file.
  */
 function relatedHtml(ctx, page, lang, urlPath) {
-  const items = (page.related || []).map((id) => {
+  const items = relatedIds(ctx, page).map((id) => {
     const link = linkTo(ctx, id, lang, urlPath);
     const entry = ctx.content.entries.get(`${id}:${lang}`);
     if (!link || !entry) return undefined;
@@ -357,6 +402,7 @@ function markerResolver({ ctx, page, lang, urlPath, seoHead, trail }) {
     if (name === 'book-url' && arg === null) return bookUrl(page, lang, urlPath);
     if (name === 'crumbs' && arg === null) return crumbsHtml(trail, urlPath);
     if (name === 'related' && arg === null) return relatedHtml(ctx, page, lang, urlPath);
+    if (name === 'guide-cards' && arg === null) return guideCardsHtml(ctx, lang, urlPath);
     if (name === 'root-redirect' && arg === null) return urlPath === '/' ? ctx.readPartial('root-redirect.html') : '';
     if (name === 'lang-url' && arg) {
       // This page in that language; without that version, that language's home page.
@@ -501,6 +547,24 @@ function placeFleet(template, page, fleet) {
 }
 
 /**
+ * What the JSON-LD says of a guide.
+ * @param {object} ctx - Build context.
+ * @param {object} guide - PageDef of the guide.
+ * @param {string} lang - Language.
+ * @returns {{headline: string, image: string, date: string, updated: string, blogUrl: string}} ArticleData.
+ */
+function articleOf(ctx, guide, lang) {
+  const { meta } = ctx.content.entries.get(`${guide.id}:${lang}`);
+  return {
+    headline: meta.h1,
+    image: meta.image,
+    date: guide.date,
+    updated: guide.updated,
+    blogUrl: absoluteUrl(ctx.site.origin, pageOf(ctx, 'blog').versions[lang])
+  };
+}
+
+/**
  * Renders one language version of a page.
  * @param {object} ctx - Build context: { site, pages, content, tables, boats, dictionaries, readPartial, versionOf,
  *   exists, errors, warnings }.
@@ -522,9 +586,14 @@ function renderVersion(ctx, { page, lang, urlPath, template, data, where }) {
   if (isTextPage(page)) {
     const entry = ctx.content.entries.get(`${page.id}:${lang}`);
     const pageUrl = (id) => (id === 'booking' ? bookUrl(page, lang, urlPath) : linkTo(ctx, id, lang, urlPath)?.url);
-    const text = renderTextPage(entry, dataMarkers({ tables, boats: ctx.boats[lang], pageUrl, lang }));
+    const text = renderTextPage(entry, dataMarkers({ tables, boats: ctx.boats[lang], pageUrl, lang }), lang);
     if (text.unknown.length) errors.push(`${entry.file}: unknown markers: ${text.unknown.join(', ')}`);
-    html = fillContent(html, { ...text.fields, image: entry.meta.image, 'og-image': previewImage(ctx, entry) });
+    html = fillContent(html, {
+      ...text.fields,
+      image: entry.meta.image,
+      'og-image': previewImage(ctx, entry),
+      'og-type': page.kind === 'guide' ? 'article' : 'website'
+    });
     faq = text.faq;
   } else {
     faq = faqOf(template, data, errors, where);
@@ -547,6 +616,8 @@ function renderVersion(ctx, { page, lang, urlPath, template, data, where }) {
     boats: page.boats ? page.boats.map((id) => ctx.boats[lang].find((boat) => boat.id === id)) : ctx.boats[lang],
     boat: ctx.boats[lang].find((boat) => boat.id === page.boat),
     faq,
+    article: page.kind === 'guide' ? articleOf(ctx, page, lang) : undefined,
+    guides: ctx.content.guides.map((guide) => ({ ...articleOf(ctx, guide, lang), url: absoluteUrl(site.origin, guide.versions[lang]) })),
     trail: trail.map(({ name, path: target }) => ({ name, url: absoluteUrl(site.origin, target) }))
   });
   const seoHead = `${seoHeadTags({ origin: site.origin, page, lang, locales: config.LOCALES, defaultLang: config.DEFAULT_LANG })}\n  ${jsonLdScript(graph)}`;

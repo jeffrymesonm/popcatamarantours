@@ -5,8 +5,8 @@
  * - PAGES: every page, its Spanish template in src/ and the URL path of each language version.
  *   The default language (English) is the x-default version; "/" is English.
  *   kind says what the page is: "home", "legal" (privacy policy, booking terms; H1 <textKey>.h1), "boat" (the boat it
- *   shows is `boat`) or "topic" (a cruise port, Sosúa, celebrations, yachts; it shows the cards of `boats`, in that
- *   order). Every kind but the first two is written as text files, src/pages/<id>.en.md and .es.md.
+ *   shows is `boat`) "topic" (a cruise port, Sosúa, celebrations, yachts; it shows the cards of `boats`, in that
+ *   order) or "blog" (the index of the guides). Every kind but the first two is written as text files, src/pages/<id>.en.md and .es.md.
  *   form = the page holds the booking form, starting on these values; related = the pages it links at the end.
  *   Templates link any page with {{page-url:<id>}}. The guides (src/blog/) are not listed: each pair of files is a page.
  * - BOATS: the six boats in page order, as the JSON-LD and llms.txt list them (names come from the rendered page,
@@ -70,7 +70,7 @@ export const PAGES = [
     template: 'src/boat.html',
     boat,
     form: { boat },
-    related: BOAT_SLUGS.filter(([other]) => other !== boat).map(([other]) => `boat-${other}`),
+    related: [...BOAT_SLUGS.filter(([other]) => other !== boat).map(([other]) => `boat-${other}`), 'guide-catamaran-or-yacht'],
     versions: { en: `/boats/${en}/`, es: `/es/barcos/${es}/` }
   })),
   {
@@ -79,7 +79,7 @@ export const PAGES = [
     template: 'src/topic.html',
     boats: ALL_BOATS,
     form: { origin: 'cruise', port: 'amber-cove' },
-    related: ['taino-bay', 'celebrations', 'yachts'],
+    related: ['taino-bay', 'celebrations', 'yachts', 'guide-from-your-cruise'],
     versions: { en: '/catamaran-amber-cove/', es: '/es/catamaran-amber-cove/' }
   },
   {
@@ -88,7 +88,7 @@ export const PAGES = [
     template: 'src/topic.html',
     boats: ALL_BOATS,
     form: { origin: 'cruise', port: 'taino-bay' },
-    related: ['amber-cove', 'celebrations', 'yachts'],
+    related: ['amber-cove', 'celebrations', 'yachts', 'guide-from-your-cruise'],
     versions: { en: '/catamaran-taino-bay/', es: '/es/catamaran-taino-bay/' }
   },
   {
@@ -97,7 +97,7 @@ export const PAGES = [
     template: 'src/topic.html',
     boats: ALL_BOATS,
     form: {},
-    related: ['amber-cove', 'celebrations', 'yachts'],
+    related: ['amber-cove', 'celebrations', 'yachts', 'guide-what-to-bring'],
     versions: { en: '/catamaran-sosua/', es: '/es/catamaran-sosua/' }
   },
   {
@@ -106,7 +106,7 @@ export const PAGES = [
     template: 'src/topic.html',
     boats: ['libreterre', 'cat-jacuzzi', 'fp43', 'ocean-king'],
     form: {},
-    related: ['boat-libreterre', 'boat-cat-jacuzzi', 'sosua'],
+    related: ['boat-libreterre', 'boat-cat-jacuzzi', 'sosua', 'guide-price'],
     versions: { en: '/boat-party-sosua/', es: '/es/fiesta-en-barco-sosua/' }
   },
   {
@@ -115,9 +115,10 @@ export const PAGES = [
     template: 'src/topic.html',
     boats: ['viking', 'yacht-jacuzzi'],
     form: {},
-    related: ['boat-viking', 'boat-yacht-jacuzzi', 'sosua'],
+    related: ['boat-viking', 'boat-yacht-jacuzzi', 'sosua', 'guide-price'],
     versions: { en: '/private-yacht-puerto-plata/', es: '/es/yate-privado-puerto-plata/' }
   },
+  { id: 'blog', kind: 'blog', template: 'src/blog.html', versions: { en: '/blog/', es: '/es/blog/' } },
   {
     id: 'privacy',
     template: 'src/privacy.html',

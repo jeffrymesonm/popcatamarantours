@@ -146,6 +146,25 @@ test('topic graph: the page, the list of the boats it shows with their addresses
   assert.deepEqual(page.about, { '@id': `${ORIGIN}/#org` });
 });
 
+test('guide graph: the article, dated and signed by the business; blog graph: the list of guides', () => {
+  const blogUrl = `${ORIGIN}/blog/`;
+  const url = `${blogUrl}price/`;
+  const article = { headline: 'What a boat costs', image: 'assets/img/boat-fp43.webp', date: '2026-12-19', updated: '2027-01-02', blogUrl };
+  const common = { origin: ORIGIN, site: SITE, lang: 'en', homeUrl: `${ORIGIN}/`, title: 'T', description: 'D', audience: 'Tourists', faq: [] };
+  const guide = buildGraph({ ...common, kind: 'guide', url, article, trail: [{ name: 'Home', url: `${ORIGIN}/` }, { name: 'Blog', url: blogUrl }, { name: 'What a boat costs', url }] });
+  assert.deepEqual(nodes(guide, 'BlogPosting')[0], {
+    '@type': 'BlogPosting', '@id': `${url}#article`, headline: 'What a boat costs', description: 'D', url,
+    image: `${ORIGIN}/assets/img/boat-fp43.webp`, datePublished: '2026-12-19', dateModified: '2027-01-02', inLanguage: 'en',
+    author: { '@id': `${ORIGIN}/#org` }, publisher: { '@id': `${ORIGIN}/#org` }, isPartOf: { '@id': `${blogUrl}#blog` }
+  });
+  assert.deepEqual(nodes(guide, 'WebPage')[0].mainEntity, { '@id': `${url}#article` });
+  const guides = [{ headline: 'What a boat costs', url, date: '2026-12-19', updated: '2027-01-02' }];
+  const blog = buildGraph({ ...common, kind: 'blog', url: blogUrl, guides, trail: [{ name: 'Home', url: `${ORIGIN}/` }, { name: 'Blog', url: blogUrl }] });
+  const [list] = nodes(blog, 'Blog');
+  assert.equal(list['@id'], `${blogUrl}#blog`);
+  assert.deepEqual(list.blogPost, [{ '@type': 'BlogPosting', headline: 'What a boat costs', url, datePublished: '2026-12-19', dateModified: '2027-01-02' }]);
+});
+
 test('never ratings or reviews', () => {
   const text = JSON.stringify(homeGraph());
   assert.ok(!/aggregateRating|review/i.test(text), text);

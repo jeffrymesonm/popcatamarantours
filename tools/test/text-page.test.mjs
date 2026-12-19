@@ -22,6 +22,11 @@ test('the first paragraph is the lead and the rest is the body', () => {
   assert.deepEqual(unknown, []);
 });
 
+test('the photo is centered unless the file says which part to keep in view', () => {
+  assert.equal(renderTextPage(ENTRY, resolve).fields.focus, '50% 50%');
+  assert.equal(renderTextPage({ ...ENTRY, meta: { ...ENTRY.meta, focus: '50% 20%' } }, resolve).fields.focus, '50% 20%');
+});
+
 test('questions become the accordion, and plain text for the JSON-LD', () => {
   const { fields, faq } = renderTextPage(ENTRY, resolve);
   assert.match(fields.faq, /id="faq-q1" aria-expanded="false" aria-controls="faq-a1" data-faq-trigger/);

@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  Source: src/guide.html is the template of every guide of the blog (/blog/… and /es/blog/…), built by tools/build.mjs.
+  Never edit the generated files. To add a guide, write its two text files, src/blog/<name>.en.md and <name>.es.md
+  (copy an existing pair), and run "node tools/build.mjs": the blog index, the footer, the sitemap and llms.txt follow.
+-->
+<html lang="es">
+<head>
+  <!-- Template only (removed by the build): keeps this source file out of search results if /src/ is ever crawled. -->
+  <meta name="robots" content="noindex" data-template-only>
+{{include:head.html}}
+{{include:text-head.html}}
+  {{seo-head}}
+</head>
+<body>
+{{include:sprite.html}}
+
+{{include:header.html}}
+
+  <main id="main" data-menu-inert>
+{{include:band.html}}
+
+    <article class="container">
+      <div class="prose">
+        <p class="guide__date"><span data-i18n="guide.updated">Actualizada el</span> {{content:updated}}</p>
+        {{content:body}}
+      </div>
+    </article>
+
+    <!-- ============ Questions (faq.js; the same ones go into the JSON-LD FAQPage). Left out when there are none. ============ -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-title" data-needs-faq>
+      <header class="section-head container">
+        <h2 class="section-head__title" id="faq-title" data-i18n="faq.title">Preguntas frecuentes</h2>
+      </header>
+      <div class="container">
+        <div class="faq">
+          {{content:faq}}
+        </div>
+      </div>
+    </section>
+
+{{include:cta.html}}
+
+{{include:related.html}}
+  </main>
+
+{{include:footer.html}}
+
+  <!-- Order matters: translations before i18n; i18n before the scripts that read its strings. No booking form here, so
+       none of its scripts. -->
+  <script src="assets/js/translations.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/faq.js" defer></script>
+  <script src="assets/js/whatsapp.js" defer></script>
+  <script src="assets/js/footer-year.js" defer></script>
+</body>
+</html>

@@ -64,6 +64,13 @@ test('a page file keeps its id, and its questions are separated from its text', 
   assert.equal(entries.get('sosua:en').body.trim(), 'Lead.');
 });
 
+test('focus, the part of the photo to keep in view, is two percentages', () => {
+  assert.deepEqual(load(pair(guide({ focus: '50% 20%' }), guide({ slug: 'guia', focus: '0% 100%' }))).errors, []);
+  const { errors } = load(pair(guide({ focus: 'top" onload="x' }), guide({ slug: 'guia' })));
+  assert.equal(errors.length, 1);
+  assert.match(errors[0], /price\.en\.md: focus/);
+});
+
 test('a site without text pages loads nothing', () => {
   assert.deepEqual(load({ 'README.md': 'x' }).errors, []);
 });

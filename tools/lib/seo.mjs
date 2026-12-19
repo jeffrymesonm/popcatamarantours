@@ -10,9 +10,9 @@
 import { escapeAttr } from './translate.mjs';
 
 /**
- * @typedef {{id: string, kind: 'home'|'legal'|'boat'|'topic', template: string, versions: Record<string, string>,
+ * @typedef {{id: string, kind: 'home'|'legal'|'boat'|'topic'|'blog'|'guide', template: string, versions: Record<string, string>,
  *   textKey?: string, boat?: string, boats?: string[], form?: {boat?: string, origin?: string, port?: string}, related?: string[],
- *   updated?: string}} PageDef
+ *   date?: string, updated?: string}} PageDef
  */
 
 /**

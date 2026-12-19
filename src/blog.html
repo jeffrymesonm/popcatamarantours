@@ -1,0 +1,44 @@
+<!doctype html>
+<!--
+  Source: src/blog.html is the template of the blog index (/blog/ and /es/blog/), built by tools/build.mjs. Never edit
+  the generated files. Its text is in src/pages/blog.en.md and blog.es.md; the cards come from the guides of src/blog/.
+-->
+<html lang="es">
+<head>
+  <!-- Template only (removed by the build): keeps this source file out of search results if /src/ is ever crawled. -->
+  <meta name="robots" content="noindex" data-template-only>
+{{include:head.html}}
+{{include:text-head.html}}
+  {{seo-head}}
+</head>
+<body>
+{{include:sprite.html}}
+
+{{include:header.html}}
+
+  <main id="main" data-menu-inert>
+{{include:band.html}}
+
+    <section class="blog-index" aria-label="Guías" data-i18n-aria-label="blog.guides">
+      <div class="container">
+        <ul class="guide-grid">
+          {{guide-cards}}
+        </ul>
+      </div>
+    </section>
+
+{{include:cta.html}}
+  </main>
+
+{{include:footer.html}}
+
+  <!-- Order matters: translations before i18n; i18n before the scripts that read its strings. No booking form here, so
+       none of its scripts. -->
+  <script src="assets/js/translations.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/whatsapp.js" defer></script>
+  <script src="assets/js/footer-year.js" defer></script>
+</body>
+</html>

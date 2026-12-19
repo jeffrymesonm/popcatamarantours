@@ -50,7 +50,7 @@ before(async () => {
 after(removeTempDirs);
 
 test('templates keep their noindex inside <head> (they are reachable under /src/)', () => {
-  for (const template of new Set(PAGES.map((page) => page.template))) {
+  for (const template of new Set(['src/guide.html', ...PAGES.map((page) => page.template)])) {
     const html = fs.readFileSync(path.join(ROOT, template), 'utf8');
     const noindex = html.indexOf('content="noindex" data-template-only');
     assert.ok(noindex > -1, `${template} has a template-only noindex`);

@@ -1,7 +1,7 @@
     <!-- ============ Title band: the page's photo under a dark shade, so the white top bar and title stay readable.
          Breadcrumbs, H1 and the first paragraph of the text. Shared partial src/partials/band.html. ============ -->
     <section class="page-hero page-hero--photo" id="top" aria-labelledby="page-title">
-      <img class="page-hero__photo" src="{{content:image}}" alt="" decoding="async" fetchpriority="high">
+      <img class="page-hero__photo" src="{{content:image}}" style="object-position: {{content:focus}}" alt="" decoding="async" fetchpriority="high">
       <div class="container page-hero__copy">
         <nav class="crumbs" aria-label="Ruta de navegación" data-i18n-aria-label="legal.crumbs">
           <ol class="crumbs__list">

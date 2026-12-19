@@ -4,6 +4,7 @@
  * "guide-<guide>"). Format: tools/lib/markdown.mjs. Markers: tools/lib/data-markers.mjs.
  *
  * Front matter of every file: title (for search results), description, h1, image (the photo of the title band).
+ * Optional: focus, the part of the photo to keep in view when it is cropped, as "<across>% <down>%" (50% 50% = center).
  * A guide adds slug (the last part of its address, in that language), date and updated (YYYY-MM-DD).
  * Every mistake is collected with the name of its file: a missing translation or value, an impossible date, a price
  * typed by hand, a link that is not {{page:…}}, https: or mailto:.
@@ -44,6 +45,7 @@ function problemsOf(source, meta, guide) {
     if (isDate(meta.date || '') && isDate(meta.updated || '') && meta.updated < meta.date) problems.push('updated is before date');
     if (meta.slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(meta.slug)) problems.push(`slug may only hold a-z, 0-9 and hyphens: ${meta.slug}`);
   }
+  if (meta.focus && !/^\d{1,3}% \d{1,3}%$/.test(meta.focus)) problems.push(`focus must be two percentages, such as 50% 20%: ${meta.focus}`);
   const typed = source.match(/US\$\s?[\d.,]*\d?/);
   if (typed) problems.push(`price typed by hand, "${typed[0].trim()}": use {{price:<boat>}} (or another marker) so it follows fleet.html`);
   for (const [, url] of source.matchAll(/\]\(([^()\s]+)\)/g)) {
