@@ -1,0 +1,285 @@
+/**
+ * pages.test.mjs — The pages written as text files (src/pages/, src/blog/) as the real build generates them: their
+ * addresses, what each kind of page shows, its JSON-LD, its booking form and its texts.
+ * Run with: node --test "tools/test/*.test.mjs"
+ */
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { build } from '../build.mjs';
+import { loadContent } from '../lib/content.mjs';
+import { plainText, renderMarkdown } from '../lib/markdown.mjs';
+import { ROOT, ORIGIN, BOAT_IDS, makeTempDir, copySources, editSource, removeTempDirs, graphOf, decodeHtml } from './helpers.mjs';
+
+/** Addresses fixed by the design: page id → [English, Spanish]. */
+const BOAT_URLS = {
+  'boat-fp43': ['/boats/fountaine-pajot-43/', '/es/barcos/fountaine-pajot-43/'],
+  'boat-ocean-king': ['/boats/ocean-king-iv/', '/es/barcos/ocean-king-iv/'],
+  'boat-libreterre': ['/boats/libreterre-52/', '/es/barcos/libreterre-52/'],
+  'boat-cat-jacuzzi': ['/boats/catamaran-with-jacuzzi/', '/es/barcos/catamaran-con-jacuzzi/'],
+  'boat-viking': ['/boats/viking-48/', '/es/barcos/viking-48/'],
+  'boat-yacht-jacuzzi': ['/boats/yacht-with-jacuzzi/', '/es/barcos/yate-con-jacuzzi/']
+};
+const LANGS = ['en', 'es'];
+const BOAT_PRICE = { fp43: 1100, 'ocean-king': 1000, libreterre: 1250, 'cat-jacuzzi': 1300, viking: 900, 'yacht-jacuzzi': 950 };
+let result;
+let outDir;
+let content;
+
+/**
+ * Reads the generated page of a URL path.
+ * @param {string} urlPath - E.g. "/es/blog/".
+ * @param {string} [dir=outDir] - Output folder.
+ * @returns {string} Its markup.
+ */
+function page(urlPath, dir = outDir) {
+  return fs.readFileSync(path.join(dir, urlPath.slice(1), 'index.html'), 'utf8');
+}
+
+/**
+ * Every [page id, language, URL path] of a group of pages.
+ * @param {Record<string, string[]>} urls - Page id → [English, Spanish].
+ * @returns {Array<[string, string, string]>} One entry per language version.
+ */
+function versions(urls) {
+  return Object.entries(urls).flatMap(([id, paths]) => paths.map((urlPath, index) => [id, LANGS[index], urlPath]));
+}
+
+/**
+ * Checks what every page written as a text file has: its file, canonical, alternates, language and only one <h1>.
+ * @param {Record<string, string[]>} urls - Page id → [English, Spanish].
+ * @returns {void}
+ */
+function assertPages(urls) {
+  for (const [id, lang, urlPath] of versions(urls)) {
+    assert.ok(result.files.includes(`${urlPath.slice(1)}index.html`), `${urlPath} built`);
+    const html = page(urlPath);
+    const { meta } = content.entries.get(`${id}:${lang}`);
+    assert.ok(html.includes(`<html lang="${lang}">`), `${urlPath}: lang`);
+    assert.ok(html.includes(`<link rel="canonical" href="${ORIGIN}${urlPath}">`), `${urlPath}: canonical`);
+    LANGS.forEach((other, index) => assert.ok(html.includes(`hreflang="${other}" href="${ORIGIN}${urls[id][index]}"`), `${urlPath}: hreflang ${other}`));
+    assert.ok(html.includes(`hreflang="x-default" href="${ORIGIN}${urls[id][0]}"`), `${urlPath}: x-default`);
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${urlPath}: one h1`);
+    assert.equal(decodeHtml(html.match(/<h1[^>]*>([^<]*)<\/h1>/)[1]), meta.h1, `${urlPath}: h1`);
+  }
+}
+
+/**
+ * The questions a page shows in its accordion.
+ * @param {string} html - Page markup.
+ * @returns {string[]} Questions.
+ */
+function shownQuestions(html) {
+  return [...html.matchAll(/<button class="faq__trigger"[\s\S]*?<span>([^<]*)<\/span>/g)].map((match) => decodeHtml(match[1]));
+}
+
+/**
+ * The price tables of a page, in page order.
+ * @param {string} html - Page markup.
+ * @returns {string[]} data-prices ids.
+ */
+function priceTables(html) {
+  return [...html.matchAll(/<table\b[^>]*\bdata-prices="([\w-]+)"/g)].map((match) => match[1]);
+}
+
+/**
+ * Own words of a text page, without its markers: lead, text, questions and answers.
+ * @param {{body: string, faq: Array<{q: string, a: string}>}} entry - Content entry.
+ * @returns {string[]} Lower-case words.
+ */
+function wordsOf(entry) {
+  const text = [renderMarkdown(entry.body), ...entry.faq.flatMap((item) => [`<p>${item.q}</p>`, renderMarkdown(item.a)])].join('\n');
+  return plainText(text).replace(/\{\{[^}]*\}\}/g, ' ').toLowerCase().match(/[\p{L}\p{N}']+/gu) || [];
+}
+
+before(async () => {
+  outDir = makeTempDir();
+  result = await build({ root: ROOT, outDir });
+  content = loadContent(ROOT);
+});
+
+after(removeTempDirs);
+
+test('the build has no errors and no warnings', () => {
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.warnings, []);
+});
+
+test('six boat pages per language at the URLs of the design', () => {
+  assertPages(BOAT_URLS);
+});
+
+test('a boat page: its photos, its price table, its own questions and a form that starts on it', () => {
+  for (const [pageId, lang, urlPath] of versions(BOAT_URLS)) {
+    const id = pageId.replace('boat-', '');
+    const html = page(urlPath);
+    const main = html.split('<section class="contact booking"')[0];
+    assert.ok(main.includes(`data-gallery="${id}"`), `${urlPath}: gallery`);
+    assert.deepEqual(priceTables(main), [`boat-${id}`], `${urlPath}: its price table is on show`);
+    assert.deepEqual([...priceTables(html)].sort(), [...BOAT_IDS.map((boat) => `boat-${boat}`), 'boats-transfer'].sort(), `${urlPath}: seven tables, none twice`);
+    assert.match(html, /<div hidden data-price-tables>/, `${urlPath}: the other tables are hidden`);
+    assert.ok(html.includes(`data-booking-form data-default-boat="${id}"`), `${urlPath}: the form starts on the boat`);
+    const faq = content.entries.get(`${pageId}:${lang}`).faq.map((item) => item.q);
+    assert.ok(faq.length >= 3, `${urlPath}: at least three questions`);
+    assert.deepEqual(shownQuestions(html), faq, `${urlPath}: questions on the page`);
+    assert.deepEqual(graphOf(html).find((node) => node['@type'] === 'FAQPage').mainEntity.map((item) => item.name), faq, `${urlPath}: FAQPage`);
+    assert.doesNotMatch(html, /<dialog\b/, `${urlPath}: the sheet is part of the page`);
+  }
+});
+
+test('boat pages link the other five boats by their name', () => {
+  for (const [pageId, lang, urlPath] of versions(BOAT_URLS)) {
+    const related = page(urlPath).split('class="related"')[1].split('</section>')[0];
+    for (const other of Object.keys(BOAT_URLS).filter((id) => id !== pageId)) {
+      const { h1 } = content.entries.get(`${other}:${lang}`).meta;
+      const folder = BOAT_URLS[other][LANGS.indexOf(lang)].split('/').at(-2);
+      assert.ok(related.includes(`href="../${folder}/"`), `${urlPath}: links ${other}`);
+      assert.ok(decodeHtml(related).includes(h1), `${urlPath}: names ${other}`);
+    }
+  }
+});
+
+test('Book links go to the form on the page; pages without one go to the form of the home page', () => {
+  for (const [, , urlPath] of versions(BOAT_URLS)) {
+    const html = page(urlPath);
+    assert.match(html, /<a class="btn btn--primary site-nav__cta" href="#booking"/, `${urlPath}: top bar`);
+    assert.doesNotMatch(html, /href="[^"#]+#booking"/, `${urlPath}: no link leaves for another form`);
+  }
+  assert.match(page('/privacy/'), /<a class="btn btn--primary site-nav__cta" href="\.\.\/#booking"/);
+  assert.match(page('/es/privacidad/'), /<a class="btn btn--primary site-nav__cta" href="\.\.\/#booking"/);
+  assert.match(page('/'), /<a class="btn btn--primary site-nav__cta" href="#booking"/);
+});
+
+test('JSON-LD of a boat page: agency, site, page, its trip with one offer, breadcrumbs of three levels, FAQ', () => {
+  for (const [pageId, lang, urlPath] of versions(BOAT_URLS)) {
+    const id = pageId.replace('boat-', '');
+    const url = `${ORIGIN}${urlPath}`;
+    const home = lang === 'en' ? `${ORIGIN}/` : `${ORIGIN}/es/`;
+    const html = page(urlPath);
+    const graph = graphOf(html);
+    assert.deepEqual(graph.map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', 'TouristTrip', 'BreadcrumbList', 'FAQPage'], urlPath);
+    const trip = graph.find((node) => node['@type'] === 'TouristTrip');
+    assert.equal(trip['@id'], `${url}#trip`, urlPath);
+    assert.equal(trip.offers.price, BOAT_PRICE[id], urlPath);
+    assert.equal(trip.offers.eligibleQuantity.maxValue, id === 'libreterre' ? 20 : 15, urlPath);
+    const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList').itemListElement;
+    assert.deepEqual(crumbs.map((item) => item.item), [home, `${home}#fleet`, url], urlPath);
+    assert.deepEqual(crumbs.slice(0, 2).map((item) => item.name), lang === 'en' ? ['Home', 'Boats'] : ['Inicio', 'Barcos'], urlPath);
+    const shown = [...html.split('class="crumbs__list"')[1].split('</ol>')[0].matchAll(/<li[^>]*>(?:<a[^>]*>)?([^<]*)/g)].map((match) => decodeHtml(match[1]));
+    assert.deepEqual(shown, crumbs.map((item) => item.name), `${urlPath}: the breadcrumbs on the page are the same`);
+  }
+});
+
+test('a price changed in fleet.html reaches the boat page, its texts and its JSON-LD', async () => {
+  const root = copySources();
+  editSource(root, 'src/partials/fleet.html', (text) => text.replace('<s>US$1,200</s> US$1,100', '<s>US$1,200</s> US$1,140'));
+  const dir = makeTempDir();
+  assert.deepEqual((await build({ root, outDir: dir })).errors, []);
+  for (const urlPath of BOAT_URLS['boat-fp43']) {
+    const html = page(urlPath, dir);
+    assert.ok(!html.split('<section class="contact booking"')[0].includes('US$1,100'), `${urlPath}: the old price is gone`);
+    assert.match(html.split('</h1>')[1].split('</section>')[0], /US\$1,140/, `${urlPath}: first paragraph`);
+    assert.ok(html.includes('US$76'), `${urlPath}: price per person`);
+    assert.equal(graphOf(html).find((node) => node['@type'] === 'TouristTrip').offers.price, 1140, urlPath);
+  }
+});
+
+test('og:image is the photo of the page, a 1200×630 JPG that exists', () => {
+  for (const file of result.files.filter((name) => name.endsWith('.html') && name !== '404.html')) {
+    const html = page(`/${file.replace(/index\.html$/, '')}`);
+    const image = html.match(/<meta property="og:image" content="([^"]*)"/)[1];
+    assert.ok(image.startsWith(`${ORIGIN}/assets/img/`), `${file}: ${image}`);
+    const bytes = fs.readFileSync(path.join(ROOT, image.slice(ORIGIN.length + 1)));
+    let at = 2;
+    while (!(bytes[at] === 0xff && bytes[at + 1] >= 0xc0 && bytes[at + 1] <= 0xc2)) at += 2 + bytes.readUInt16BE(at + 2);
+    assert.deepEqual([bytes.readUInt16BE(at + 7), bytes.readUInt16BE(at + 5)], [1200, 630], `${file}: ${image}`);
+  }
+  for (const [pageId, lang, urlPath] of versions(BOAT_URLS)) {
+    const photo = path.basename(content.entries.get(`${pageId}:${lang}`).meta.image, '.webp');
+    assert.ok(page(urlPath).includes(`content="${ORIGIN}/assets/img/og/${photo}.jpg"`), `${urlPath}: ${photo}`);
+  }
+});
+
+test('without scripts a boat page shows its first photo, prices and answers', () => {
+  for (const [, , urlPath] of versions(BOAT_URLS)) {
+    const html = page(urlPath);
+    const photos = [...html.matchAll(/<img data-photo="(\d+)"[^>]*>/g)];
+    assert.ok(photos.length > 1 && photos.every(([tag, number]) => /\shidden/.test(tag) === (number !== '1')), `${urlPath}: only the first photo`);
+    assert.ok(html.includes("'faq-ready': 'no-faq'"), `${urlPath}: safety net of the head`);
+    assert.ok(html.includes('data-ready'), `${urlPath}: safety net of the form`);
+    for (const script of ['translations', 'i18n', 'menu', 'reveal', 'fleet', 'faq', 'scroll-effects', 'prices', 'booking-core', 'whatsapp', 'booking', 'footer-year']) {
+      assert.ok(html.includes(`assets/js/${script}.js?v=`), `${urlPath}: ${script}.js`);
+    }
+    for (const script of ['preloader', 'words', 'hero-video']) assert.ok(!html.includes(`assets/js/${script}.js`), `${urlPath}: no ${script}.js`);
+  }
+});
+
+test('every photo of every page exists', () => {
+  for (const file of result.files.filter((name) => name.endsWith('.html') && name !== '404.html')) {
+    const html = fs.readFileSync(path.join(outDir, file), 'utf8');
+    for (const [, src] of html.matchAll(/<img\b[^>]*\ssrc="([^"]+)"/g)) {
+      const target = path.posix.join(path.posix.dirname(file), src);
+      assert.ok(target.startsWith('assets/img/'), `${file}: ${src} is local`);
+      assert.ok(fs.existsSync(path.join(ROOT, target)), `${file}: ${src} exists`);
+    }
+  }
+});
+
+test('a page whose photo does not exist stops the build and names its file', async () => {
+  const root = copySources();
+  editSource(root, 'src/pages/boat-viking.es.md', (text) => text.replace(/^image: .*$/m, 'image: assets/img/no-existe.webp'));
+  const failed = await build({ root, outDir: makeTempDir() });
+  assert.ok(failed.errors.some((error) => error.includes('src/pages/boat-viking.es.md') && error.includes('no-existe.webp')), failed.errors.join('\n'));
+  assert.deepEqual(failed.files, []);
+});
+
+test('a photo without its preview image falls back to the one of the site, with a warning', async () => {
+  const root = copySources();
+  fs.rmSync(path.join(root, 'assets/img/og/boat-viking.jpg'));
+  const dir = makeTempDir();
+  const built = await build({ root, outDir: dir });
+  assert.deepEqual(built.errors, []);
+  assert.ok(built.warnings.some((warning) => warning.includes('assets/img/og/boat-viking.jpg')), built.warnings.join('\n'));
+  assert.ok(page('/boats/viking-48/', dir).includes(`<meta property="og:image" content="${ORIGIN}/assets/img/og-image.jpg">`));
+});
+
+test('a page of the config without its text files stops the build', async () => {
+  const root = copySources();
+  for (const lang of LANGS) fs.rmSync(path.join(root, `src/pages/boat-viking.${lang}.md`));
+  const failed = await build({ root, outDir: makeTempDir() });
+  assert.ok(failed.errors.some((error) => error.includes('src/pages/boat-viking.en.md')), failed.errors.join('\n'));
+});
+
+test('a marker nobody knows stops the build and names its file', async () => {
+  const root = copySources();
+  editSource(root, 'src/pages/boat-viking.en.md', (text) => `${text}\n\nMore: {{prize:viking}} and {{page:boat-titanic}}.\n`);
+  const failed = await build({ root, outDir: makeTempDir() });
+  assert.ok(failed.errors.some((error) => error.includes('src/pages/boat-viking.en.md') && error.includes('prize:viking') && error.includes('page:boat-titanic')), failed.errors.join('\n'));
+});
+
+test('every page but the blog index has at least 300 words of its own, and no two share 12 in a row', () => {
+  for (const lang of LANGS) {
+    const seen = new Map();
+    for (const [key, entry] of content.entries) {
+      if (!key.endsWith(`:${lang}`)) continue;
+      const words = wordsOf(entry);
+      if (key !== `blog:${lang}`) assert.ok(words.length >= 300, `${entry.file}: ${words.length} words`);
+      for (let at = 0; at + 12 <= words.length; at += 1) {
+        const run = words.slice(at, at + 12).join(' ');
+        assert.ok(!seen.has(run) || seen.get(run) === entry.file, `${entry.file} and ${seen.get(run)} share: "${run}"`);
+        seen.set(run, entry.file);
+      }
+    }
+  }
+});
+
+test('the texts claim nothing the operator has not confirmed', () => {
+  const claims = [/life ?(?:jacket|vest)/i, /chaleco/i, /propina|\btips?\b/i, /gratuit/i, /dinghy|gomón|\blancha/i, /non-swimmer|can'?t swim|cannot swim|no (?:sabe|saben|nada|nadan)\b/i,
+    /fishing (?:gear|rods?|tackle)|cañas?\b|equipo de pesca/i, /\b(?:the )?cheapest|más (?:barat|económic)/i, /guarantee|garantiza/i,
+    /time to spare|in good time|con margen|con tiempo\b/i, /warm water|agua tibia/i, /dolphin|delfin|whale|ballena|turtle|tortuga/i];
+  for (const entry of content.entries.values()) {
+    const text = [entry.meta.title, entry.meta.description, entry.meta.h1, entry.body, ...entry.faq.flatMap((item) => [item.q, item.a])].join('\n');
+    for (const claim of claims) assert.doesNotMatch(text, claim, `${entry.file}: ${claim}`);
+  }
+});

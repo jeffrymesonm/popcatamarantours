@@ -3,15 +3,16 @@
  * <script> tag and llms.txt (a Markdown summary of the business for AI assistants).
  *
  * Page definitions (PageDef) come from tools/site.config.mjs:
- *   { id, template, versions: { <lang>: '<url path>' }, port?, tour?, legal?, textKey? }
+ *   { id, kind, template, versions: { <lang>: '<url path>' }, textKey?, boat?, form?, related?, updated? }
  * Every version of a page lists all the others (and x-default → the default-language version), so the
  * hreflang annotations are always reciprocal.
  */
 import { escapeAttr } from './translate.mjs';
 
 /**
- * @typedef {{id: string, template: string, versions: Record<string, string>, port?: string, tour?: string,
- *   legal?: boolean, textKey?: string}} PageDef
+ * @typedef {{id: string, kind: 'home'|'legal'|'boat', template: string, versions: Record<string, string>,
+ *   textKey?: string, boat?: string, form?: {boat?: string, origin?: string, port?: string}, related?: string[],
+ *   updated?: string}} PageDef
  */
 
 /**
@@ -69,7 +70,8 @@ export function seoHeadTags({ origin, page, lang, locales, defaultLang }) {
 
 /**
  * sitemap.xml with one <url> per page version, each listing all versions of its page and x-default.
- * No <lastmod>: the build cannot know when a page's content really changed.
+ * <lastmod> only on the pages that say when they were last updated (the guides): of the others the build cannot know
+ * when their content really changed.
  * @param {{origin: string, pages: PageDef[], defaultLang: string}} input
  * @returns {string} XML document.
  */
@@ -78,8 +80,9 @@ export function sitemapXml({ origin, pages, defaultLang }) {
     const links = alternates(origin, page, defaultLang)
       .map(({ hreflang, href }) => `    <xhtml:link rel="alternate" hreflang="${hreflang}" href="${escapeAttr(href)}"/>`)
       .join('\n');
+    const lastmod = page.updated ? `    <lastmod>${page.updated}</lastmod>\n` : '';
     return Object.values(page.versions).map((urlPath) =>
-      `  <url>\n    <loc>${escapeAttr(absoluteUrl(origin, urlPath))}</loc>\n${links}\n  </url>`);
+      `  <url>\n    <loc>${escapeAttr(absoluteUrl(origin, urlPath))}</loc>\n${lastmod}${links}\n  </url>`);
   });
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',

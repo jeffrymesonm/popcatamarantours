@@ -2,8 +2,9 @@
  * build.mjs — Static site generator for popcatamarantours.com (trimmed from the popcruiseexcursions build).
  *
  * Reads the Spanish templates in src/ (partials in src/partials/), the dictionaries listed in
- * tools/site.config.mjs and the price tables of src/partials/fleet.html (included by src/index.html), and writes:
- * - one static page per language version ("/" = English, /es/, the legal pages…), each with its title,
+ * tools/site.config.mjs, the price tables of src/partials/fleet.html (included by src/index.html) and the pages
+ * written as text files, one per language (src/pages/ and the guides of src/blog/, tools/lib/content.mjs), and writes:
+ * - one static page per language version ("/" = English, /es/, the boats, the legal pages…), each with its title,
  *   description, canonical, hreflang alternates, Open Graph tags and JSON-LD;
  * - sitemap.xml (with language alternates) and llms.txt (a summary for AI assistants);
  * - 404.html from src/404.html (GitHub Pages serves it for unknown URLs; not in the sitemap or llms.txt).
@@ -13,8 +14,8 @@
  * The pages carry no HTML comment but that banner: the template comments are notes for whoever edits src/.
  * After writing, the build deletes the pages it generated before but no longer does (a renamed or removed
  * page): only .html / .xml files whose line 2 is its banner, never anything else.
- * A missing translation, an unknown marker, an unpriced "from" label, a missing script or stylesheet, a
- * page without exactly one <h1> or a <meta charset> that does not end within the first 1024 bytes stops
+ * A missing translation, text file or photo, an unknown marker, a price typed by hand in a text file, an unpriced
+ * "from" label, a missing script or stylesheet, a page without exactly one <h1> or a <meta charset> that does not end within the first 1024 bytes stops
  * the build, and nothing is written or deleted.
  *
  * Usage: node tools/build.mjs          (writes into the repository root)
@@ -27,7 +28,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as config from './site.config.mjs';
 import { loadDictionaries } from './lib/dictionaries.mjs';
-import { translateHtml, extractBaseDictionary, decodeEntities } from './lib/translate.mjs';
+import { translateHtml, extractBaseDictionary, decodeEntities, escapeHtml } from './lib/translate.mjs';
 import {
   applyIncludes, fillPlaceholders, prefixAssetPaths, stripTemplateOnly, selectLangScripts, relativeUrl, rootPrefix,
   versionAssetUrls, stripComments
@@ -35,6 +36,10 @@ import {
 import { parsePriceTables, minPrice, maxPrice, formatUsd, fillPriceFrom, wasPriceErrors } from './lib/prices.mjs';
 import { seoHeadTags, sitemapXml, jsonLdScript, llmsTxt, absoluteUrl } from './lib/seo.mjs';
 import { buildGraph } from './lib/schema.mjs';
+import { loadContent } from './lib/content.mjs';
+import { markerResolver as dataMarkers } from './lib/data-markers.mjs';
+import { boatSheet, hiddenPriceTables } from './lib/fragments.mjs';
+import { renderTextPage, fillContent } from './lib/text-page.mjs';
 
 /** Template whose price tables (through its fleet include) are the single source of prices. */
 const MAIN_TEMPLATE = 'src/index.html';
@@ -44,6 +49,10 @@ const NOT_FOUND_TEMPLATE = 'src/404.html';
 const NOT_FOUND_FILE = '404.html';
 /** Folder of the {{include:…}} partials. */
 const PARTIALS_DIR = 'src/partials';
+/** Partial with the boats: cards, sheets and price tables. */
+const FLEET_PARTIAL = 'fleet.html';
+/** Preview images for links shared on social networks: one JPG of 1200×630 per photo a title band shows. */
+const PREVIEW_DIR = 'assets/img/og';
 /** Lengths above which search results cut the title / description (warnings, not errors). */
 const TITLE_MAX = 65;
 const DESCRIPTION_MAX = 165;
@@ -92,12 +101,38 @@ function homePath(lang) {
 }
 
 /**
- * Page definition by id.
- * @param {string} pageId - "home", "privacy", "booking-terms".
- * @returns {object|undefined} PageDef, or undefined when there is no such page.
+ * Whether a page is written as text files (tools/lib/content.mjs) instead of in its template.
+ * @param {object} page - PageDef.
+ * @returns {boolean} True for every kind but the home page and the legal pages.
  */
-function pageById(pageId) {
-  return config.PAGES.find((page) => page.id === pageId);
+function isTextPage(page) {
+  return page.kind !== 'home' && page.kind !== 'legal';
+}
+
+/**
+ * Link from a page to another one in the same language (its default-language version when it has none).
+ * @param {object} ctx - Build context.
+ * @param {string} pageId - Page id, e.g. "boat-fp43".
+ * @param {string} lang - Language.
+ * @param {string} urlPath - Path of the page that holds the link.
+ * @returns {{url: string, lang: string}|undefined} Relative URL and language of the target, or undefined for an unknown page.
+ */
+function linkTo(ctx, pageId, lang, urlPath) {
+  const target = ctx.pages.find((page) => page.id === pageId);
+  if (!target) return undefined;
+  const targetLang = target.versions[lang] ? lang : config.DEFAULT_LANG;
+  return { url: relativeUrl(urlPath, target.versions[targetLang]) || './', lang: targetLang };
+}
+
+/**
+ * Where the "Book" links of a page go: its own booking form, or the one of the home page.
+ * @param {object} page - PageDef.
+ * @param {string} lang - Language.
+ * @param {string} urlPath - Path of the page.
+ * @returns {string} "#booking" or "../#booking".
+ */
+function bookUrl(page, lang, urlPath) {
+  return page.form ? '#booking' : `${relativeUrl(urlPath, homePath(lang))}#booking`;
 }
 
 /**
@@ -165,35 +200,28 @@ function pageMeta(html) {
 }
 
 /**
- * Boat names as a translated page shows them on its fleet cards.
- * @param {string} html - Translated page markup.
- * @returns {Record<string, string>} Boat id → name (tags stripped, entities decoded).
- */
-function boatNamesOf(html) {
-  const names = {};
-  for (const match of html.matchAll(/<li\b[^>]*\sid="boat-([\w-]+)-card"[\s\S]*?<span class="boat-card__name">([\s\S]*?)<\/span>\s*<\/button>/g)) {
-    names[match[1]] = decodeEntities(match[2].replace(/<[^>]*>/g, '')).trim();
-  }
-  return names;
-}
-
-/**
- * The boats in one language, for the JSON-LD and llms.txt.
- * @param {Record<string, string>} names - Boat id → name in that language (boatNamesOf).
+ * The boats in one language, as their fleet cards and price tables describe them.
+ * @param {string} cards - The fleet partial in that language.
  * @param {Array<object>} tables - Parsed price tables.
  * @param {string[]} errors - Collects build errors.
- * @param {string} where - Page label.
- * @returns {Array<{id: string, name: string, image: string, price: number, capacity: number}>} BoatData list.
+ * @returns {Array<{id: string, name: string, type: string, image: string, price: number, capacity: number}>} BoatData
+ *   list in page order; type is "Catamaran" or "Yacht" in that language.
  */
-function boatsOf(names, tables, errors, where) {
+function boatsOf(cards, tables, errors) {
+  const where = `${PARTIALS_DIR}/${FLEET_PARTIAL}`;
+  const textIn = (html) => decodeEntities(html.replace(/<[^>]*>/g, '')).trim();
   return config.BOATS.map((boat) => {
+    const card = (cards.match(new RegExp(`<li\\b[^>]*\\sid="boat-${boat.id}-card"[\\s\\S]*?</li>`)) || [''])[0];
+    const name = (card.match(/<span class="boat-card__name">([\s\S]*?)<\/span>\s*<\/button>/) || [null, ''])[1];
+    const type = (card.match(/\sdata-i18n="boats\.type\.[a-z]+">([^<]*)</) || [null, ''])[1];
     const table = tables.find((candidate) => candidate.id === `boat-${boat.id}`);
     const flat = table ? table.rows.find((row) => row.charge === 'flat') : null;
     if (!flat || flat.cells[0] === null || flat.max === null) errors.push(`${where}: no complete price table for boat "${boat.id}"`);
-    if (!names[boat.id]) errors.push(`${where}: no fleet card for boat "${boat.id}"`);
+    if (!name || !type) errors.push(`${where}: no fleet card with name and type for boat "${boat.id}"`);
     return {
       id: boat.id,
-      name: names[boat.id] || boat.id,
+      name: textIn(name) || boat.id,
+      type: textIn(type),
       image: boat.image,
       price: flat ? flat.cells[0] : null,
       capacity: flat ? flat.max : null
@@ -218,36 +246,95 @@ function depositSentenceErrors(html) {
 }
 
 /**
- * Kind of page, for its JSON-LD.
+ * The steps from the home page to a page: its breadcrumbs, on the page and in the JSON-LD.
+ * @param {object} ctx - Build context.
  * @param {object} page - PageDef.
- * @returns {'home'|'legal'} "legal" for the privacy policy and the booking terms, else "home".
+ * @param {string} lang - Language.
+ * @param {Record<string, string>} data - Texts of the language.
+ * @param {string} where - Page label.
+ * @returns {Array<{name: string, path: string}>} Names and URL paths ([] on the home page).
  */
-function pageTypeOf(page) {
-  return page.legal ? 'legal' : 'home';
+function trailOf(ctx, page, lang, data, where) {
+  if (page.kind === 'home') return [];
+  const name = (key) => textOf(data, key, ctx.errors, where);
+  const here = page.versions[lang];
+  const steps = [{ name: name('legal.home'), path: homePath(lang) }];
+  if (page.kind === 'legal') return [...steps, { name: name(`${page.textKey}.h1`), path: here }];
+  const boat = ctx.boats[lang].find((item) => item.id === page.boat);
+  return [...steps, { name: name('footer.boats'), path: `${homePath(lang)}#fleet` }, { name: boat.name, path: here }];
 }
 
 /**
- * Breadcrumb names of a legal page (privacy policy, booking terms), for its JSON-LD.
- * @param {object} page - PageDef with legal and a textKey (its H1 is "<textKey>.h1").
- * @param {Record<string, string>} dict - Dictionary of the language.
- * @param {string[]} errors - Collects build errors.
- * @param {string} where - Page label.
- * @returns {{homeName: string, pageName: string}|undefined} LegalPageData, or undefined for other pages.
+ * Breadcrumbs as list items.
+ * @param {Array<{name: string, path: string}>} trail - From trailOf.
+ * @param {string} urlPath - Path of the page.
+ * @returns {string} One <li> per step; the last one is this page.
  */
-function legalPageOf(page, dict, errors, where) {
-  if (!page.legal) return undefined;
-  return {
-    homeName: textOf(dict, 'legal.home', errors, where),
-    pageName: textOf(dict, `${page.textKey}.h1`, errors, where)
-  };
+function crumbsHtml(trail, urlPath) {
+  return trail.map(({ name, path: target }, index) => {
+    if (index === trail.length - 1) return `<li aria-current="page">${escapeHtml(name)}</li>`;
+    const [targetPath, fragment] = target.split('#');
+    return `<li><a href="${relativeUrl(urlPath, targetPath)}${fragment ? `#${fragment}` : ''}">${escapeHtml(name)}</a></li>`;
+  }).join('\n            ');
+}
+
+/**
+ * Links to the pages a page recommends at its end, named by their H1.
+ * @param {object} ctx - Build context.
+ * @param {object} page - PageDef with related page ids.
+ * @param {string} lang - Language.
+ * @param {string} urlPath - Path of the page.
+ * @returns {string|undefined} One <li> per page; undefined (an unknown marker) when an id has no text file.
+ */
+function relatedHtml(ctx, page, lang, urlPath) {
+  const items = (page.related || []).map((id) => {
+    const link = linkTo(ctx, id, lang, urlPath);
+    const entry = ctx.content.entries.get(`${id}:${lang}`);
+    if (!link || !entry) return undefined;
+    return `<li class="related__item"><a class="related__link" href="${link.url}"><span>${escapeHtml(entry.meta.h1)}</span><svg aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right"></use></svg></a></li>`;
+  });
+  return items.includes(undefined) ? undefined : items.join('\n          ');
+}
+
+/**
+ * Preview image of a page for links shared on social networks: the JPG of its photo, or the site's.
+ * @param {object} ctx - Build context.
+ * @param {{meta: {image: string}, file: string}} entry - The page's text file.
+ * @returns {string} Site-relative path.
+ */
+function previewImage(ctx, entry) {
+  const preview = `${PREVIEW_DIR}/${path.posix.basename(entry.meta.image, path.posix.extname(entry.meta.image))}.jpg`;
+  if (ctx.exists(preview)) return preview;
+  ctx.warnings.push(`${entry.file}: no preview image ${preview} (a 1200×630 JPG of its photo): shared links show the site's`);
+  return config.SITE.image;
+}
+
+/**
+ * What the text files lack: the two languages of every page written as text, a page for every file, and the photos.
+ * @param {object} ctx - Build context.
+ * @returns {string[]} Problems, each with its file.
+ */
+function contentErrors(ctx) {
+  const errors = [...ctx.content.errors];
+  const textPages = ctx.pages.filter(isTextPage);
+  for (const page of textPages.filter((item) => item.kind !== 'guide')) {
+    for (const lang of Object.keys(page.versions)) {
+      if (!ctx.content.entries.has(`${page.id}:${lang}`)) errors.push(`src/pages/${page.id}.${lang}.md: missing or wrong, "${page.id}" needs it`);
+    }
+  }
+  for (const [key, { meta, file }] of ctx.content.entries) {
+    if (!textPages.some((page) => page.id === key.split(':')[0])) errors.push(`${file}: no such page in tools/site.config.mjs (PAGES)`);
+    if (meta.image && !ctx.exists(meta.image)) errors.push(`${file}: photo not found: ${meta.image}`);
+  }
+  return errors;
 }
 
 /**
  * Value of a template marker for one page version.
- * @param {{page: object, lang: string, urlPath: string, seoHead: string, readPartial: Function}} context
+ * @param {{ctx: object, page: object, lang: string, urlPath: string, seoHead: string, trail: object[]}} context
  * @returns {(name: string, arg: string|null) => string|undefined} Resolver for fillPlaceholders.
  */
-function markerResolver({ page, lang, urlPath, seoHead, readPartial }) {
+function markerResolver({ ctx, page, lang, urlPath, seoHead, trail }) {
   return (name, arg) => {
     // {{home}}: the home page of this language, '' on that page itself, so {{home}}#fleet becomes #fleet there: a
     // fragment-only link scrolls (and menu.js closes the menu) instead of reloading a URL that carries ?lang or ?boat.
@@ -262,7 +349,10 @@ function markerResolver({ page, lang, urlPath, seoHead, readPartial }) {
     if (name === 'booking-defaults' && arg === null) {
       return Object.entries(page.form || {}).map(([field, value]) => ` data-default-${field}="${value}"`).join('');
     }
-    if (name === 'root-redirect' && arg === null) return urlPath === '/' ? readPartial('root-redirect.html') : '';
+    if (name === 'book-url' && arg === null) return bookUrl(page, lang, urlPath);
+    if (name === 'crumbs' && arg === null) return crumbsHtml(trail, urlPath);
+    if (name === 'related' && arg === null) return relatedHtml(ctx, page, lang, urlPath);
+    if (name === 'root-redirect' && arg === null) return urlPath === '/' ? ctx.readPartial('root-redirect.html') : '';
     if (name === 'lang-url' && arg) {
       // This page in that language; without that version, that language's home page.
       const target = page.versions[arg] || homePage().versions[arg];
@@ -275,10 +365,8 @@ function markerResolver({ page, lang, urlPath, seoHead, readPartial }) {
     // {{page-url:<page id>}} / {{page-lang:<page id>}}: link to another page in this language (its
     // default-language version when it has none in this language).
     if ((name === 'page-url' || name === 'page-lang') && arg) {
-      const target = pageById(arg);
-      if (!target) return undefined;
-      const targetLang = target.versions[lang] ? lang : config.DEFAULT_LANG;
-      return name === 'page-lang' ? targetLang : relativeUrl(urlPath, target.versions[targetLang]) || './';
+      const link = linkTo(ctx, arg, lang, urlPath);
+      return link && (name === 'page-lang' ? link.lang : link.url);
     }
     return undefined;
   };
@@ -393,14 +481,29 @@ function validatePage(html, where, errors, warnings) {
 }
 
 /**
- * Renders one language version of a page.
- * @param {object} input - { page, lang, urlPath, template, data, tables, site, readPartial, versionOf,
- *   dictionaries, errors, warnings, where } (versionOf: ?v= version of a local script or stylesheet).
- * @returns {{html: string, boats: Array<object>}} Final page markup, and its boats (home pages) for llms.txt.
+ * Places the pieces of the fleet a template asks for, before it is translated: {{boat-sheet}} (the sheet of the
+ * page's boat) and {{price-tables}} (hidden copies of the tables the page does not show, for its booking form).
+ * @param {string} template - Template, after includes.
+ * @param {object} page - PageDef.
+ * @param {string} fleet - The fleet partial.
+ * @returns {string} Template with those pieces.
  */
-function renderVersion({
-  page, lang, urlPath, template, data, tables, site, readPartial, versionOf, dictionaries, errors, warnings, where
-}) {
+function placeFleet(template, page, fleet) {
+  return template
+    .replace('{{boat-sheet}}', () => boatSheet(fleet, page.boat))
+    .replace('{{price-tables}}', () => hiddenPriceTables(fleet, page.boat ? [page.boat] : []));
+}
+
+/**
+ * Renders one language version of a page.
+ * @param {object} ctx - Build context: { site, pages, content, tables, boats, dictionaries, readPartial, versionOf,
+ *   exists, errors, warnings }.
+ * @param {{page: object, lang: string, urlPath: string, template: string, data: Record<string, string>, where: string}} version
+ *   data = the texts of the language.
+ * @returns {{html: string, faq: Array<{q: string, a: string}>}} Final page markup and its questions.
+ */
+function renderVersion(ctx, { page, lang, urlPath, template, data, where }) {
+  const { site, tables, dictionaries, errors, warnings } = ctx;
   if (lang !== 'es' && !dictionaries[lang]) errors.push(`${where}: no dictionary for "${lang}"`);
   const translated = translateHtml(template, lang === 'es' ? null : dictionaries[lang] || {});
   if (translated.missing.length) errors.push(`${where}: missing translations: ${translated.missing.join(', ')}`);
@@ -409,39 +512,52 @@ function renderVersion({
   }
   let html = translated.html.replace(/<html lang="[a-z-]+"/i, `<html lang="${lang}"`);
 
-  const pageType = pageTypeOf(page);
-  const boats = pageType === 'home' ? boatsOf(boatNamesOf(html), tables, errors, where) : [];
+  let faq;
+  if (isTextPage(page)) {
+    const entry = ctx.content.entries.get(`${page.id}:${lang}`);
+    const pageUrl = (id) => (id === 'booking' ? bookUrl(page, lang, urlPath) : linkTo(ctx, id, lang, urlPath)?.url);
+    const text = renderTextPage(entry, dataMarkers({ tables, boats: ctx.boats[lang], pageUrl, lang }));
+    if (text.unknown.length) errors.push(`${entry.file}: unknown markers: ${text.unknown.join(', ')}`);
+    html = fillContent(html, { ...text.fields, image: entry.meta.image, 'og-image': previewImage(ctx, entry) });
+    faq = text.faq;
+  } else {
+    faq = faqOf(template, data, errors, where);
+  }
+
   const { title, description } = pageMeta(html);
+  const trail = trailOf(ctx, page, lang, data, where);
   const graph = buildGraph({
     origin: site.origin,
     site,
     lang,
     url: absoluteUrl(site.origin, urlPath),
     homeUrl: absoluteUrl(site.origin, homePath(lang)),
-    pageType,
+    kind: page.kind,
     title,
     description,
     audience: config.AUDIENCE[lang] || config.AUDIENCE[config.DEFAULT_LANG],
     // The trip is described by the page summary (meta description), not by interface copy ("tap one…").
-    fleet: pageType === 'home' ? { name: textOf(data, 'fleet.title', errors, where), description } : null,
-    boats,
-    faq: faqOf(template, data, errors, where),
-    legalPage: legalPageOf(page, data, errors, where)
+    fleet: page.kind === 'home' ? { name: textOf(data, 'fleet.title', errors, where), description } : undefined,
+    boats: ctx.boats[lang],
+    boat: ctx.boats[lang].find((boat) => boat.id === page.boat),
+    faq,
+    trail: trail.map(({ name, path: target }) => ({ name, url: absoluteUrl(site.origin, target) }))
   });
   const seoHead = `${seoHeadTags({ origin: site.origin, page, lang, locales: config.LOCALES, defaultLang: config.DEFAULT_LANG })}\n  ${jsonLdScript(graph)}`;
 
-  const filled = fillPlaceholders(html, markerResolver({ page, lang, urlPath, seoHead, readPartial }));
+  const filled = fillPlaceholders(html, markerResolver({ ctx, page, lang, urlPath, seoHead, trail }));
   if (filled.unknown.length) errors.push(`${where}: unknown markers: ${filled.unknown.join(', ')}`);
-  const versioned = versionAssetUrls(selectLangScripts(stripTemplateOnly(filled.html), lang), versionOf);
+  const versioned = versionAssetUrls(selectLangScripts(stripTemplateOnly(filled.html), lang), ctx.versionOf);
   if (versioned.missing.length) errors.push(`${where}: scripts or stylesheets not found: ${versioned.missing.join(', ')}`);
   html = prefixAssetPaths(versioned.html, rootPrefix(urlPath));
 
   const priced = fillPriceFrom(html, tables);
   if (priced.unknown.length) errors.push(`${where}: "from" labels without a price table: ${priced.unknown.join(', ')}`);
   // The template comments are notes for whoever edits src/; the banner is added after they are stripped.
-  html = addBanner(stripComments(priced.html), `${page.template} (${lang})`, 'src/ or the dictionaries');
+  const source = isTextPage(page) ? ctx.content.entries.get(`${page.id}:${lang}`).file : page.template;
+  html = addBanner(stripComments(priced.html), `${source} (${lang})`, 'src/ or the dictionaries');
   validatePage(html, where, errors, warnings);
-  return { html, boats };
+  return { html, faq };
 }
 
 /**
@@ -497,33 +613,34 @@ function transferLines(tables) {
 
 /**
  * llms.txt from the English pages.
- * @param {object} input - { site, dictEn, tables, templates, rendered, errors }
+ * @param {object} ctx - Build context.
+ * @param {Map<string, {html: string, faq: object[], title: string}>} rendered - Pages by "<page id>:<lang>".
  * @returns {string} Markdown document.
  */
-function buildLlms({ site, dictEn, tables, templates, rendered, errors }) {
+function buildLlms(ctx, rendered) {
+  const { site, tables, errors } = ctx;
   const where = 'llms.txt';
-  const home = rendered.get(`home:${config.DEFAULT_LANG}`);
-  const homeUrl = absoluteUrl(site.origin, homePath(config.DEFAULT_LANG));
-  const boats = (home ? home.boats : []).map((boat) => ({
+  const main = config.DEFAULT_LANG;
+  const dictEn = ctx.dictionaries[main] || {};
+  const titleOf = (page, lang) => (rendered.get(`${page.id}:${lang}`) || { title: page.id }).title;
+  const homeUrl = absoluteUrl(site.origin, homePath(main));
+  const boats = ctx.boats[main].map((boat) => ({
     name: boat.name,
     url: `${homeUrl}#boat-${boat.id}-card`,
     description: textOf(dictEn, `boats.${boat.id}.desc`, errors, where),
     priceLines: boatPriceLines(tables.find((table) => table.id === `boat-${boat.id}`))
   }));
-  const policies = config.PAGES.filter((page) => page.legal && page.versions[config.DEFAULT_LANG])
-    .map((page) => ({
-      title: (rendered.get(`${page.id}:${config.DEFAULT_LANG}`) || { title: page.id }).title,
-      url: absoluteUrl(site.origin, page.versions[config.DEFAULT_LANG])
-    }));
-  const languages = config.PAGES.flatMap((page) => Object.entries(page.versions)
-    .filter(([lang]) => lang !== config.DEFAULT_LANG)
+  const policies = ctx.pages.filter((page) => page.kind === 'legal' && page.versions[main])
+    .map((page) => ({ title: titleOf(page, main), url: absoluteUrl(site.origin, page.versions[main]) }));
+  const languages = ctx.pages.flatMap((page) => Object.entries(page.versions)
+    .filter(([lang]) => lang !== main)
     .map(([lang, urlPath]) => ({
-      title: `${config.LANGUAGE_NAMES[lang]}: ${(rendered.get(`${page.id}:${lang}`) || { title: page.id }).title}`,
+      title: `${config.LANGUAGE_NAMES[lang]}: ${titleOf(page, lang)}`,
       url: absoluteUrl(site.origin, urlPath)
     })));
   const faq = [];
-  for (const page of config.PAGES.filter((item) => item.versions[config.DEFAULT_LANG])) {
-    for (const entry of faqOf(templates.get(page.id) || '', dictEn, errors, where)) {
+  for (const page of ctx.pages) {
+    for (const entry of rendered.get(`${page.id}:${main}`)?.faq || []) {
       if (!faq.some((known) => known.q === entry.q)) faq.push(entry);
     }
   }
@@ -559,9 +676,11 @@ export async function build({ root, outDir = root }) {
 
   let dictionaries;
   let mainTemplate;
+  let fleet;
   try {
     dictionaries = loadDictionaries(config.DICTIONARY_FILES.map((file) => path.join(root, file)));
     mainTemplate = applyIncludes(readSource(MAIN_TEMPLATE), readPartial);
+    fleet = readPartial(FLEET_PARTIAL);
   } catch (error) {
     return { files: [], removed: [], warnings, errors: [error.message] };
   }
@@ -570,32 +689,51 @@ export async function build({ root, outDir = root }) {
   errors.push(...wasPriceErrors(tables).map((entry) => `regular price not above the price charged: ${entry}`));
   // Each sheet's deposit sentence (a translation key per amount) must name its table's deposit.
   errors.push(...depositSentenceErrors(mainTemplate));
-  const mainBase = extractBaseDictionary(mainTemplate).dict;
-  const site = { ...config.SITE, priceRange: priceRange(tables), languages: Object.keys(homePage().versions) };
-  const rendered = new Map();
-  const templates = new Map();
+  const content = loadContent(root);
+  const languages = Object.keys(homePage().versions);
+  const ctx = {
+    site: { ...config.SITE, priceRange: priceRange(tables), languages },
+    pages: [...config.PAGES, ...content.guides],
+    content,
+    tables,
+    dictionaries,
+    boats: Object.fromEntries(languages.map((lang) =>
+      [lang, boatsOf(translateHtml(fleet, lang === 'es' ? null : dictionaries[lang] || {}).html, tables, errors)])),
+    readPartial,
+    versionOf,
+    exists: (file) => fs.existsSync(path.join(root, file)),
+    errors,
+    warnings
+  };
+  errors.push(...contentErrors(ctx));
 
-  for (const page of config.PAGES) {
-    let template;
+  const templates = new Map();
+  // Spanish texts of every template: a page may name something whose text lives in another one (its breadcrumbs).
+  const spanish = {};
+  for (const page of ctx.pages) {
     try {
-      template = page.template === MAIN_TEMPLATE ? mainTemplate : applyIncludes(readSource(page.template), readPartial);
+      const source = page.template === MAIN_TEMPLATE ? mainTemplate : applyIncludes(readSource(page.template), readPartial);
+      const template = placeFleet(source, page, fleet);
+      const base = extractBaseDictionary(template);
+      if (base.conflicts.length) {
+        errors.push(`${page.template}: same key with different Spanish texts: ${base.conflicts.join(', ')}`);
+      }
+      Object.assign(spanish, base.dict);
+      templates.set(page.id, template);
     } catch (error) {
       errors.push(`${page.template}: ${error.message}`);
-      continue;
     }
-    templates.set(page.id, template);
-    const base = extractBaseDictionary(template);
-    if (base.conflicts.length) {
-      errors.push(`${page.template}: same key with different Spanish texts: ${base.conflicts.join(', ')}`);
-    }
+  }
+
+  const rendered = new Map();
+  for (const page of ctx.pages.filter((item) => templates.has(item.id))) {
     for (const [lang, urlPath] of Object.entries(page.versions)) {
+      if (isTextPage(page) && !content.entries.has(`${page.id}:${lang}`)) continue;
       const where = `${outputFile(urlPath)} (${lang})`;
-      const data = lang === 'es' ? { ...mainBase, ...base.dict } : dictionaries[lang] || {};
+      const data = lang === 'es' ? spanish : dictionaries[lang] || {};
       try {
-        const { html, boats } = renderVersion({
-          page, lang, urlPath, template, data, tables, site, readPartial, versionOf, dictionaries, errors, warnings, where
-        });
-        rendered.set(`${page.id}:${lang}`, { html, boats, title: pageMeta(html).title });
+        const { html, faq } = renderVersion(ctx, { page, lang, urlPath, template: templates.get(page.id), data, where });
+        rendered.set(`${page.id}:${lang}`, { html, faq, title: pageMeta(html).title });
         outputs.set(outputFile(urlPath), html);
       } catch (error) {
         errors.push(`${where}: ${error.message}`);
@@ -609,12 +747,10 @@ export async function build({ root, outDir = root }) {
     errors.push(`${NOT_FOUND_TEMPLATE}: ${error.message}`);
   }
 
-  const sitemap = sitemapXml({ origin: site.origin, pages: config.PAGES, defaultLang: config.DEFAULT_LANG });
+  const sitemap = sitemapXml({ origin: ctx.site.origin, pages: ctx.pages, defaultLang: config.DEFAULT_LANG });
   outputs.set('sitemap.xml', addBanner(sitemap, 'tools/site.config.mjs (PAGES)', 'its PAGES'));
   // llms.txt carries no banner: llmstxt.org wants its H1 first, and assistants read it verbatim.
-  outputs.set('llms.txt', buildLlms({
-    site, dictEn: dictionaries[config.DEFAULT_LANG] || {}, tables, templates, rendered, errors
-  }));
+  outputs.set('llms.txt', buildLlms(ctx, rendered));
 
   if (errors.length) return { files: [], removed: [], warnings, errors };
   for (const [file, contents] of outputs) {

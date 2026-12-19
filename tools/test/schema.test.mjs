@@ -49,7 +49,7 @@ function nodes(graph, type) {
 function homeGraph(lang = 'en') {
   const url = lang === 'en' ? `${ORIGIN}/` : `${ORIGIN}/es/`;
   return buildGraph({
-    origin: ORIGIN, site: SITE, lang, url, homeUrl: url, pageType: 'home', title: 'Title', description: 'Description',
+    origin: ORIGIN, site: SITE, lang, url, homeUrl: url, kind: 'home', title: 'Title', description: 'Description',
     audience: 'Tourists', fleet: FLEET, boats: BOATS, faq: FAQ
   });
 }
@@ -87,7 +87,7 @@ test('home graph: the page, the site and the FAQ', () => {
 
 test('no FAQPage when the page has no questions', () => {
   const graph = buildGraph({
-    origin: ORIGIN, site: SITE, lang: 'en', url: `${ORIGIN}/`, homeUrl: `${ORIGIN}/`, pageType: 'home', title: 'T',
+    origin: ORIGIN, site: SITE, lang: 'en', url: `${ORIGIN}/`, homeUrl: `${ORIGIN}/`, kind: 'home', title: 'T',
     description: 'D', audience: 'Tourists', fleet: FLEET, boats: BOATS, faq: []
   });
   assert.equal(nodes(graph, 'FAQPage').length, 0);
@@ -96,13 +96,38 @@ test('no FAQPage when the page has no questions', () => {
 test('legal graph: the business, the site, the page and its breadcrumbs only', () => {
   const url = `${ORIGIN}/privacy/`;
   const graph = buildGraph({
-    origin: ORIGIN, site: SITE, lang: 'en', url, homeUrl: `${ORIGIN}/`, pageType: 'legal', title: 'Privacy',
-    description: 'D', audience: 'Tourists', fleet: FLEET, boats: BOATS, faq: [],
-    legalPage: { homeName: 'Home', pageName: 'Privacy policy' }
+    origin: ORIGIN, site: SITE, lang: 'en', url, homeUrl: `${ORIGIN}/`, kind: 'legal', title: 'Privacy',
+    description: 'D', audience: 'Tourists', faq: [], trail: [{ name: 'Home', url: `${ORIGIN}/` }, { name: 'Privacy policy', url }]
   });
   assert.deepEqual(graph['@graph'].map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', 'BreadcrumbList']);
   const [crumbs] = nodes(graph, 'BreadcrumbList');
   assert.deepEqual(crumbs.itemListElement.map((item) => item.name), ['Home', 'Privacy policy']);
+});
+
+test('boat graph: one trip on the page itself, with the offer of that boat and three levels of breadcrumbs', () => {
+  const url = `${ORIGIN}/boats/libreterre-52/`;
+  const graph = buildGraph({
+    origin: ORIGIN, site: SITE, lang: 'en', url, homeUrl: `${ORIGIN}/`, kind: 'boat', title: 'Libreterre', description: 'D',
+    audience: 'Tourists', boat: BOATS[1], faq: FAQ,
+    trail: [{ name: 'Home', url: `${ORIGIN}/` }, { name: 'Boats', url: `${ORIGIN}/#fleet` }, { name: BOATS[1].name, url }]
+  });
+  assert.deepEqual(graph['@graph'].map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', 'TouristTrip', 'BreadcrumbList', 'FAQPage']);
+  const [trip] = nodes(graph, 'TouristTrip');
+  assert.equal(trip['@id'], `${url}#trip`);
+  assert.equal(trip.name, "Libreterre · Privilege 52'");
+  assert.equal(trip.description, 'D');
+  assert.deepEqual(trip.image, [`${ORIGIN}/assets/img/boat-libreterre.webp`]);
+  assert.deepEqual(trip.offers, {
+    '@type': 'Offer', name: "Libreterre · Privilege 52'", price: 1250, priceCurrency: 'USD', url,
+    eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: 20, unitText: 'people' }
+  });
+  const [page] = nodes(graph, 'WebPage');
+  assert.deepEqual(page.about, { '@id': `${url}#trip` });
+  assert.deepEqual(page.mainEntity, { '@id': `${url}#trip` });
+  assert.deepEqual(page.breadcrumb, { '@id': `${url}#breadcrumb` });
+  const [crumbs] = nodes(graph, 'BreadcrumbList');
+  assert.deepEqual(crumbs.itemListElement.map((item) => [item.position, item.name, item.item]),
+    [[1, 'Home', `${ORIGIN}/`], [2, 'Boats', `${ORIGIN}/#fleet`], [3, "Libreterre · Privilege 52'", url]]);
 });
 
 test('never ratings or reviews', () => {

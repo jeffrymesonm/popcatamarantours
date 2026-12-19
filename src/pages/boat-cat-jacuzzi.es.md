@@ -1,0 +1,34 @@
+---
+title: Catamarán con jacuzzi en Sosúa: alquiler privado
+description: Un catamarán privado y espacioso con jacuzzi en la proa, tobogán y terraza. 4 horas desde la playa de Sosúa con comida, bebidas y equipo de snorkel.
+h1: Catamarán con jacuzzi
+image: assets/img/boat-cat-jacuzzi-6.webp
+---
+
+El jacuzzi va delante, donde está la vista: el catamarán completo cuesta {{price:cat-jacuzzi}} por 4 horas, con hasta {{capacity:cat-jacuzzi}} invitados, y sale de la playa de Sosúa.
+
+## Pensado para celebrar
+
+Hay barcos para llegar a un sitio y barcos para quedarse en ellos. Este es de los segundos. Tiene un jacuzzi mirando a la proa, un tobogán que te deja en el mar y una terraza en el piso de arriba, con espacio libre en medio para una mesa o una ceremonia. Mira las fotos de arriba y verás las dos cosas, invitados compartiendo la comida y una boda íntima, además de un grupo que vino de blanco de pies a cabeza.
+
+## Cómo puede ir el día
+
+Suben todos, cada quien busca su rincón y la terraza de arriba es el sitio evidente para empezar. Cuando el barco se detiene para el baño, les toca al tobogán y al equipo de snorkel. Luego viene la comida, después el jacuzzi con algo de beber y, al final, la vuelta tranquila junto a la costa. Son cuatro horas y el orden lo pones tú: dile a la tripulación qué les apetece.
+
+## Lo que incluye y lo que puedes sumar
+
+Con el barco vienen la tripulación, la comida y las bebidas, el equipo de snorkel y un baño. Trae lo que haga tuyo el día: el pastel de bodas, las camisetas iguales, esa botella que tenías guardada. Si hay que dejar algo montado antes de que lleguen los invitados, avísanos al reservar.
+
+## Preguntas frecuentes
+
+### ¿Podemos casarnos a bordo?
+
+Sí, una boda íntima encaja muy bien: el espacio junto al jacuzzi, en la proa, ya se ha usado para una. Nosotros ponemos el barco, la tripulación, la comida y la bebida. Quien los case, las flores y los papeles corren por su cuenta, así que escríbenos pronto y vemos juntos los detalles.
+
+### ¿En qué se diferencia del Libreterre?
+
+Los dos tienen jacuzzi y tobogán. Este cubre a {{capacity:cat-jacuzzi}} personas y lleva el jacuzzi en la misma proa. El [Libreterre]({{page:boat-libreterre}}) cubre a {{capacity:libreterre}}, suma cuatro camarotes y es el barco en el que ayudamos con decoración, fotos y video.
+
+### ¿Cuánto es el depósito?
+
+{{deposit:cat-jacuzzi}}, por PayPal, Zelle o Cash App. Se paga cuando ya te confirmamos la fecha, nunca antes, y el saldo se entrega en persona ese mismo día.

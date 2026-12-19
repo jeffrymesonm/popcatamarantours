@@ -53,6 +53,15 @@ test('sitemapXml has one url per version with alternates', () => {
   assert.ok(block.includes('hreflang="x-default" href="https://popcatamarantours.com/amber-cove-excursions/"'), block);
 });
 
+test('sitemapXml dates the pages that say when they were last updated, and only those', () => {
+  const guide = { id: 'guide-price', template: 'src/guide.html', updated: '2026-12-19', versions: { en: '/blog/price/', es: '/es/blog/precio/' } };
+  const blocks = sitemapXml({ origin: ORIGIN, pages: [HOME, guide], defaultLang: 'en' }).match(/<url>[\s\S]*?<\/url>/g);
+  for (const block of blocks) {
+    assert.equal(block.includes('<lastmod>2026-12-19</lastmod>'), block.includes('/blog/'), block);
+  }
+  assert.match(blocks.find((block) => block.includes('/blog/')), /<\/loc>\n    <lastmod>/, 'right after <loc>, as the format asks');
+});
+
 test('jsonLdScript escapes "<"', () => {
   const script = jsonLdScript({ text: '</script><b>' });
   assert.ok(script.startsWith('<script type="application/ld+json">'), script);

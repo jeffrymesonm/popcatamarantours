@@ -1,0 +1,71 @@
+<!doctype html>
+<!--
+  Source: src/boat.html is the template of the six boat pages (/boats/… and /es/barcos/…), built by tools/build.mjs.
+  Never edit the generated files. Each page's text is in src/pages/boat-<id>.en.md and .es.md; its photos, specs, price
+  table and what it includes are the boat's sheet in src/partials/fleet.html, placed by the boat-sheet marker.
+-->
+<html lang="es">
+<head>
+  <!-- Template only (removed by the build): keeps this source file out of search results if /src/ is ever crawled. -->
+  <meta name="robots" content="noindex" data-template-only>
+{{include:head.html}}
+{{include:text-head.html}}
+  {{seo-head}}
+</head>
+<body>
+{{include:sprite.html}}
+
+{{include:header.html}}
+
+  <main id="main" data-menu-inert>
+{{include:band.html}}
+
+    <!-- ============ The boat's sheet, inline (fleet.js drives the gallery and "Book this boat") ============ -->
+    <section class="boat-detail" aria-label="Fotos, precio y lo que incluye" data-i18n-aria-label="boat.sheet">
+      <div class="container">
+        {{boat-sheet}}
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="prose">
+        {{content:body}}
+      </div>
+    </section>
+
+    <!-- ============ Questions about this boat (faq.js; the same ones go into the JSON-LD FAQPage) ============ -->
+    <section class="faq-section" id="faq" aria-labelledby="faq-title">
+      <header class="section-head container">
+        <h2 class="section-head__title" id="faq-title" data-i18n="boat.faq">Preguntas sobre este barco</h2>
+      </header>
+      <div class="container">
+        <div class="faq">
+          {{content:faq}}
+        </div>
+      </div>
+    </section>
+
+{{include:booking.html}}
+
+{{include:related.html}}
+
+    {{price-tables}}
+  </main>
+
+{{include:footer.html}}
+
+  <!-- Order matters: translations before i18n; i18n before the scripts that read its strings. -->
+  <script src="assets/js/translations.js" defer></script>
+  <script src="assets/js/i18n.js" defer></script>
+  <script src="assets/js/menu.js" defer></script>
+  <script src="assets/js/reveal.js" defer></script>
+  <script src="assets/js/fleet.js" defer></script>
+  <script src="assets/js/faq.js" defer></script>
+  <script src="assets/js/scroll-effects.js" defer></script>
+  <script src="assets/js/prices.js" defer></script>
+  <script src="assets/js/booking-core.js" defer></script>
+  <script src="assets/js/whatsapp.js" defer></script>
+  <script src="assets/js/booking.js" defer></script>
+  <script src="assets/js/footer-year.js" defer></script>
+</body>
+</html>

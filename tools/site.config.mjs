@@ -4,9 +4,10 @@
  * - SITE: business data used by the structured data (JSON-LD) and llms.txt.
  * - PAGES: every page, its Spanish template in src/ and the URL path of each language version.
  *   The default language (English) is the x-default version; "/" is English.
- *   legal + textKey = a legal page (privacy policy, booking terms; H1 <textKey>.h1): its JSON-LD is the business,
- *   the page and its breadcrumbs only, and llms.txt links its English version under "Booking and policies".
- *   Templates link any page with {{page-url:<id>}}.
+ *   kind says what the page is: "home", "legal" (privacy policy, booking terms; H1 <textKey>.h1) or "boat" (the boat
+ *   it shows is `boat`). Every kind but the first two is written as text files, src/pages/<id>.en.md and .es.md.
+ *   form = the page holds the booking form, starting on these values; related = the pages it links at the end.
+ *   Templates link any page with {{page-url:<id>}}. The guides (src/blog/) are not listed: each pair of files is a page.
  * - BOATS: the six boats in page order, as the JSON-LD and llms.txt list them (names come from the rendered page,
  *   prices from the price tables of src/partials/fleet.html, capacities from their flat rows).
  * Texts never live here: Spanish is in src/, English in the dictionaries.
@@ -47,20 +48,39 @@ export const AUDIENCE = { en: 'Tourists, cruise passengers and residents', es: '
 /** Dictionary scripts, in load order (translations.js first: it creates window.SITE_TRANSLATIONS). */
 export const DICTIONARY_FILES = ['assets/js/translations.js', 'src/i18n/legal.js'];
 
+/** Address of each boat's page: id, English name in the URL, Spanish name in the URL. */
+const BOAT_SLUGS = [
+  ['fp43', 'fountaine-pajot-43', 'fountaine-pajot-43'],
+  ['ocean-king', 'ocean-king-iv', 'ocean-king-iv'],
+  ['libreterre', 'libreterre-52', 'libreterre-52'],
+  ['cat-jacuzzi', 'catamaran-with-jacuzzi', 'catamaran-con-jacuzzi'],
+  ['viking', 'viking-48', 'viking-48'],
+  ['yacht-jacuzzi', 'yacht-with-jacuzzi', 'yate-con-jacuzzi']
+];
+
 /** Pages and their language versions (URL paths end in "/"; the file is <path>index.html). */
 export const PAGES = [
-  { id: 'home', template: 'src/index.html', versions: { en: '/', es: '/es/' } },
+  { id: 'home', kind: 'home', template: 'src/index.html', form: {}, versions: { en: '/', es: '/es/' } },
+  ...BOAT_SLUGS.map(([boat, en, es]) => ({
+    id: `boat-${boat}`,
+    kind: 'boat',
+    template: 'src/boat.html',
+    boat,
+    form: { boat },
+    related: BOAT_SLUGS.filter(([other]) => other !== boat).map(([other]) => `boat-${other}`),
+    versions: { en: `/boats/${en}/`, es: `/es/barcos/${es}/` }
+  })),
   {
     id: 'privacy',
     template: 'src/privacy.html',
-    legal: true,
+    kind: 'legal',
     textKey: 'privacy',
     versions: { en: '/privacy/', es: '/es/privacidad/' }
   },
   {
     id: 'booking-terms',
     template: 'src/booking-terms.html',
-    legal: true,
+    kind: 'legal',
     textKey: 'terms',
     versions: { en: '/booking-terms/', es: '/es/terminos-de-reserva/' }
   }
