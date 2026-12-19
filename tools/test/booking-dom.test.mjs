@@ -1,9 +1,10 @@
 /**
  * booking-dom.test.mjs — Tests for the form wiring of assets/js/booking.js, run in a sandbox with a small fake of
  * the booking form (only what booking.js touches: its fields, error boxes, origin groups, estimate and status), the
- * real dictionaries and i18n.js, the real booking-core.js, a price table stub and a WhatsApp stub.
+ * real dictionaries and i18n.js, the real booking-core.js and formspree.js, a price table stub, a WhatsApp stub and
+ * a stand-in for fetch (no test ever reaches Formspree).
  * Covers: the origin groups, clearing an error once the visitor fixes it, the "choose a boat" placeholder, the
- * estimate in the singular for one extra person, and the message sent.
+ * estimate in the singular for one extra person, the message sent, and booking by email.
  * Run with: node --test "tools/test/*.test.mjs"
  */
 import { test } from 'node:test';
@@ -66,10 +67,12 @@ class FakeElement {
  * Builds the fake form, loads the scripts and returns handles to drive it.
  * @param {{lang?: string, placeholder?: boolean, search?: string, defaults?: Record<string, string>}} [options] - Page
  *   language, whether the boat select starts on the "choose a boat" placeholder (as the real partial does),
- *   location.search, and the form's data-default-* attributes.
- * @returns {object} The form pieces, helpers that fire events, and the WhatsApp messages sent.
+ *   location.search, and the form's data-default-* attributes; formspree: false = formspree.js did not load;
+ *   answer = what the stand-in for fetch returns.
+ * @returns {object} The form pieces, helpers that fire events, the WhatsApp messages and the emails sent.
  */
-function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {} } = {}) {
+function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {}, formspree = true,
+  answer = () => Promise.resolve({ ok: true }) } = {}) {
   const field = (name, extra = {}) => Object.assign(new FakeElement('input', { name }), { name }, extra);
   const boatOptions = [
     ...(placeholder ? [{ value: '', text: 'Choose a boat' }] : []),
@@ -89,20 +92,26 @@ function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {} 
     hotel: field('hotel'),
     hotelTransfer: field('hotelTransfer'),
     occasion: field('occasion'),
-    name: field('name')
+    name: field('name'),
+    email: field('email')
   };
   const radios = ['cruise', 'hotel', 'own'].map((value) => field('origin', { value }));
   const fieldset = new FakeElement('fieldset');
-  const errorBoxes = Object.fromEntries(['boat', 'date', 'people', 'origin', 'allAboard', 'ship', 'hotel', 'name']
+  const errorBoxes = Object.fromEntries(['boat', 'date', 'people', 'origin', 'allAboard', 'ship', 'hotel', 'name', 'email']
     .map((name) => [name, Object.assign(new FakeElement('p', { 'data-error-for': name }), { hidden: true })]));
   const groups = ['cruise', 'hotel'].map((name) => Object.assign(new FakeElement('div', { 'data-origin-group': name }), { hidden: true }));
   const estimate = new FakeElement('div');
   const status = new FakeElement('p');
-  const mailButton = new FakeElement('button', { 'data-booking-email': 'popcruiseexcursions@gmail.com' });
+  const mailButton = new FakeElement('button', { 'data-booking-email': 'popcruiseexcursions@gmail.com',
+    'data-formspree-endpoint': 'https://formspree.io/f/test' });
+  const mailLabel = new FakeElement('span');
+  const emailStep = Object.assign(new FakeElement('div'), { hidden: true });
   const form = new FakeElement('form', defaults);
   form.elements = elements;
   form.querySelector = (selector) => {
     if (selector === '[data-booking-email]') return mailButton;
+    if (selector === '[data-email-label]') return mailLabel;
+    if (selector === '[data-email-step]') return emailStep;
     if (selector === '[data-estimate]') return estimate;
     if (selector === '[data-booking-status]') return status;
     if (selector === '.booking-origin') return fieldset;
@@ -120,6 +129,8 @@ function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {} 
   };
 
   const sent = [];
+  const emails = [];
+  const location = { search, href: 'https://popcatamarantours.com/' };
   const html = new FakeElement('html', { lang });
   const context = vm.createContext({
     document: {
@@ -128,7 +139,14 @@ function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {} 
       createElement: (tag) => new FakeElement(tag),
       addEventListener: () => {}
     },
-    location: { search, href: 'https://popcatamarantours.com/' },
+    location,
+    fetch: (url, init) => {
+      emails.push({ url, fields: Object.fromEntries(new URLSearchParams(String(init.body))) });
+      return answer();
+    },
+    URLSearchParams,
+    setTimeout: () => 1,
+    clearTimeout: () => {},
     SitePrices: {
       boat: (id) => (Object.prototype.hasOwnProperty.call(PRICES, id) ? PRICES[id] : null),
       transferRows: () => ROWS,
@@ -141,12 +159,12 @@ function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {} 
   });
   context.window = context;
   context.addEventListener = () => {};
-  for (const file of ['assets/js/translations.js', 'assets/js/i18n.js', 'assets/js/booking-core.js', 'assets/js/booking.js']) {
-    vm.runInContext(read(file), context);
+  for (const file of ['translations', 'i18n', 'booking-core', ...(formspree ? ['formspree'] : []), 'booking']) {
+    vm.runInContext(read(`assets/js/${file}.js`), context);
   }
   const fire = (type, target) => (form.listeners[type] || []).forEach((fn) => fn({ target, preventDefault() {} }));
   return {
-    form, elements, radios, fieldset, errorBoxes, groups, estimate, status, sent,
+    form, elements, radios, fieldset, errorBoxes, groups, estimate, status, sent, emails, location, emailStep, mailButton, mailLabel,
     /** Checks an origin radio as a click would (input, then change). */
     chooseOrigin(value) {
       const radio = radios.find((item) => item.value === value);
@@ -160,7 +178,24 @@ function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {} 
       fire('input', elements[name]);
       fire('change', elements[name]);
     },
-    submit: () => fire('submit', form)
+    submit: () => fire('submit', form),
+    /** Clicks "Book by email" and waits for the stand-in of fetch to answer. */
+    async clickEmail() {
+      mailButton.listeners.click.forEach((fn) => fn({ target: mailButton, preventDefault() {} }));
+      await new Promise((resolve) => setImmediate(resolve));
+    },
+    /** Presses a key in the email field; returns whether the browser's own action was prevented. */
+    async pressInEmail(key) {
+      let prevented = false;
+      (elements.email.listeners.keydown || []).forEach((fn) => fn({ key, target: elements.email, preventDefault() { prevented = true; } }));
+      await new Promise((resolve) => setImmediate(resolve));
+      return prevented;
+    },
+    /** Fills a valid booking without an email address. */
+    fillBooking() {
+      for (const [name, value] of [['boat', 'fp43'], ['date', '2099-01-10'], ['people', '10'], ['name', 'Ana']]) this.type(name, value);
+      this.chooseOrigin('own');
+    }
   };
 }
 
@@ -245,4 +280,115 @@ test('without defaults the form starts empty, as on the home page', () => {
   const page = loadForm();
   assert.deepEqual(page.radios.map((radio) => radio.checked), [false, false, false]);
   assert.equal(page.elements.port.value, 'unsure');
+});
+
+test('"Book by email" checks the booking first, then asks for the email address, then sends it through Formspree', async () => {
+  const page = loadForm();
+  await page.clickEmail();
+  assert.equal(page.errorBoxes.boat.hidden, false, 'the booking is checked first');
+  assert.equal(page.emailStep.hidden, true, 'no email field yet');
+  page.fillBooking();
+  await page.clickEmail();
+  assert.equal(page.emailStep.hidden, false, 'email field shown');
+  assert.equal(FakeElement.focused, page.elements.email, 'and focused');
+  assert.equal(page.mailLabel.textContent, 'Send request');
+  assert.equal(page.errorBoxes.email.hidden, true, 'no error before the first try');
+  assert.equal(page.emails.length, 0);
+  page.type('email', ' ana@example.com ');
+  await page.clickEmail();
+  assert.equal(page.emails.length, 1);
+  assert.equal(page.emails[0].url, 'https://formspree.io/f/test');
+  const { _subject: subject, message, email } = page.emails[0].fields;
+  assert.equal(email, 'ana@example.com', 'the address the team replies to');
+  assert.equal(subject, "Booking: Fountaine Pajot 43', Saturday, January 10, 2099");
+  for (const text of ["Fountaine Pajot 43'", 'US$1,100', 'Ana', 'January 10, 2099']) assert.ok(message.includes(text), message);
+  assert.ok(page.status.textContent.includes('ana@example.com'), page.status.textContent);
+  assert.equal(page.status.classList.contains('is-error'), false);
+  assert.equal(page.location.href, 'https://popcatamarantours.com/', 'the email app never opens');
+  assert.equal(page.sent.length, 0, 'nor WhatsApp');
+});
+
+test('a wrong email address is marked, and nothing is sent until it is fixed', async () => {
+  const page = loadForm({ lang: 'es' });
+  page.fillBooking();
+  await page.clickEmail();
+  page.type('email', 'ana@example');
+  await page.clickEmail();
+  assert.equal(page.emails.length, 0);
+  assert.equal(page.errorBoxes.email.hidden, false);
+  assert.ok(page.errorBoxes.email.textContent.includes('correo válido'), page.errorBoxes.email.textContent);
+  assert.equal(page.elements.email.getAttribute('aria-invalid'), 'true');
+  page.type('email', 'ana@example.com');
+  assert.equal(page.errorBoxes.email.hidden, true, 'cleared as the visitor fixes it');
+  await page.clickEmail();
+  assert.equal(page.emails.length, 1);
+});
+
+test('WhatsApp never asks for the email address', async () => {
+  const page = loadForm();
+  page.fillBooking();
+  await page.clickEmail();
+  page.type('email', 'nope');
+  await page.clickEmail();
+  page.submit();
+  assert.equal(page.sent.length, 1);
+  assert.equal(page.errorBoxes.email.hidden, true);
+});
+
+test('while the request is on its way a second click sends nothing, and the same request is never sent twice', async () => {
+  let accept;
+  const page = loadForm({ answer: () => new Promise((resolve) => { accept = () => resolve({ ok: true }); }) });
+  page.fillBooking();
+  await page.clickEmail();
+  page.type('email', 'ana@example.com');
+  await page.clickEmail();
+  assert.equal(page.mailButton.getAttribute('aria-disabled'), 'true');
+  assert.equal(page.mailLabel.textContent, 'Sending…');
+  await page.clickEmail();
+  assert.equal(page.emails.length, 1, 'waiting');
+  accept();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(page.mailButton.getAttribute('aria-disabled'), 'false');
+  const received = page.status.textContent;
+  await page.clickEmail();
+  assert.equal(page.emails.length, 1, 'already received');
+  assert.equal(page.status.textContent, received, 'and says so again');
+  page.type('people', '12');
+  assert.equal(page.status.textContent, '', 'a changed booking is not the one received');
+  await page.clickEmail();
+  assert.equal(page.emails.length, 2);
+});
+
+test('when Formspree does not take the request the form says so, and it can be sent again', async () => {
+  for (const failure of [() => Promise.resolve({ ok: false }), () => Promise.reject(new Error('offline'))]) {
+    const page = loadForm({ answer: failure });
+    page.fillBooking();
+    await page.clickEmail();
+    page.type('email', 'ana@example.com');
+    await page.clickEmail();
+    assert.equal(page.status.classList.contains('is-error'), true);
+    assert.ok(page.status.textContent.includes('WhatsApp'), page.status.textContent);
+    await page.clickEmail();
+    assert.equal(page.emails.length, 2, 'tried again');
+  }
+});
+
+test('Enter in the email field sends by email, not by WhatsApp', async () => {
+  const page = loadForm();
+  page.fillBooking();
+  await page.clickEmail();
+  page.type('email', 'ana@example.com');
+  assert.equal(await page.pressInEmail('a'), false);
+  assert.equal(await page.pressInEmail('Enter'), true, 'the form is not submitted');
+  assert.equal(page.emails.length, 1);
+  assert.equal(page.sent.length, 0);
+});
+
+test('without formspree.js, "Book by email" still opens the email app with the booking written', async () => {
+  const page = loadForm({ formspree: false });
+  page.fillBooking();
+  await page.clickEmail();
+  assert.match(page.location.href, /^mailto:popcruiseexcursions@gmail\.com\?subject=Booking/);
+  assert.equal(page.emailStep.hidden, true);
+  assert.equal(page.emails.length, 0);
 });

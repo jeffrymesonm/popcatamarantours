@@ -26,7 +26,7 @@
 
   <link rel="preload" href="../assets/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=d347a717">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=e4d55b57">
   <title data-i18n="meta.title">Catamaranes y yates privados en Sosúa, Puerto Plata</title>
   <meta name="description" content="Alquila un catamarán o un yate completo para tu grupo: 4 horas por la costa de Puerto Plata desde la playa de Sosúa. Para cruceristas, hoteles y residentes." data-i18n-content="meta.description">
   <meta property="og:type" content="website">
@@ -909,9 +909,15 @@
                   <svg aria-hidden="true" focusable="false"><use href="#icon-whatsapp"></use></svg>
                   <span data-i18n="booking.whatsapp">Reservar por WhatsApp</span>
                 </button>
-                <button class="booking-form__email" type="button" data-booking-email="popcruiseexcursions@gmail.com">
+                <div class="booking-field booking-form__email-step" data-email-step hidden>
+                  <label class="booking-field__label" for="booking-email" data-i18n="booking.email">Tu correo</label>
+                  <input class="field" id="booking-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nombre@ejemplo.com" data-i18n-placeholder="booking.emailPlaceholder" aria-describedby="booking-email-hint booking-email-error">
+                  <p class="booking-field__hint" id="booking-email-hint" data-i18n="booking.emailHint">Te respondemos a este correo para confirmar el barco.</p>
+                  <p class="booking-field__error" id="booking-email-error" data-error-for="email" hidden></p>
+                </div>
+                <button class="booking-form__email" type="button" data-booking-email="popcruiseexcursions@gmail.com" data-formspree-endpoint="https://formspree.io/f/xljnwqpw">
                   <svg aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>
-                  <span data-i18n="booking.emailButton">Reservar por correo</span>
+                  <span data-email-label data-i18n="booking.emailButton">Reservar por correo</span>
                 </button>
               </div>
               <p class="booking-form__legal"><span data-i18n="booking.legal.prefix">Si reservas, aceptas los</span> <a href="terminos-de-reserva/" data-i18n="booking.legal.terms">términos de reserva</a> <span data-i18n="booking.legal.middle">y la</span> <a href="privacidad/" data-i18n="booking.legal.privacy">política de privacidad</a>.</p>
@@ -1003,7 +1009,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/translations.js?v=b759ade0" defer></script>
+  <script src="../assets/js/translations.js?v=8606eb32" defer></script>
   <script src="../assets/js/i18n.js?v=067aea47" defer></script>
   <script src="../assets/js/words.js?v=427f3ba5" defer></script>
   <script src="../assets/js/hero-video.js?v=d5e7db3f" defer></script>
@@ -1016,7 +1022,8 @@
   <script src="../assets/js/prices.js?v=d228756b" defer></script>
   <script src="../assets/js/booking-core.js?v=f75305fc" defer></script>
   <script src="../assets/js/whatsapp.js?v=69a0e0a9" defer></script>
-  <script src="../assets/js/booking.js?v=d5692bfc" defer></script>
+  <script src="../assets/js/formspree.js?v=2536166a" defer></script>
+  <script src="../assets/js/booking.js?v=b117bffe" defer></script>
   <script src="../assets/js/footer-year.js?v=d34a11d1" defer></script>
 </body>
 </html>

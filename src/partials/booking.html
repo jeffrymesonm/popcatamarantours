@@ -1,6 +1,6 @@
     <!-- ============ Booking: a frosted card over a parallax photo (booking.js) ============
-         The form only writes the booking into a WhatsApp message or an email: nothing is sent to any server and
-         nothing is paid here (each boat is confirmed first). method="dialog": outside a <dialog> the browser never
+         The booking leaves in one of two ways, and nothing is paid here (each boat is confirmed first): written into
+         a WhatsApp message the visitor sends, or by email through Formspree. method="dialog": outside a <dialog> the browser never
          submits the form, so if booking.js does not run the buttons cannot reload the page with the visitor's
          name in the URL. The cruise and hotel field groups start hidden; booking.js shows the one of the origin
          chosen, and only that group counts (booking-core.js). -->
@@ -111,14 +111,25 @@
               </div>
               <p class="booking-form__notice" data-i18n="booking.notice">Sujeto a disponibilidad: no pagas nada hasta que confirmemos el barco para tu fecha. En la web no se cobra nada.</p>
 
+              <!-- "Book by email" first shows the email field, then sends the booking to the team through Formspree with
+                   the visitor's address as reply-to: their email app never opens.
+                   - data-formspree-endpoint: https://formspree.io/f/<form id>. The inbox it delivers to is set in Formspree.
+                   - data-booking-email: the team's address, for when Formspree cannot be used (its script did not load):
+                     then the email app opens. Keep it equal to the other mailto: links in src/. -->
               <div class="booking-form__actions">
                 <button class="contact-form__submit" type="submit">
                   <svg aria-hidden="true" focusable="false"><use href="#icon-whatsapp"></use></svg>
                   <span data-i18n="booking.whatsapp">Reservar por WhatsApp</span>
                 </button>
-                <button class="booking-form__email" type="button" data-booking-email="popcruiseexcursions@gmail.com">
+                <div class="booking-field booking-form__email-step" data-email-step hidden>
+                  <label class="booking-field__label" for="booking-email" data-i18n="booking.email">Tu correo</label>
+                  <input class="field" id="booking-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" placeholder="nombre@ejemplo.com" data-i18n-placeholder="booking.emailPlaceholder" aria-describedby="booking-email-hint booking-email-error">
+                  <p class="booking-field__hint" id="booking-email-hint" data-i18n="booking.emailHint">Te respondemos a este correo para confirmar el barco.</p>
+                  <p class="booking-field__error" id="booking-email-error" data-error-for="email" hidden></p>
+                </div>
+                <button class="booking-form__email" type="button" data-booking-email="popcruiseexcursions@gmail.com" data-formspree-endpoint="https://formspree.io/f/xljnwqpw">
                   <svg aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>
-                  <span data-i18n="booking.emailButton">Reservar por correo</span>
+                  <span data-email-label data-i18n="booking.emailButton">Reservar por correo</span>
                 </button>
               </div>
               <p class="booking-form__legal"><span data-i18n="booking.legal.prefix">Si reservas, aceptas los</span> <a href="{{page-url:booking-terms}}" data-i18n="booking.legal.terms">términos de reserva</a> <span data-i18n="booking.legal.middle">y la</span> <a href="{{page-url:privacy}}" data-i18n="booking.legal.privacy">política de privacidad</a>.</p>

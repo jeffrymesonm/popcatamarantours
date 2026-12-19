@@ -27,6 +27,10 @@ window.SITE_TRANSLATIONS = {
     'booking.status.errors': 'Revisa los campos marcados.',
     'booking.status.whatsapp': 'Abrimos WhatsApp con tu reserva escrita: solo tienes que enviarla.',
     'booking.status.email': 'Abrimos tu correo con la reserva escrita: solo tienes que enviarla.',
+    'booking.status.emailSent': '¡Listo! Recibimos tu solicitud. Te respondemos a {email} para confirmar el barco.',
+    'booking.status.emailFailed': 'No pudimos enviar tu solicitud. Inténtalo otra vez o mándala por WhatsApp.',
+    'booking.emailSend': 'Enviar solicitud',
+    'booking.emailSending': 'Enviando…',
     'nav.openMenu': 'Abrir menú',
     'nav.closeMenu': 'Cerrar menú',
     'wa.greeting': '¡Hola, Pop Catamaran Tours! Quiero información sobre los barcos privados.',
@@ -62,7 +66,8 @@ window.SITE_TRANSLATIONS = {
     'booking.error.ship': 'Escribe el nombre de tu crucero.',
     'booking.error.allAboard': 'Escribe la hora en que debes estar a bordo (all aboard).',
     'booking.error.hotel': 'Escribe tu hotel o la zona donde te quedas.',
-    'booking.error.name': 'Escribe tu nombre.'
+    'booking.error.name': 'Escribe tu nombre.',
+    'booking.error.email': 'Escribe un correo válido, por ejemplo nombre@ejemplo.com.'
   },
   en: {
     // Runtime strings (same keys as es above).
@@ -78,6 +83,10 @@ window.SITE_TRANSLATIONS = {
     'booking.status.errors': 'Please check the marked fields.',
     'booking.status.whatsapp': 'WhatsApp is opening with your booking written: just send it.',
     'booking.status.email': 'Your email app is opening with your booking written: just send it.',
+    'booking.status.emailSent': 'Done! We received your request. We’ll reply to {email} to confirm the boat.',
+    'booking.status.emailFailed': 'We couldn’t send your request. Try again or send it on WhatsApp.',
+    'booking.emailSend': 'Send request',
+    'booking.emailSending': 'Sending…',
     'nav.closeMenu': 'Close menu',
     'wa.greeting': 'Hi Pop Catamaran Tours! I’d like some information about your private boats.',
     'booking.msg.greeting': 'Hi Pop Catamaran Tours! I’d like to check availability and book a private boat:',
@@ -113,6 +122,7 @@ window.SITE_TRANSLATIONS = {
     'booking.error.allAboard': 'Enter the time you must be back on board (all aboard).',
     'booking.error.hotel': 'Enter your hotel or the area where you are staying.',
     'booking.error.name': 'Enter your name.',
+    'booking.error.email': 'Enter a valid email, for example name@example.com.',
     // Template keys.
     'footer.privacy': 'Privacy',
     'footer.terms': 'Booking terms',
@@ -144,6 +154,9 @@ window.SITE_TRANSLATIONS = {
     'booking.notice': 'Subject to availability: you pay nothing until we confirm the boat for your date. The website never charges you.',
     'booking.whatsapp': 'Book on WhatsApp',
     'booking.emailButton': 'Book by email',
+    'booking.email': 'Your email',
+    'booking.emailPlaceholder': 'name@example.com',
+    'booking.emailHint': 'We’ll reply to this address to confirm the boat.',
     'booking.noscript': 'Without JavaScript this form cannot work: contact us yourself on WhatsApp or by email.',
     'booking.direct': 'Rather write to us directly?',
     'booking.emailLink': 'Email',

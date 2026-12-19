@@ -5,10 +5,14 @@
  *   and airport; "on my own" has none) and keeps a live estimate under the form: the boat, the extra people, the
  *   port transfer or "we quote it", the total and the boat's deposit. Prices come from the page's price tables
  *   through SitePrices (prices.js); the arithmetic is SiteBookingCore.estimate.
- * - "Book on WhatsApp" (the submit button, also Enter) and "Book by email" ([data-booking-email], which holds the
- *   address) validate the form (only the chosen origin's fields count), show the errors in the page language and
- *   focus the first one, or open WhatsApp / the email app with the booking already written (SiteBookingCore.
- *   messageLines, in the message language: the page language). Nothing is sent to any server.
+ * - "Book on WhatsApp" (the submit button, also Enter) and "Book by email" ([data-booking-email]) validate the form
+ *   (only the chosen origin's fields count), show the errors in the page language and focus the first one. The booking
+ *   is written by SiteBookingCore.messageLines, in the message language (the page language).
+ *   WhatsApp opens with the booking already written: the visitor sends it.
+ *   "Book by email" first asks for the visitor's email ([data-email-step]), then sends the booking to the team through
+ *   Formspree (formspree.js; address in data-formspree-endpoint) with that address as reply-to, and says on the page
+ *   whether it arrived. The same booking is never sent twice. Only when Formspree cannot be used (formspree.js did not
+ *   load, no address set) does it open the visitor's email app instead.
  * - The boat comes preselected from "Book this boat" in a boat sheet (the "fleet:book" event of fleet.js) or from
  *   ?boat=<id> in the address, which wins over the boat of a boat's page (data-default-boat). A cruise port's page
  *   starts on its port (data-default-origin, data-default-port). The earliest date is today in the Dominican Republic, wherever the visitor is.
@@ -60,6 +64,16 @@
   var boatSelect = fields.boat;
   var estimateBox = form.querySelector('[data-estimate]');
   var statusBox = form.querySelector('[data-booking-status]');
+  var emailStep = form.querySelector('[data-email-step]');
+  var emailLabel = form.querySelector('[data-email-label]');
+  /** Formspree address "Book by email" sends to, or null when it cannot be used (then the email app opens). */
+  var emailEndpoint = window.SiteFormspree ? window.SiteFormspree.endpoint(mailButton) : null;
+  /** True while a booking is on its way to Formspree: the email button waits. */
+  var sendingEmail = false;
+  /** The last booking Formspree accepted (its fields as JSON): the same one is not sent again. */
+  var lastEmailSent = null;
+  /** Key of the status on screen ('' when none). */
+  var statusKey = '';
   // The first option is the "choose a boat" placeholder (value ''): it is not a boat.
   var boatIds = Array.prototype.map.call(boatSelect.options, function (option) { return option.value; })
     .filter(function (id) { return id !== ''; });
@@ -211,7 +225,7 @@
 
   /**
    * Shows the errors next to their fields (or clears them) and marks the fields invalid.
-   * @param {Object<string, string>} errors - Error key by field name (booking-core.js validate).
+   * @param {Object<string, string>} errors - Error key by field name (booking-core.js validate, emailErrors).
    * @returns {void}
    */
   function renderErrors(errors) {
@@ -248,25 +262,37 @@
    * Shows a short status under the buttons.
    * @param {string} key - Translation key ('' clears it).
    * @param {boolean} [isError] - Error tone.
+   * @param {Object<string, string>} [data] - Values of the {placeholders} in the text.
    * @returns {void}
    */
-  function renderStatus(key, isError) {
-    statusBox.textContent = key ? t(key) : '';
+  function renderStatus(key, isError, data) {
+    statusKey = key;
+    statusBox.textContent = key ? fill(t(key), data || {}) : '';
     statusBox.classList.toggle('is-error', Boolean(isError));
   }
 
   /**
+   * Checks the visitor's email address, which only "Book by email" needs, once its field is on screen.
+   * @returns {Object<string, string>} Error key by field name; empty when it is fine or not asked for yet.
+   */
+  function emailErrors() {
+    if (emailStep.hidden || window.SiteFormspree.isEmail(fields.email.value)) return {};
+    return { email: 'booking.error.email' };
+  }
+
+  /**
    * Validates the form; on errors shows them and focuses the first invalid field.
+   * @param {Object<string, string>} [extraErrors] - Errors besides those of the booking (emailErrors).
    * @returns {object|null} The values when valid, else null.
    */
-  function validate() {
+  function validate(extraErrors) {
     var values = read();
-    var errors = core.validate(values, today(), boatIds);
+    var errors = Object.assign(core.validate(values, today(), boatIds), extraErrors);
     renderErrors(errors);
     var names = Object.keys(errors);
     if (!names.length) return values;
     renderStatus('booking.status.errors', true);
-    var order = ['boat', 'date', 'people', 'origin', 'allAboard', 'ship', 'hotel', 'name'];
+    var order = ['boat', 'date', 'people', 'origin', 'allAboard', 'ship', 'hotel', 'name', 'email'];
     var first = order.filter(function (name) { return names.indexOf(name) > -1; })[0];
     var target = first === 'origin' ? form.querySelector('input[name="origin"]') : fields[first];
     if (target && target.focus) target.focus();
@@ -299,6 +325,79 @@
       boatName: function () { return boatSelect.options[boatSelect.selectedIndex].text.trim(); },
       date: writtenDate
     }).join('\n');
+  }
+
+  /**
+   * Subject of the booking email, in the message language.
+   * @param {object} values - BookingValues.
+   * @returns {string} E.g. "Reserva: Viking 48', sábado, 10 de enero de 2099".
+   */
+  function emailSubject(values) {
+    return fill(tm('booking.msg.subject'), {
+      boat: boatSelect.options[boatSelect.selectedIndex].text.trim(),
+      date: writtenDate(values.date)
+    });
+  }
+
+  /**
+   * Opens the visitor's email app with the booking written: only when Formspree cannot be used.
+   * @param {object} values - Valid BookingValues.
+   * @returns {void}
+   */
+  function openEmailApp(values) {
+    window.location.href = 'mailto:' + mailButton.getAttribute('data-booking-email')
+      + '?subject=' + encodeURIComponent(emailSubject(values)) + '&body=' + encodeURIComponent(message(values));
+    renderStatus('booking.status.email');
+  }
+
+  /**
+   * Marks the email button as waiting for Formspree, or ready to send.
+   * @param {boolean} sending - True while the booking is on its way.
+   * @returns {void}
+   */
+  function renderEmailButton(sending) {
+    sendingEmail = sending;
+    mailButton.setAttribute('aria-disabled', String(sending));
+    emailLabel.textContent = t(sending ? 'booking.emailSending' : 'booking.emailSend');
+  }
+
+  /**
+   * "Book by email": once the booking is valid, shows the email field the first time; from then on, sends the booking
+   * to the team through Formspree with the visitor's address as reply-to, and says whether it arrived.
+   * @returns {void}
+   */
+  function bookByEmail() {
+    if (sendingEmail) return;
+    var values = validate(emailEndpoint ? emailErrors() : {});
+    if (!values) return;
+    if (!emailEndpoint) {
+      openEmailApp(values);
+      return;
+    }
+    if (emailStep.hidden) {
+      emailStep.hidden = false;
+      renderEmailButton(false);
+      renderStatus('');
+      fields.email.focus();
+      return;
+    }
+    var email = { _subject: emailSubject(values), message: message(values), email: fields.email.value.trim() };
+    var booking = JSON.stringify(email);
+    if (booking === lastEmailSent) {
+      renderStatus('booking.status.emailSent', false, { email: email.email });
+      return;
+    }
+    renderStatus('');
+    renderEmailButton(true);
+    window.SiteFormspree.send(emailEndpoint, email).then(function (sent) {
+      renderEmailButton(false);
+      if (!sent) {
+        renderStatus('booking.status.emailFailed', true);
+        return;
+      }
+      lastEmailSent = booking;
+      renderStatus('booking.status.emailSent', false, { email: email.email });
+    });
   }
 
   /**
@@ -341,6 +440,8 @@
   form.addEventListener('input', function (event) {
     renderEstimate();
     clearError(event.target.name);
+    // "We received your request" is about the booking as it was: it goes once the visitor changes anything.
+    if (statusKey !== 'booking.status.errors') renderStatus('');
   });
 
   window.addEventListener('fleet:book', function (event) {
@@ -356,16 +457,12 @@
   });
 
   if (mailButton) {
-    mailButton.addEventListener('click', function () {
-      var values = validate();
-      if (!values) return;
-      var subject = fill(tm('booking.msg.subject'), {
-        boat: boatSelect.options[boatSelect.selectedIndex].text.trim(),
-        date: writtenDate(values.date)
-      });
-      window.location.href = 'mailto:' + mailButton.getAttribute('data-booking-email')
-        + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message(values));
-      renderStatus('booking.status.email');
+    mailButton.addEventListener('click', bookByEmail);
+    // Enter in the email field sends by email: left alone, it would press the first submit button, WhatsApp.
+    fields.email.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter') return;
+      event.preventDefault();
+      bookByEmail();
     });
   }
 })();

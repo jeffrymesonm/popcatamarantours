@@ -491,7 +491,7 @@ test('without scripts a boat page shows its first photo, prices and answers', ()
     assert.ok(photos.length > 1 && photos.every(([tag, number]) => /\shidden/.test(tag) === (number !== '1')), `${urlPath}: only the first photo`);
     assert.ok(html.includes("'faq-ready': 'no-faq'"), `${urlPath}: safety net of the head`);
     assert.ok(html.includes('data-ready'), `${urlPath}: safety net of the form`);
-    for (const script of ['translations', 'i18n', 'menu', 'reveal', 'fleet', 'faq', 'scroll-effects', 'prices', 'booking-core', 'whatsapp', 'booking', 'footer-year']) {
+    for (const script of ['translations', 'i18n', 'menu', 'reveal', 'fleet', 'faq', 'scroll-effects', 'prices', 'booking-core', 'whatsapp', 'formspree', 'booking', 'footer-year']) {
       assert.ok(html.includes(`assets/js/${script}.js?v=`), `${urlPath}: ${script}.js`);
     }
     for (const script of ['preloader', 'words', 'hero-video']) assert.ok(!html.includes(`assets/js/${script}.js`), `${urlPath}: no ${script}.js`);

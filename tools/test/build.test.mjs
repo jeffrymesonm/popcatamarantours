@@ -447,7 +447,6 @@ test('booking form: method="dialog", boats in fleet order, origin radios with no
     for (const name of ['date', 'people', 'name', 'occasion', 'ship', 'allAboard', 'port', 'portTransfer', 'hotel', 'hotelTransfer']) {
       assert.match(form, new RegExp(`\\sname="${name}"`), `${file}: field ${name}`);
     }
-    assert.doesNotMatch(form, /\sname="email"/, `${file}: no email field (as in Pop Cruise)`);
     assert.doesNotMatch(html, /paypal\.com|data-paypal/i, `${file}: no PayPal`);
     assert.match(html, /<section class="contact booking" id="booking"/, `${file}: booking section`);
   }
@@ -479,8 +478,31 @@ test('without JavaScript the WhatsApp and email buttons still reach the business
   }
 });
 
-test('scripts load in order: translations, i18n, prices, booking-core, whatsapp, booking', () => {
-  const order = ['translations', 'i18n', 'prices', 'booking-core', 'whatsapp', 'booking'];
+test('booking by email asks for the visitor\'s email in the form and sends it to the Formspree form', () => {
+  for (const [file, label] of [['index.html', 'Your email'], ['es/index.html', 'Tu correo']]) {
+    const form = bookingForm(read(file));
+    const step = (form.match(/<div class="[^"]*" data-email-step hidden>[\s\S]*?<\/div>/) || [''])[0];
+    assert.ok(step.includes(`>${label}</label>`), `${file}: label "${label}", hidden until "Book by email"`);
+    assert.match(step, /<input [^>]*id="booking-email"[^>]*type="email"[^>]*autocomplete="email"/, `${file}: email input`);
+    assert.ok(step.includes('data-error-for="email"'), `${file}: its error`);
+    assert.ok(form.indexOf('data-email-step') < form.indexOf('data-booking-email="'), `${file}: right before the email button`);
+    assert.match(form, /data-booking-email="[^"]+" data-formspree-endpoint="https:\/\/formspree\.io\/f\/xljnwqpw"/, `${file}: the form that emails the team`);
+  }
+});
+
+test('the privacy policy says a booking by email goes through Formspree with the visitor\'s email', () => {
+  for (const [file, address, updated] of [['privacy/index.html', /your email address/, 'December 19, 2026'],
+    ['es/privacidad/index.html', /tu correo/, '19 de diciembre de 2026']]) {
+    const html = read(file);
+    const paragraph = (key) => (html.match(new RegExp(`data-i18n="privacy\\.${key}">([^<]*)<`)) || [])[1] || '';
+    assert.match(paragraph('data\\.text'), address, `${file}: the address is asked for`);
+    for (const key of ['channels\\.text', 'browser\\.text']) assert.match(paragraph(key), /Formspree/, `${file}: ${key}`);
+    assert.ok(paragraph('updated').includes(updated), `${file}: date`);
+  }
+});
+
+test('scripts load in order: translations, i18n, prices, booking-core, whatsapp, formspree, booking', () => {
+  const order = ['translations', 'i18n', 'prices', 'booking-core', 'whatsapp', 'formspree', 'booking'];
   for (const file of MAIN_PAGES) {
     const scripts = [...read(file).matchAll(/<script src="(?:\.\.\/)?assets\/js\/([\w-]+)\.js\?v=[0-9a-f]{8}" defer><\/script>/g)].map((match) => match[1]);
     const positions = order.map((name) => scripts.indexOf(name));
