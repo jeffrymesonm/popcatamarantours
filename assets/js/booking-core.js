@@ -24,7 +24,7 @@
   'use strict';
 
   var MIN_PEOPLE = 1;
-  var MAX_PEOPLE = 50;
+  var MAX_PEOPLE = 100;
   var ORIGINS = ['cruise', 'hotel', 'own'];
   var PORTS = ['amber-cove', 'taino-bay', 'unsure'];
   /** Areas a hotel can be in: the priced ones have their own column in the transfer table; "other" is quoted. */

@@ -44,7 +44,7 @@ test('the transfer price from the hotels of Sosúa and Cabarete', () => {
 });
 
 test('unknown markers, boats, pages and group sizes are reported, not filled', () => {
-  const { html, unknown } = fill('{{price:nope}} {{page:nope}} {{prize:fp43}} {{total:fp43/99}} {{total:fp43}}');
+  const { html, unknown } = fill('{{price:nope}} {{page:nope}} {{prize:fp43}} {{total:fp43/101}} {{total:fp43}}');
   assert.equal(unknown.length, 5, unknown.join(', '));
   assert.match(html, /\{\{price:nope\}\}/);
 });

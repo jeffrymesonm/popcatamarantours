@@ -495,7 +495,7 @@ test('booking form: cruise fields (port, ship, all aboard, port transfer) and ho
     const hotelPart = form.split('data-origin-group="hotel"')[1];
     for (const name of ['zone', 'hotel', 'hotelTransfer']) assert.match(hotelPart, new RegExp(`\\sname="${name}"`), `${file}: ${name} in the hotel group`);
     assert.match(form, /<option value="unsure" selected/, `${file}: port defaults to "not sure yet"`);
-    assert.match(form, /<input\b[^>]*\sname="people"[^>]*\smin="1"[^>]*\smax="50"/, `${file}: 1 to 50 people`);
+    assert.match(form, /<input\b[^>]*\sname="people"[^>]*\smin="1"[^>]*\smax="100"/, `${file}: 1 to 100 people`);
   }
 });
 

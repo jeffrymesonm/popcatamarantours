@@ -196,7 +196,7 @@
     var price = prices.boat(values.boat);
     var count = values.people;
     estimateBox.textContent = '';
-    if (!price || !(count >= 1 && count <= 50 && count % 1 === 0)) {
+    if (!price || !(count >= 1 && count <= 100 && count % 1 === 0)) {
       var hint = document.createElement('p');
       hint.className = 'booking-estimate__empty';
       hint.textContent = t('booking.est.empty');

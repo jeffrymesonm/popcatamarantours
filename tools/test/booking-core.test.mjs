@@ -192,7 +192,8 @@ test('validation: boat, date, people and name', () => {
   assert.equal(validate({ ...VALID_OWN, date: '2026-02-31' }, TODAY, IDS).date, 'booking.error.date');
   assert.equal(validate({ ...VALID_OWN, date: '2026-12-17' }, TODAY, IDS).date, 'booking.error.datePast');
   assert.equal(validate({ ...VALID_OWN, date: TODAY }, TODAY, IDS).date, undefined);
-  assert.equal(validate({ ...VALID_OWN, people: 51 }, TODAY, IDS).people, 'booking.error.people');
+  assert.equal(validate({ ...VALID_OWN, people: 101 }, TODAY, IDS).people, 'booking.error.people');
+  assert.equal(validate({ ...VALID_OWN, people: 100 }, TODAY, IDS).people, undefined, '100 people: the team answers, no limit per boat');
   assert.equal(validate({ ...VALID_OWN, people: 0 }, TODAY, IDS).people, 'booking.error.people');
   assert.equal(validate({ ...VALID_OWN, people: 2.5 }, TODAY, IDS).people, 'booking.error.people');
   assert.equal(validate({ ...VALID_OWN, people: NaN }, TODAY, IDS).people, 'booking.error.people');

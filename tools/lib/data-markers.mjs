@@ -20,7 +20,7 @@ import { formatUsd, minPrice, transferPrices } from './prices.mjs';
 import { escapeHtml } from './translate.mjs';
 
 /** Largest group the booking form takes. */
-const MAX_PEOPLE = 50;
+const MAX_PEOPLE = 100;
 
 /** Words of the tables. */
 const WORDS = {
