@@ -20,9 +20,9 @@ export const SITE = {
   origin: 'https://popcatamarantours.com',
   phone: '+1-829-627-7733',
   phoneDisplay: '+1 (829) 627-7733',
-  email: 'popcruiseexcursions@gmail.com',
+  email: 'popcatamarantours@gmail.com',
   whatsappUrl: 'https://wa.me/18296277733',
-  logo: 'assets/img/favicon-192.png',
+  logo: 'assets/img/logo.jpg',
   image: 'assets/img/og-image.jpg',
   /** Social and listing profiles once they exist. */
   sameAs: [],

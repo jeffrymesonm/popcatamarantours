@@ -5,7 +5,10 @@
        aria-current. i18n.js remembers the choice for the root redirect. -->
   <header class="site-nav" data-menu-root>
     <div class="site-nav__bar container">
-      <a class="site-nav__logo" href="{{home}}#top" aria-label="Pop Catamaran Tours, ir al inicio" data-i18n-aria-label="nav.home">Pop Catamaran Tours</a>
+      <a class="site-nav__logo" href="{{home}}#top" aria-label="Pop Catamaran Tours, ir al inicio" data-i18n-aria-label="nav.home">
+        <img class="site-nav__badge" src="assets/img/logo-badge.webp" width="320" height="320" alt="">
+        <span class="site-nav__name"><span>Pop Catamaran</span> Tours</span>
+      </a>
       <div class="site-nav__actions">
         <div class="lang-switch" role="group" aria-label="Idioma" data-i18n-aria-label="nav.language">
           <a class="lang-switch__option" href="{{lang-url:en}}" hreflang="en" lang="en" data-lang-option="en"{{current:en}} title="English">EN</a>

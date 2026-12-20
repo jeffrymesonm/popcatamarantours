@@ -111,7 +111,7 @@ function runBookingFallback(ready) {
   const mailListeners = [];
   const attributes = ready ? { 'data-ready': '' } : {};
   const mailButton = {
-    getAttribute: (name) => (name === 'data-booking-email' ? 'popcruiseexcursions@gmail.com' : null),
+    getAttribute: (name) => (name === 'data-booking-email' ? 'popcatamarantours@gmail.com' : null),
     addEventListener: (type, fn) => mailListeners.push(fn)
   };
   const form = {
@@ -146,7 +146,7 @@ test('booking fallback: before booking.js is ready, the buttons open WhatsApp an
   assert.ok(event.defaultPrevented, 'the form is never submitted');
   assert.deepEqual(page.opened.map((args) => args[0]), ['https://wa.me/18296277733']);
   page.clickEmail();
-  assert.equal(page.location.href, 'mailto:popcruiseexcursions@gmail.com');
+  assert.equal(page.location.href, 'mailto:popcatamarantours@gmail.com');
 });
 
 test('booking fallback: once booking.js is ready it stands aside', () => {

@@ -9,27 +9,31 @@
  * {{total:<boat>/<n>}}    the boat for n people          {{min-price}}        the cheapest boat
  * {{boats-table}}         every boat with its numbers    {{transfer-table}}   the cruise port transfer by group size
  * {{transfer:<n>}}        round trip port ↔ Sosúa for "up to n people": n ends a row of the transfer table
+ * {{transfer-table:hotels}}  the transfer from the hotels of Sosúa and Cabarete, a column each
+ * {{transfer:<zone>/<n>}} like {{transfer:<n>}}, from the hotels of a zone: sosua or cabarete
  * {{page:<page id>}}      address of another page, in the same language ("booking" = the booking form)
- * The two tables stand alone in their paragraph. <boat> is a boat id: fp43, ocean-king, libreterre, cat-jacuzzi,
+ * The tables stand alone in their paragraph. <boat> is a boat id: fp43, ocean-king, libreterre, cat-jacuzzi,
  * viking, yacht-jacuzzi.
  */
 import { fillPlaceholders } from './template.mjs';
-import { formatUsd, minPrice } from './prices.mjs';
+import { formatUsd, minPrice, transferPrices } from './prices.mjs';
 import { escapeHtml } from './translate.mjs';
 
 /** Largest group the booking form takes. */
 const MAX_PEOPLE = 50;
 
-/** Words of the two tables. */
+/** Words of the tables. */
 const WORDS = {
   en: {
     boats: ['Boat', 'Type', 'People included', 'Whole boat', 'Per person, boat full', 'Each extra person', 'Deposit'],
     transfer: ['Group', 'Round trip'],
+    hotels: ['Group', 'From Sosúa', 'From Cabarete'],
     range: (min, max) => `${min} to ${max} people`
   },
   es: {
     boats: ['Barco', 'Tipo', 'Personas incluidas', 'Barco completo', 'Por persona, barco lleno', 'Persona adicional', 'Depósito'],
     transfer: ['Grupo', 'Ida y vuelta'],
+    hotels: ['Grupo', 'Desde Sosúa', 'Desde Cabarete'],
     range: (min, max) => `${min} a ${max} personas`
   }
 };
@@ -82,12 +86,17 @@ export function markerResolver({ tables, boats, pageUrl, lang }) {
       }));
     }
     if (name === 'transfer-table' && arg === null) {
-      const { rows } = tables.find((item) => item.pricing === 'transfer');
-      return tableHtml(words.transfer, rows.map((row) => [words.range(row.min, row.max), formatUsd(row.cells[0])]));
+      return tableHtml(words.transfer, transferPrices(tables, 'port').map((row) => [words.range(row.min, row.max), formatUsd(row.amount)]));
+    }
+    if (name === 'transfer-table' && arg === 'hotels') {
+      const cabarete = transferPrices(tables, 'cabarete');
+      return tableHtml(words.hotels, transferPrices(tables, 'sosua')
+        .map((row, index) => [words.range(row.min, row.max), formatUsd(row.amount), formatUsd(cabarete[index].amount)]));
     }
     if (name === 'transfer' && arg) {
-      const row = tables.find((item) => item.pricing === 'transfer').rows.find((item) => String(item.max) === arg);
-      return row ? formatUsd(row.cells[0]) : undefined;
+      const [place, size] = arg.includes('/') ? arg.split('/') : ['port', arg];
+      const row = transferPrices(tables, place).find((item) => String(item.max) === size);
+      return row ? formatUsd(row.amount) : undefined;
     }
     if (name === 'total' && arg) {
       const [id, count] = arg.split('/');
@@ -111,5 +120,5 @@ export function markerResolver({ tables, boats, pageUrl, lang }) {
  * @returns {{html: string, unknown: string[]}} Filled HTML, and the markers nobody knows.
  */
 export function fillDataMarkers(html, resolve) {
-  return fillPlaceholders(html.replace(/<p>(\{\{(?:boats|transfer)-table\}\})<\/p>/g, '$1'), resolve);
+  return fillPlaceholders(html.replace(/<p>(\{\{(?:boats|transfer)-table(?::\w+)?\}\})<\/p>/g, '$1'), resolve);
 }

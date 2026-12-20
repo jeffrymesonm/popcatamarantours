@@ -12,7 +12,7 @@ const SITE = {
   origin: ORIGIN,
   phone: '+1-829-627-7733',
   phoneDisplay: '+1 (829) 627-7733',
-  email: 'popcruiseexcursions@gmail.com',
+  email: 'popcatamarantours@gmail.com',
   whatsappUrl: 'https://wa.me/18296277733',
   logo: 'assets/img/favicon-192.png',
   image: 'assets/img/og-image.jpg',

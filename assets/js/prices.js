@@ -6,17 +6,18 @@
  * - table[data-prices="boat-<id>"] (data-pricing="charter", one per boat): the row with data-charge="flat" is the
  *   price of the whole boat for up to its data-max people, the row with data-charge="extra" what each person above
  *   that adds (no extra row: no extras); data-deposit is the fixed deposit (USD) that books the boat;
- * - table[data-prices="boats-transfer"] (data-pricing="transfer"): the round trip cruise port ↔ Sosúa, one price
- *   for the whole group per size range (rows data-min / data-max).
+ * - table[data-prices="boats-transfer"] (data-pricing="transfer"): the round trip to Sosúa beach, one price for the
+ *   whole group per size range (rows data-min / data-max) and place (columns th[data-option]: port, sosua, cabarete).
  * A cell on offer puts its regular price first, crossed out (<td><s>US$1,200</s> US$1,100</td>): only the amount
  * outside the <s> is charged. The build already writes the "from" labels; this script only reads.
- * Exposes window.SitePrices = { boat, transferRows, format } for booking.js, which hands the numbers to the pure
+ * Exposes window.SitePrices = { boat, transfers, format } for booking.js, which hands the numbers to the pure
  * functions of booking-core.js.
  */
 (function () {
   'use strict';
 
   var TRANSFER_TABLE = 'boats-transfer';
+  var TRANSFER_PLACES = ['port', 'sosua', 'cabarete'];
 
   /**
    * Text of a node and its descendants, leaving out <s> elements (the crossed-out regular price).
@@ -78,19 +79,26 @@
   }
 
   /**
-   * Rows of the port transport table, in table order.
-   * @returns {Array<{min: number, max: number, amount: number}>} One entry per group-size range with a price.
+   * The transfer prices, place by place.
+   * @returns {Object<string, Array<{min: number, max: number, amount: number}>>} For each place (port, sosua,
+   *   cabarete), one entry per group-size range with a price, in table order; empty when it has no column.
    */
-  function transferRows() {
+  function transfers() {
+    var result = {};
+    TRANSFER_PLACES.forEach(function (place) { result[place] = []; });
     var table = document.querySelector('table[data-prices="' + TRANSFER_TABLE + '"]');
-    if (!table) return [];
+    if (!table) return result;
+    var columns = table.querySelectorAll('thead th[data-option]');
     var rows = table.querySelectorAll('tbody tr[data-min]');
-    var result = [];
     for (var i = 0; i < rows.length; i += 1) {
       var min = wholeNumber(rows[i], 'data-min');
       var max = wholeNumber(rows[i], 'data-max');
-      var amount = cellAmount(rows[i].querySelector('td'));
-      if (min !== null && max !== null && amount !== null) result.push({ min: min, max: max, amount: amount });
+      var cells = rows[i].querySelectorAll('td');
+      for (var j = 0; j < columns.length; j += 1) {
+        var list = result[columns[j].getAttribute('data-option')];
+        var amount = cellAmount(cells[j]);
+        if (list && min !== null && max !== null && amount !== null) list.push({ min: min, max: max, amount: amount });
+      }
     }
     return result;
   }
@@ -105,5 +113,5 @@
     return 'US$' + amount.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
   }
 
-  window.SitePrices = { boat: boat, transferRows: transferRows, format: format };
+  window.SitePrices = { boat: boat, transfers: transfers, format: format };
 })();

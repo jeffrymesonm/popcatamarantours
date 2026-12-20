@@ -33,7 +33,7 @@ import {
   applyIncludes, fillPlaceholders, prefixAssetPaths, stripTemplateOnly, selectLangScripts, relativeUrl, rootPrefix,
   versionAssetUrls, stripComments
 } from './lib/template.mjs';
-import { parsePriceTables, minPrice, maxPrice, formatUsd, fillPriceFrom, wasPriceErrors } from './lib/prices.mjs';
+import { parsePriceTables, minPrice, maxPrice, formatUsd, fillPriceFrom, wasPriceErrors, transferPrices } from './lib/prices.mjs';
 import { seoHeadTags, sitemapXml, jsonLdScript, llmsTxt, absoluteUrl } from './lib/seo.mjs';
 import { buildGraph } from './lib/schema.mjs';
 import { loadContent } from './lib/content.mjs';
@@ -71,9 +71,14 @@ const UNCLEANED_DIRS = ['assets', 'docs', 'src', 'tools'];
 const VERSION_LENGTH = 8;
 /** Bytes of a page within which its <meta charset> must end (browsers look for the encoding there). */
 const CHARSET_WITHIN = 1024;
-/** data-tour group of the boat tables and id of the port transfer table (src/partials/fleet.html). */
+/** data-tour group of the boat tables (src/partials/fleet.html). */
 const BOATS_SCOPE = 'boats';
-const TRANSFER_TABLE = 'boats-transfer';
+/** Places of the transfer table (its data-option columns), as llms.txt names them. */
+const TRANSFER_PLACES = {
+  port: 'From the cruise port (Amber Cove or Taíno Bay)',
+  sosua: 'From a hotel in Sosúa',
+  cabarete: 'From a hotel in Cabarete'
+};
 
 /**
  * Output file of a URL path.
@@ -709,16 +714,15 @@ function boatPriceLines(table) {
 }
 
 /**
- * llms.txt lines of the port transfer table: "1 to 8 people: US$160 for the group".
+ * The transfer table for llms.txt, place by place: "1 to 8 people: US$160 for the group".
  * @param {Array<object>} tables - Parsed price tables.
- * @returns {string[]} One line per group size.
+ * @returns {Array<{place: string, lines: string[]}>} One line per group size of each place.
  */
 function transferLines(tables) {
-  const table = tables.find((candidate) => candidate.id === TRANSFER_TABLE);
-  if (!table) return [];
-  return table.rows
-    .filter((row) => row.min !== null && row.max !== null && row.cells[0] !== null)
-    .map((row) => `${row.min} to ${row.max} people: ${formatUsd(row.cells[0])} for the group`);
+  return Object.entries(TRANSFER_PLACES).map(([id, place]) => ({
+    place,
+    lines: transferPrices(tables, id).map((row) => `${row.min} to ${row.max} people: ${formatUsd(row.amount)} for the group`)
+  }));
 }
 
 /**

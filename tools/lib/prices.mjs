@@ -7,8 +7,8 @@
  * - data-pricing="charter" tables (one per boat) have a data-charge="flat" row (the whole boat for up to its
  *   data-max people) and a data-charge="extra" row (each extra person); extra rows are add-ons, never a "from"
  *   price; data-deposit is the fixed deposit that books the boat;
- * - the data-pricing="transfer" table (the optional round trip cruise port ↔ Sosúa, one price for the whole group
- *   per size range) is an add-on too: it never counts for "from" prices, price ranges or offers;
+ * - the data-pricing="transfer" table (the optional round trip to Sosúa beach, one price for the whole group per size
+ *   range and place: a column each for port, sosua and cabarete) is an add-on too: it never counts for "from" prices, price ranges or offers;
  * - a cell on offer puts its regular price first, crossed out: <td><s>US$1,200</s> US$1,100</td>. The price
  *   charged is the one outside the <s> (that is what "from" prices, the JSON-LD and the booking form use); the
  *   <s> amount only goes on screen, before the "from" label of a scope whose lowest price is on offer.
@@ -199,6 +199,22 @@ export function wasPriceErrors(tables) {
     .map((price, index) => ({ price, was: row.was[index] }))
     .filter((cell) => cell.was !== null && !(cell.price !== null && cell.was > cell.price))
     .map((cell) => `${table.id}: ${formatUsd(cell.was)} → ${cell.price === null ? 'no price' : formatUsd(cell.price)}`)));
+}
+
+/**
+ * The transfer prices from one place.
+ * @param {PriceTable[]} tables - Parsed tables.
+ * @param {string} place - Column of the transfer table (th data-option): "port", "sosua" or "cabarete".
+ * @returns {Array<{min: number, max: number, amount: number}>} One entry per group size with a price, in table
+ *   order; empty when the table has no such column.
+ */
+export function transferPrices(tables, place) {
+  const table = tables.find((candidate) => candidate.pricing === 'transfer');
+  const column = table ? table.options.indexOf(place) : -1;
+  if (column === -1) return [];
+  return table.rows
+    .filter((row) => row.min !== null && row.max !== null && typeof row.cells[column] === 'number')
+    .map((row) => ({ min: row.min, max: row.max, amount: row.cells[column] }));
 }
 
 /**

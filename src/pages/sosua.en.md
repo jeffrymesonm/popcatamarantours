@@ -24,6 +24,14 @@ Sosúa's bay is shaped like a horseshoe and sheltered by a reef. That is why the
 
 Without a ship to catch, you have the advantage of choosing. Pick the day that suits the group, tell us whether you are morning people or not, and we agree the time when we confirm that the boat is free.
 
+## If you want to be picked up at your hotel
+
+The transfer is optional. We collect your group at your hotel in Sosúa or Cabarete, take you to the beach and drop you back. This is what it costs, for everyone together:
+
+{{transfer-table:hotels}}
+
+Pick your area in the [form]({{page:booking}}), add the transfer, and the estimated total already counts it. If there are more than 45 of you, or you are at the airport or in another area, we quote it on WhatsApp or by email.
+
 ## If you live on the north coast
 
 Not every boat day needs a vacation. Family visiting from abroad, a birthday, a farewell for someone who is moving away, the end of a long project at work: you come to the beach as on any Sunday, and the rest of the day happens on the water. You pay for the boat and share it between as many as you are, so a bigger group makes a smaller bill for each one.
@@ -36,11 +44,11 @@ The airport is so close that the boat can be your first plan or your last one. G
 
 ### Do I need transport if my hotel is in Sosúa?
 
-Probably not. The boats leave from the town's own beach, so depending on the hotel you can walk or take a short taxi ride. If your hotel is further out, ask us for the price of the transfer on [WhatsApp](https://wa.me/18296277733) or by [email](mailto:popcruiseexcursions@gmail.com); it is separate from the price of the boat.
+Probably not. The boats leave from the town's own beach, so depending on the hotel you can walk or take a short taxi ride. If you would rather be picked up, the round trip starts at {{transfer:sosua/8}} for the whole group, separate from the price of the boat; every group size is on this page.
 
 ### How do I get there from Cabarete?
 
-By the coastal road, about 10 minutes. Come on your own and we meet at the beach, or ask for a transfer in the form and we will send you its price on WhatsApp or by email.
+By the coastal road, about 10 minutes. Come on your own and we meet at the beach, or add the transfer in the form, from {{transfer:cabarete/8}} per group, there and back.
 
 ### And from Puerto Plata airport?
 

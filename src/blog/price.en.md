@@ -26,13 +26,17 @@ The third column is the number of people the price covers. The fifth shows what 
 
 For your own sum, put the boat and the number of people in the [booking form]({{page:booking}}): it shows the total before you send anything.
 
-## If you need a ride from the cruise port
+## If you need a ride
 
 The transfer is optional and is charged per group, there and back, between Amber Cove or Taíno Bay and the beach in Sosúa:
 
 {{transfer-table}}
 
-From a hotel or the airport the transfer is separate from the total, and its price depends on where you are. Ask us for it on [WhatsApp](https://wa.me/18296277733) or by [email](mailto:popcruiseexcursions@gmail.com).
+From a hotel in Sosúa or Cabarete the ride is shorter, and it costs this, also per group and there and back:
+
+{{transfer-table:hotels}}
+
+From the airport or another area the transfer is separate from the total, and its price depends on where you are. Ask us for it on [WhatsApp](https://wa.me/18296277733) or by [email](mailto:popcatamarantours@gmail.com).
 
 ## What you get for that
 

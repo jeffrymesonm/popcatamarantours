@@ -23,6 +23,7 @@ const PRICES = {
 };
 const ROWS = [{ min: 1, max: 8, amount: 160 }, { min: 9, max: 15, amount: 195 }, { min: 16, max: 20, amount: 300 },
   { min: 21, max: 28, amount: 375 }, { min: 29, max: 45, amount: 595 }];
+const TRANSFERS = { port: ROWS, sosua: [{ min: 1, max: 15, amount: 75 }], cabarete: [{ min: 1, max: 15, amount: 85 }] };
 
 /** A fake element: attributes, children, listeners, text and the few properties booking.js reads. */
 class FakeElement {
@@ -89,6 +90,7 @@ function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {},
     ship: field('ship'),
     allAboard: field('allAboard'),
     portTransfer: field('portTransfer'),
+    zone: field('zone'),
     hotel: field('hotel'),
     hotelTransfer: field('hotelTransfer'),
     occasion: field('occasion'),
@@ -97,12 +99,12 @@ function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {},
   };
   const radios = ['cruise', 'hotel', 'own'].map((value) => field('origin', { value }));
   const fieldset = new FakeElement('fieldset');
-  const errorBoxes = Object.fromEntries(['boat', 'date', 'people', 'origin', 'allAboard', 'ship', 'hotel', 'name', 'email']
+  const errorBoxes = Object.fromEntries(['boat', 'date', 'people', 'origin', 'allAboard', 'ship', 'zone', 'hotel', 'name', 'email']
     .map((name) => [name, Object.assign(new FakeElement('p', { 'data-error-for': name }), { hidden: true })]));
   const groups = ['cruise', 'hotel'].map((name) => Object.assign(new FakeElement('div', { 'data-origin-group': name }), { hidden: true }));
   const estimate = new FakeElement('div');
   const status = new FakeElement('p');
-  const mailButton = new FakeElement('button', { 'data-booking-email': 'popcruiseexcursions@gmail.com',
+  const mailButton = new FakeElement('button', { 'data-booking-email': 'popcatamarantours@gmail.com',
     'data-formspree-endpoint': 'https://formspree.io/f/test' });
   const mailLabel = new FakeElement('span');
   const emailStep = Object.assign(new FakeElement('div'), { hidden: true });
@@ -149,7 +151,7 @@ function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {},
     clearTimeout: () => {},
     SitePrices: {
       boat: (id) => (Object.prototype.hasOwnProperty.call(PRICES, id) ? PRICES[id] : null),
-      transferRows: () => ROWS,
+      transfers: () => TRANSFERS,
       format: (amount) => `US$${amount.toLocaleString('en-US')}`
     },
     SiteWhatsApp: { open: (message) => sent.push(message), url: () => '' },
@@ -221,7 +223,7 @@ test('choosing an origin after the error clears its red border, its message and 
   assert.equal(page.fieldset.getAttribute('aria-invalid'), null, 'border cleared');
   // Other fields still have errors: the status stays until they are fixed too.
   assert.ok(page.status.textContent.length > 0);
-  for (const [name, value] of [['date', '2099-01-10'], ['people', '10'], ['name', 'Ana'], ['hotel', 'Casa Marina']]) {
+  for (const [name, value] of [['date', '2099-01-10'], ['people', '10'], ['name', 'Ana'], ['zone', 'sosua'], ['hotel', 'Casa Marina']]) {
     page.type(name, value);
   }
   assert.equal(page.status.textContent, '', 'status cleared once every error is fixed');
@@ -252,6 +254,37 @@ test('one extra person reads in the singular in the estimate (English and Spanis
   es.type('boat', 'fp43');
   es.type('people', '16');
   assert.ok(es.estimate.textContent.includes('1 persona adicional × US$25'), es.estimate.textContent);
+});
+
+test('from a hotel, the estimate prices the transfer once the area is chosen, and quotes it from other areas', () => {
+  const page = loadForm({ lang: 'es' });
+  page.type('boat', 'fp43');
+  page.type('people', '10');
+  page.chooseOrigin('hotel');
+  page.elements.hotelTransfer.checked = true;
+  page.type('hotel', 'Velero');
+  assert.ok(page.estimate.textContent.includes('Elige tu zona para ver el precio'), page.estimate.textContent);
+  page.type('zone', 'cabarete');
+  assert.ok(page.estimate.textContent.includes('Transporte | US$85'), page.estimate.textContent);
+  assert.ok(page.estimate.textContent.includes('Total estimado | US$1,185'), page.estimate.textContent);
+  page.type('zone', 'sosua');
+  assert.ok(page.estimate.textContent.includes('Total estimado | US$1,175'), page.estimate.textContent);
+  page.type('zone', 'other');
+  assert.ok(page.estimate.textContent.includes('te lo cotizamos por WhatsApp o correo'), page.estimate.textContent);
+  assert.ok(page.estimate.textContent.includes('Total estimado | US$1,100'), page.estimate.textContent);
+});
+
+test('from a hotel without an area, the form asks for it and sends nothing', () => {
+  const page = loadForm();
+  page.fillBooking();
+  page.chooseOrigin('hotel');
+  page.type('hotel', 'Velero');
+  page.submit();
+  assert.equal(page.errorBoxes.zone.hidden, false, 'area error shown');
+  assert.equal(page.sent.length, 0, 'nothing sent');
+  page.type('zone', 'cabarete');
+  page.submit();
+  assert.equal(page.sent.length, 1);
 });
 
 test('?boat= still preselects a boat over the placeholder', () => {
@@ -388,7 +421,7 @@ test('without formspree.js, "Book by email" still opens the email app with the b
   const page = loadForm({ formspree: false });
   page.fillBooking();
   await page.clickEmail();
-  assert.match(page.location.href, /^mailto:popcruiseexcursions@gmail\.com\?subject=Booking/);
+  assert.match(page.location.href, /^mailto:popcatamarantours@gmail\.com\?subject=Booking/);
   assert.equal(page.emailStep.hidden, true);
   assert.equal(page.emails.length, 0);
 });

@@ -26,13 +26,17 @@ La tercera columna dice a cuántas personas cubre el precio. La quinta, a cuánt
 
 Para hacer tu propia cuenta, pon el barco y el número de personas en el [formulario de reserva]({{page:booking}}): te enseña el total antes de que envíes nada.
 
-## Si necesitas que te busquen en el puerto
+## Si necesitas que te busquen
 
 El traslado es opcional y se cobra por grupo, ida y vuelta, entre Amber Cove o Taíno Bay y la playa de Sosúa:
 
 {{transfer-table}}
 
-Desde un hotel o el aeropuerto el traslado va aparte del total, y su precio depende de dónde estés. Pídenoslo por [WhatsApp](https://wa.me/18296277733) o por [correo](mailto:popcruiseexcursions@gmail.com).
+Desde un hotel de Sosúa o de Cabarete el trayecto es más corto y cuesta esto, también por grupo e ida y vuelta:
+
+{{transfer-table:hotels}}
+
+Desde el aeropuerto u otra zona el traslado va aparte del total, y su precio depende de dónde estés. Pídenoslo por [WhatsApp](https://wa.me/18296277733) o por [correo](mailto:popcatamarantours@gmail.com).
 
 ## Qué recibes por ese precio
 

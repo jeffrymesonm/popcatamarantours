@@ -6,15 +6,16 @@
  * runs this file in Node.
  *
  * BookingValues = { boat, date (YYYY-MM-DD), people (number), origin ('cruise' | 'hotel' | 'own' | ''),
- *   port ('amber-cove' | 'taino-bay' | 'unsure'), ship, allAboard (HH:MM), portTransfer (boolean), hotel,
- *   hotelTransfer (boolean), occasion, name }
+ *   port ('amber-cove' | 'taino-bay' | 'unsure'), ship, allAboard (HH:MM), portTransfer (boolean),
+ *   zone ('sosua' | 'cabarete' | 'other' | ''), hotel, hotelTransfer (boolean), occasion, name }
  * Only the fields of the chosen origin count: a ship typed before switching to "On my own", or the port transfer
  * switched on before choosing "Hotel or airport", neither blocks the booking nor reaches the total or the message.
  *
  * Prices (from SitePrices): a boat costs its flat price for up to `capacity` people, plus `extra` for each person
- * above that (no extra price: no extras). Cruise guests can add the round trip cruise port ↔ Sosúa, priced by group
- * size from the transfer rows; a group above the largest row gets it quoted. Hotel and airport transfers are always
- * quoted on WhatsApp or by email, apart from the total. The deposit is the boat's fixed amount.
+ * above that (no extra price: no extras). The round trip to Sosúa beach can be added from the cruise port and from
+ * the hotels of Sosúa and Cabarete, priced by group size from the transfer rows of that place; a group above the
+ * largest row gets it quoted. From the airport or any other area it is always quoted on WhatsApp or by email, apart
+ * from the total. The deposit is the boat's fixed amount.
  *
  * Exposes window.SiteBookingCore = { todayIn, quoteBoat, quoteTransfer, estimate, validate, messageLines,
  *   boatFromQuery }.
@@ -26,6 +27,9 @@
   var MAX_PEOPLE = 50;
   var ORIGINS = ['cruise', 'hotel', 'own'];
   var PORTS = ['amber-cove', 'taino-bay', 'unsure'];
+  /** Areas a hotel can be in: the priced ones have their own column in the transfer table; "other" is quoted. */
+  var PRICED_ZONES = ['sosua', 'cabarete'];
+  var ZONES = PRICED_ZONES.concat('other');
   var DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
   var TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 
@@ -66,8 +70,8 @@
   }
 
   /**
-   * Price of the port transfer for a group.
-   * @param {Array<{min: number, max: number, amount: number}>} rows - Transfer rows by group size.
+   * Price of the transfer from one place for a group.
+   * @param {Array<{min: number, max: number, amount: number}>} rows - Transfer rows of that place, by group size.
    * @param {number} people - Group size.
    * @returns {{state: 'priced', amount: number}|{state: 'quote', max: number}} The price of the row covering the
    *   group, or "quote" with the largest group the table prices.
@@ -82,19 +86,35 @@
   }
 
   /**
+   * The transfer of a booking, priced from the place the visitor comes from.
+   * @param {object} values - BookingValues.
+   * @param {Object<string, Array<{min: number, max: number, amount: number}>>} transfers - Transfer rows by place
+   *   (port, sosua, cabarete).
+   * @returns {object} The transfer of estimate().
+   */
+  function transferOf(values, transfers) {
+    if (values.origin === 'cruise' && values.portTransfer) return quoteTransfer(transfers.port, values.people);
+    if (values.origin === 'hotel' && values.hotelTransfer) {
+      if (isOneOf(PRICED_ZONES, values.zone)) return quoteTransfer(transfers[values.zone], values.people);
+      return isOneOf(ZONES, values.zone) ? { state: 'quote', max: null } : { state: 'zone' };
+    }
+    return { state: 'none' };
+  }
+
+  /**
    * The estimate shown under the form and written in the message.
    * @param {object} values - BookingValues.
    * @param {{flat: number, capacity: number, extra: number|null, deposit: number}} price - The chosen boat's prices.
-   * @param {Array<{min: number, max: number, amount: number}>} rows - Transfer rows.
+   * @param {Object<string, Array<{min: number, max: number, amount: number}>>} transfers - Transfer rows by place
+   *   (port, sosua, cabarete).
    * @returns {{boat: object, transfer: object, total: number, deposit: number}} boat = quoteBoat(); transfer =
-   *   {state: 'none'} | {state: 'priced', amount} | {state: 'quote', max: number|null} (null: a hotel or airport
-   *   transfer, never priced here); total = boat total plus a priced transfer; deposit = the boat's.
+   *   {state: 'none'} | {state: 'priced', amount} | {state: 'quote', max: number|null} (null: from the airport or
+   *   another area, never priced here) | {state: 'zone'} (switched on before choosing the area, which the form
+   *   requires); total = boat total plus a priced transfer; deposit = the boat's.
    */
-  function estimate(values, price, rows) {
+  function estimate(values, price, transfers) {
     var boat = quoteBoat(price, values.people);
-    var transfer = { state: 'none' };
-    if (values.origin === 'cruise' && values.portTransfer) transfer = quoteTransfer(rows, values.people);
-    if (values.origin === 'hotel' && values.hotelTransfer) transfer = { state: 'quote', max: null };
+    var transfer = transferOf(values, transfers);
     return {
       boat: boat,
       transfer: transfer,
@@ -155,7 +175,10 @@
       if (!clean(values.ship)) errors.ship = 'booking.error.ship';
       if (!TIME.test(clean(values.allAboard))) errors.allAboard = 'booking.error.allAboard';
     }
-    if (values.origin === 'hotel' && !clean(values.hotel)) errors.hotel = 'booking.error.hotel';
+    if (values.origin === 'hotel') {
+      if (!isOneOf(ZONES, values.zone)) errors.zone = 'booking.error.zone';
+      if (!clean(values.hotel)) errors.hotel = 'booking.error.hotel';
+    }
     if (!clean(values.name)) errors.name = 'booking.error.name';
     return errors;
   }
@@ -192,7 +215,9 @@
         time: clean(values.allAboard)
       });
     } else if (values.origin === 'hotel') {
-      from = fill(t('booking.msg.fromHotel'), { hotel: clean(values.hotel) });
+      from = isOneOf(PRICED_ZONES, values.zone)
+        ? fill(t('booking.msg.fromZone'), { zone: t('booking.zone.' + values.zone), hotel: clean(values.hotel) })
+        : fill(t('booking.msg.fromHotel'), { hotel: clean(values.hotel) });
     }
 
     var boat = result.boat;
@@ -216,7 +241,8 @@
       line('booking.msg.from', from)
     ];
     if (result.transfer.state === 'priced') {
-      lines.push(line('booking.msg.transfer', fill(t('booking.msg.transferPriced'), { amount: format(result.transfer.amount) })));
+      var pricedKey = values.origin === 'cruise' ? 'booking.msg.transferPriced' : 'booking.msg.transferPricedHotel';
+      lines.push(line('booking.msg.transfer', fill(t(pricedKey), { amount: format(result.transfer.amount) })));
     } else if (result.transfer.state === 'quote') {
       lines.push(line('booking.msg.transfer', t('booking.msg.transferQuote')));
     }

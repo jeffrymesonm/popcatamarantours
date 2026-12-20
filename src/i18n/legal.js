@@ -43,7 +43,7 @@ window.SITE_TRANSLATIONS.en = Object.assign(window.SITE_TRANSLATIONS.en || {}, {
   'terms.prices.title': 'Prices',
   'terms.prices.text': 'Amounts are in US dollars (US$) and cover the whole boat, not each person, for a 4-hour trip from Sosúa beach. Each boat has a fixed price for up to 15 people (20 on the Libreterre), plus an extra for every additional person; both appear on the boat’s sheet. The figure in the form is a guide until we confirm the booking.',
   'terms.transport.title': 'Transfers',
-  'terms.transport.text': 'The boat price does not include transfers. Cruise passengers can add the round trip between the port (Amber Cove or Taíno Bay) and Sosúa beach, priced by group size; for more than 45 people we quote it separately. From hotels or airports, the transfer is separate from the total and is quoted on WhatsApp or by email.',
+  'terms.transport.text': 'The boat price does not include transfers. You can add the round trip to Sosúa beach from the cruise port (Amber Cove or Taíno Bay) or from a hotel in Sosúa or Cabarete; its price depends on the place and the group size, and for more than 45 people we quote it separately. From airports or other areas, the transfer is separate from the total and is quoted on WhatsApp or by email.',
   'terms.payment.title': 'Deposit and balance',
   'terms.payment.text': 'A fixed deposit, shown on each boat’s sheet, secures your booking. You pay it with PayPal, Zelle or Cash App once we confirm availability, and the balance in person on the day of the trip. Nothing is paid on the website.',
   'terms.cancel.title': 'Cancellations and refunds',

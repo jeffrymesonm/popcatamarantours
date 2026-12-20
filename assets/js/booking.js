@@ -3,7 +3,7 @@
  *
  * - Reads the form into a BookingValues object, shows the field group of the origin chosen (cruise ship, or hotel
  *   and airport; "on my own" has none) and keeps a live estimate under the form: the boat, the extra people, the
- *   port transfer or "we quote it", the total and the boat's deposit. Prices come from the page's price tables
+ *   transfer or "we quote it", the total and the boat's deposit. Prices come from the page's price tables
  *   through SitePrices (prices.js); the arithmetic is SiteBookingCore.estimate.
  * - "Book on WhatsApp" (the submit button, also Enter) and "Book by email" ([data-booking-email]) validate the form
  *   (only the chosen origin's fields count), show the errors in the page language and focus the first one. The booking
@@ -148,6 +148,7 @@
       ship: fields.ship.value,
       allAboard: fields.allAboard.value,
       portTransfer: fields.portTransfer.checked,
+      zone: fields.zone.value,
       hotel: fields.hotel.value,
       hotelTransfer: fields.hotelTransfer.checked,
       occasion: fields.occasion.value,
@@ -202,7 +203,7 @@
       estimateBox.appendChild(hint);
       return;
     }
-    var result = core.estimate(values, price, prices.transferRows());
+    var result = core.estimate(values, price, prices.transfers());
     var list = document.createElement('dl');
     list.className = 'booking-estimate__list';
     addRow(list, fill(t('booking.est.boat'), { capacity: result.boat.capacity }), prices.format(result.boat.flat));
@@ -217,6 +218,8 @@
       addRow(list, t('booking.est.transfer'), result.transfer.max === null
         ? t('booking.est.transferQuote')
         : fill(t('booking.est.transferQuoteMax'), { max: result.transfer.max }));
+    } else if (result.transfer.state === 'zone') {
+      addRow(list, t('booking.est.transfer'), t('booking.est.transferZone'));
     }
     addRow(list, t('booking.est.total'), prices.format(result.total), 'total');
     addRow(list, t('booking.est.deposit'), prices.format(result.deposit), 'deposit');
@@ -292,7 +295,7 @@
     var names = Object.keys(errors);
     if (!names.length) return values;
     renderStatus('booking.status.errors', true);
-    var order = ['boat', 'date', 'people', 'origin', 'allAboard', 'ship', 'hotel', 'name', 'email'];
+    var order = ['boat', 'date', 'people', 'origin', 'allAboard', 'ship', 'zone', 'hotel', 'name', 'email'];
     var first = order.filter(function (name) { return names.indexOf(name) > -1; })[0];
     var target = first === 'origin' ? form.querySelector('input[name="origin"]') : fields[first];
     if (target && target.focus) target.focus();
@@ -318,7 +321,7 @@
    * @returns {string} The text.
    */
   function message(values) {
-    var result = core.estimate(values, prices.boat(values.boat), prices.transferRows());
+    var result = core.estimate(values, prices.boat(values.boat), prices.transfers());
     return core.messageLines(values, result, {
       t: tm,
       format: prices.format,

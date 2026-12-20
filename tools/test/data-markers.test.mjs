@@ -38,6 +38,11 @@ test('the transfer price of "up to n people", only when the table has a row that
   assert.deepEqual(fill('{{transfer:7}} {{transfer:46}} {{transfer:x}}').unknown, ['transfer:46', 'transfer:7', 'transfer:x']);
 });
 
+test('the transfer price from the hotels of Sosúa and Cabarete', () => {
+  assert.equal(fill('{{transfer:sosua/8}} {{transfer:cabarete/8}} {{transfer:cabarete/45}}').html, 'US$50 US$65 US$225');
+  assert.deepEqual(fill('{{transfer:sosua/7}} {{transfer:nope/8}}').unknown, ['transfer:nope/8', 'transfer:sosua/7']);
+});
+
 test('unknown markers, boats, pages and group sizes are reported, not filled', () => {
   const { html, unknown } = fill('{{price:nope}} {{page:nope}} {{prize:fp43}} {{total:fp43/99}} {{total:fp43}}');
   assert.equal(unknown.length, 5, unknown.join(', '));
@@ -56,6 +61,16 @@ test('boats-table replaces its paragraph: six rows with the numbers of the table
   assert.equal(rows.length, 6);
   assert.equal(rows[0], "Fountaine Pajot 43'|Catamaran|15|US$1,100|US$74|US$25|US$400|");
   assert.match(html, /<th scope="row"><a href="\.\.\/boats\/viking-48\/">Viking 48'<\/a><\/th>/);
+});
+
+test('transfer-table:hotels: Sosúa and Cabarete side by side, in both languages', () => {
+  const en = fill('<p>{{transfer-table:hotels}}</p>').html;
+  assert.doesNotMatch(en, /<p>/);
+  assert.equal((en.match(/<tr><th scope="row">/g) || []).length, 5);
+  assert.match(en, /From Sosúa<\/th><th scope="col">From Cabarete/);
+  assert.match(en, /16 to 20 people<\/th><td>US\$100<\/td><td>US\$120/);
+  const es = fillDataMarkers('<p>{{transfer-table:hotels}}</p>', markerResolver({ tables, boats: BOATS, pageUrl, lang: 'es' })).html;
+  assert.match(es, /29 a 45 personas<\/th><td>US\$195<\/td><td>US\$225/);
 });
 
 test('transfer-table: five group sizes, in both languages', () => {

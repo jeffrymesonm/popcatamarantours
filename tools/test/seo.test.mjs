@@ -20,7 +20,7 @@ const SITE = {
   origin: ORIGIN,
   phone: '+1-829-627-7733',
   phoneDisplay: '+1 (829) 627-7733',
-  email: 'popcruiseexcursions@gmail.com',
+  email: 'popcatamarantours@gmail.com',
   whatsappUrl: 'https://wa.me/18296277733',
   logo: 'assets/img/logo.webp',
   image: 'assets/img/og-image.jpg',
@@ -79,7 +79,7 @@ test('llmsTxt lists the business, the boats with their prices, the transport and
       description: 'A 52-foot sailing catamaran with a jacuzzi.',
       priceLines: ['US$1,250 for the whole boat (up to 20 people), +US$25 per extra person; US$550 deposit to book']
     }],
-    transport: ['1 to 8 people: US$160 for the group'],
+    transport: [{ place: 'From the port', lines: ['1 to 8 people: US$160 for the group'] }],
     languages: [{ title: 'Español', url: 'https://popcatamarantours.com/es/' }],
     faq: [{ q: 'Is the price per person or for the boat?', a: 'For the whole boat.' }]
   });
@@ -88,8 +88,8 @@ test('llmsTxt lists the business, the boats with their prices, the transport and
   assert.ok(text.includes('## Private boats'), text);
   assert.ok(text.includes('[Libreterre · Privilege 52\'](https://popcatamarantours.com/#boat-libreterre-card)'), text);
   assert.ok(text.includes('  - US$1,250 for the whole boat (up to 20 people), +US$25 per extra person; US$550 deposit to book'), text);
-  assert.ok(text.includes('## Transport from the cruise port'), text);
-  assert.ok(text.includes('- 1 to 8 people: US$160 for the group'), text);
+  assert.ok(text.includes('## Round-trip transport to Sosúa beach'), text);
+  assert.ok(text.includes('- From the port:\n  - 1 to 8 people: US$160 for the group'), text);
   assert.ok(!text.includes('## Cruise ports'), text);
   assert.ok(!text.includes('## Tours'), text);
   assert.ok(text.includes('https://popcatamarantours.com/es/'), text);
@@ -98,7 +98,7 @@ test('llmsTxt lists the business, the boats with their prices, the transport and
 
 test('llmsTxt lists the plans and the guides, each with its description, between the transport and the questions', () => {
   const text = llmsTxt({
-    site: SITE, summary: 'S', boats: [], transport: ['1 to 8 people: US$160 for the group'],
+    site: SITE, summary: 'S', boats: [], transport: [{ place: 'From the port', lines: ['1 to 8 people: US$160 for the group'] }],
     topics: [{ name: 'Sosúa', url: `${ORIGIN}/catamaran-sosua/`, description: 'From Sosúa.' }],
     guides: [{ name: 'Prices', url: `${ORIGIN}/blog/price/`, description: 'What it costs.' }], languages: [], faq: []
   });

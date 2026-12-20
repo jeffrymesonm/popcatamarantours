@@ -272,6 +272,16 @@ test('port pages start the form on their port and show the transfer table; the o
   }
 });
 
+test('the Sosúa pages and the price guide show the transfer from the hotels of Sosúa and Cabarete', () => {
+  for (const urlPath of [...TOPIC_URLS.sosua, ...GUIDE_URLS['guide-price']]) {
+    const prose = page(urlPath).split('class="prose"')[1].split('</section>')[0];
+    const table = [...prose.matchAll(/<table>[\s\S]*?<\/table>/g)].map((match) => match[0]).find((item) => /(?:From|Desde) Cabarete/.test(item));
+    assert.ok(table, `${urlPath}: table`);
+    const amounts = [...table.matchAll(/<td>US\$(\d+)<\/td><td>US\$(\d+)<\/td>/g)].map((match) => [Number(match[1]), Number(match[2])]);
+    assert.deepEqual(amounts, [[50, 65], [75, 85], [100, 120], [150, 150], [195, 225]], urlPath);
+  }
+});
+
 test('port pages state the time to Sosúa and the cruise lines of that port', () => {
   const facts = {
     'amber-cove': [/45 min/, /Carnival/, /Princess/, /Holland America/],
@@ -408,7 +418,7 @@ test('llms.txt: boats, plans and guides link every English page once, with the q
     if (id === 'home') continue;
     assert.equal(text.split(`(${ORIGIN}${urlPath})`).length - 1, 1, `${id} (${lang}) is linked once`);
   }
-  const order = ['## Private boats', '## Transport from the cruise port', '## Plan your day', '## Guides', '## Booking and policies', '## Other languages'].map((title) => text.indexOf(`\n${title}\n`));
+  const order = ['## Private boats', '## Round-trip transport to Sosúa beach', '## Plan your day', '## Guides', '## Booking and policies', '## Other languages'].map((title) => text.indexOf(`\n${title}\n`));
   assert.ok(order.every((at, index) => at > 0 && (index === 0 || at > order[index - 1])), `sections in order: ${order}`);
   const guides = text.split('## Guides')[1].split('\n## ')[0];
   for (const id of Object.keys(GUIDE_URLS)) {

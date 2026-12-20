@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { parsePriceTables, minPrice } from '../lib/prices.mjs';
+import { parsePriceTables, minPrice, transferPrices } from '../lib/prices.mjs';
 import { fakeDocument } from './fake-dom.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -42,11 +42,23 @@ test('boat(): a table without an extra row has no extra price', () => {
   assert.equal(loadSitePrices(html).boat('fp43').extra, null);
 });
 
-test('transferRows(): the five group sizes of the port transport', () => {
-  assert.deepEqual(Array.from(loadSitePrices(fleet).transferRows(), (row) => ({ ...row })), [
-    { min: 1, max: 8, amount: 160 }, { min: 9, max: 15, amount: 195 }, { min: 16, max: 20, amount: 300 },
-    { min: 21, max: 28, amount: 375 }, { min: 29, max: 45, amount: 595 }
-  ]);
+test('transfers(): five group sizes from the port, Sosúa and Cabarete, the same the build reads', () => {
+  const transfers = loadSitePrices(fleet).transfers();
+  const expected = { port: [160, 195, 300, 375, 595], sosua: [50, 75, 100, 150, 195], cabarete: [65, 85, 120, 150, 225] };
+  assert.deepEqual(Object.keys(transfers), Object.keys(expected));
+  for (const [place, amounts] of Object.entries(expected)) {
+    const rows = Array.from(transfers[place], (row) => ({ ...row }));
+    assert.deepEqual(rows.map((row) => [row.min, row.max]), [[1, 8], [9, 15], [16, 20], [21, 28], [29, 45]], place);
+    assert.deepEqual(rows.map((row) => row.amount), amounts, place);
+    assert.deepEqual(transferPrices(parsePriceTables(fleet), place), rows, place);
+  }
+});
+
+test('transfers(): no table, or a place without its column, gives no prices', () => {
+  assert.equal(loadSitePrices('<p>x</p>').transfers().sosua.length, 0);
+  const withoutCabarete = fleet.replace(' data-option="cabarete"', '');
+  assert.equal(loadSitePrices(withoutCabarete).transfers().cabarete.length, 0);
+  assert.deepEqual(transferPrices(parsePriceTables(withoutCabarete), 'cabarete'), []);
 });
 
 test('format(): the tables\' own format', () => {

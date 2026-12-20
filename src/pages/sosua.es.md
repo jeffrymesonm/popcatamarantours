@@ -24,6 +24,14 @@ La bahía de Sosúa tiene forma de herradura y la protege un arrecife. Por eso e
 
 Sin un crucero que alcanzar, tienes la ventaja de escoger. Elige el día que le venga bien al grupo, dinos si son de madrugar o no, y la hora la acordamos cuando te confirmemos que el barco está libre.
 
+## Si quieres que te busquemos en el hotel
+
+El traslado es opcional. Te recogemos con tu grupo en tu hotel de Sosúa o de Cabarete, te llevamos a la playa y te dejamos de vuelta. Cuesta esto, entre todos:
+
+{{transfer-table:hotels}}
+
+Marca tu zona en el [formulario]({{page:booking}}), agrega el transporte y el total estimado ya lo trae sumado. Si son más de 45, o si estás en el aeropuerto o en otra zona, te lo cotizamos por WhatsApp o por correo.
+
 ## Si vives en la costa norte
 
 No hace falta estar de vacaciones para un día de barco. La familia que viene de visita, un cumpleaños, la despedida de alguien que se muda, el final de un proyecto largo en el trabajo: llegas a la playa como cualquier domingo y el resto del día pasa en el agua. Pagas el barco y lo repartes entre los que sean, así que cuantos más van, menos le toca a cada uno.
@@ -36,11 +44,11 @@ El aeropuerto queda tan cerca que el barco puede ser tu primer plan o el último
 
 ### ¿Necesito transporte si mi hotel está en Sosúa?
 
-Lo más probable es que no. Los barcos salen de la playa del pueblo, así que, según el hotel, puedes llegar caminando o en un taxi corto. Si tu hotel queda más lejos, pídenos el precio del traslado por [WhatsApp](https://wa.me/18296277733) o por [correo](mailto:popcruiseexcursions@gmail.com); va aparte del precio del barco.
+Lo más probable es que no. Los barcos salen de la playa del pueblo, así que, según el hotel, puedes llegar caminando o en un taxi corto. Si prefieres que te busquemos, la ida y vuelta sale desde {{transfer:sosua/8}} por grupo, aparte del precio del barco; en esta página está cada tamaño de grupo.
 
 ### ¿Cómo llego desde Cabarete?
 
-Por la carretera de la costa, en unos 10 minutos. Ven por tu cuenta y nos encontramos en la playa, o pide el transporte en el formulario y te mandamos su precio por WhatsApp o por correo.
+Por la carretera de la costa, en unos 10 minutos. Ven por tu cuenta y nos encontramos en la playa, o agrega el transporte en el formulario, desde {{transfer:cabarete/8}} por grupo, ida y vuelta.
 
 ### ¿Y desde el aeropuerto de Puerto Plata?
 

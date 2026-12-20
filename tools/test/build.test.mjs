@@ -209,8 +209,10 @@ test('llms.txt lists the six boats with price, extra person and deposit, and the
     "Fountaine Pajot 43'](https://popcatamarantours.com/boats/fountaine-pajot-43/)",
     'US$1,250 for the whole boat (up to 20 people), +US$25 per extra person; US$550 deposit to book',
     'US$1,300 for the whole boat (up to 15 people), +US$30 per extra person; US$700 deposit to book',
-    '- 1 to 8 people: US$160 for the group',
-    '- 29 to 45 people: US$595 for the group'
+    '- From the cruise port (Amber Cove or Taíno Bay):\n  - 1 to 8 people: US$160 for the group',
+    '- 29 to 45 people: US$595 for the group\n- From a hotel in Sosúa:\n  - 1 to 8 people: US$50 for the group',
+    '- 29 to 45 people: US$195 for the group\n- From a hotel in Cabarete:\n  - 1 to 8 people: US$65 for the group',
+    '- 29 to 45 people: US$225 for the group'
   ]) {
     assert.ok(text.includes(line), line);
   }
@@ -306,6 +308,18 @@ test('every page links the site icons with paths that resolve from its folder', 
       assert.ok(fs.existsSync(path.join(ROOT, path.posix.normalize(path.posix.join(path.posix.dirname(file), icon)))), `${icon} exists`);
     }
   }
+});
+
+test('the logo is in the header and the footer of every page, on the 404 page and in the JSON-LD', () => {
+  for (const file of sitePages()) {
+    const html = read(file);
+    const header = html.split('<header')[1].split('</header>')[0];
+    const footer = html.split('<footer')[1].split('</footer>')[0];
+    for (const [name, part] of [['header', header], ['footer', footer]]) assert.match(part, /<img [^>]*src="[./]*assets\/img\/logo-badge\.webp"/, `${file}: ${name}`);
+    assert.match(header.replace(/<[^>]+>/g, ''), /Pop Catamaran Tours/, `${file}: the name is still text`);
+    assert.equal(graphOf(html).find((node) => node['@type'] === 'TravelAgency').logo, `${ORIGIN}/assets/img/logo.jpg`, file);
+  }
+  assert.ok(read('404.html').includes('src="/assets/img/logo-badge.webp"'));
 });
 
 test('the statement and the hero photo exist at the sizes the markup says', () => {
@@ -463,7 +477,7 @@ test('booking form: method="dialog", boats in fleet order, origin radios with no
     const radios = [...form.matchAll(/<input\b[^>]*\bname="origin"[^>]*>/g)].map((match) => match[0]);
     assert.deepEqual(radios.map((radio) => radio.match(/value="([^"]+)"/)[1]), ['cruise', 'hotel', 'own'], `${file}: origins`);
     assert.ok(radios.every((radio) => !/\schecked\b/.test(radio)), `${file}: no origin preselected`);
-    for (const name of ['date', 'people', 'name', 'occasion', 'ship', 'allAboard', 'port', 'portTransfer', 'hotel', 'hotelTransfer']) {
+    for (const name of ['date', 'people', 'name', 'occasion', 'ship', 'allAboard', 'port', 'portTransfer', 'zone', 'hotel', 'hotelTransfer']) {
       assert.match(form, new RegExp(`\\sname="${name}"`), `${file}: field ${name}`);
     }
     assert.doesNotMatch(html, /paypal\.com|data-paypal/i, `${file}: no PayPal`);
@@ -471,7 +485,7 @@ test('booking form: method="dialog", boats in fleet order, origin radios with no
   }
 });
 
-test('booking form: cruise fields (port, ship, all aboard, port transfer) and hotel fields (hotel, transfer) start hidden', () => {
+test('booking form: cruise fields (port, ship, all aboard, port transfer) and hotel fields (area, hotel, transfer) start hidden', () => {
   for (const file of MAIN_PAGES) {
     const form = bookingForm(read(file));
     assert.ok(/<div class="booking-group" data-origin-group="cruise" hidden>/.test(form), `${file}: cruise group hidden`);
@@ -479,7 +493,7 @@ test('booking form: cruise fields (port, ship, all aboard, port transfer) and ho
     const cruisePart = form.split('data-origin-group="cruise"')[1].split('data-origin-group="hotel"')[0];
     for (const name of ['port', 'ship', 'allAboard', 'portTransfer']) assert.match(cruisePart, new RegExp(`\\sname="${name}"`), `${file}: ${name} in the cruise group`);
     const hotelPart = form.split('data-origin-group="hotel"')[1];
-    for (const name of ['hotel', 'hotelTransfer']) assert.match(hotelPart, new RegExp(`\\sname="${name}"`), `${file}: ${name} in the hotel group`);
+    for (const name of ['zone', 'hotel', 'hotelTransfer']) assert.match(hotelPart, new RegExp(`\\sname="${name}"`), `${file}: ${name} in the hotel group`);
     assert.match(form, /<option value="unsure" selected/, `${file}: port defaults to "not sure yet"`);
     assert.match(form, /<input\b[^>]*\sname="people"[^>]*\smin="1"[^>]*\smax="50"/, `${file}: 1 to 50 people`);
   }
@@ -490,9 +504,9 @@ test('without JavaScript the WhatsApp and email buttons still reach the business
     const html = read(file);
     const booking = html.split('id="booking"')[1].split('</section>')[0];
     assert.match(booking, /<a\b[^>]*href="https:\/\/wa\.me\/18296277733"/, `${file}: WhatsApp link`);
-    assert.match(booking, /<a\b[^>]*href="mailto:popcruiseexcursions@gmail\.com"/, `${file}: email link`);
+    assert.match(booking, /<a\b[^>]*href="mailto:popcatamarantours@gmail\.com"/, `${file}: email link`);
     assert.match(booking, /<button class="contact-form__submit" type="submit"/, `${file}: WhatsApp button`);
-    assert.match(booking, /<button\b[^>]*type="button"[^>]*data-booking-email="popcruiseexcursions@gmail\.com"/, `${file}: email button`);
+    assert.match(booking, /<button\b[^>]*type="button"[^>]*data-booking-email="popcatamarantours@gmail\.com"/, `${file}: email button`);
     assert.match(booking, /<noscript>/, `${file}: no-JS note`);
   }
 });
@@ -591,7 +605,7 @@ test('404.html: generated, noindex, root-absolute links, both home pages and bot
   assert.ok(html.split('\n')[1].includes('GENERATED'), 'banner');
   assert.match(html, /<meta name="robots" content="noindex">/);
   assert.ok(html.includes('href="/"') && html.includes('href="/es/"'), 'both home pages');
-  assert.ok(html.includes('https://wa.me/18296277733') && html.includes('mailto:popcruiseexcursions@gmail.com'), 'contact');
+  assert.ok(html.includes('https://wa.me/18296277733') && html.includes('mailto:popcatamarantours@gmail.com'), 'contact');
   const urls = [...html.matchAll(/\s(?:src|href)="([^"]*)"/g)].map((match) => match[1]);
   assert.deepEqual(urls.filter((url) => !/^(?:\/(?!\/)|https:\/\/|mailto:)/.test(url)), [], 'root-absolute');
   assert.ok(!result.files.includes('404.html') || !read('sitemap.xml').includes('404'), 'not in the sitemap');

@@ -81,16 +81,29 @@
                 </label>
               </div>
 
+              <!-- The areas with a price are the columns of the transfer table (fleet.html); "other" is quoted. -->
               <div class="booking-group" data-origin-group="hotel" hidden>
-                <div class="booking-field">
-                  <label class="booking-field__label" for="booking-hotel" data-i18n="booking.hotel">Hotel o zona donde te quedas</label>
-                  <input class="field" id="booking-hotel" name="hotel" type="text" maxlength="120" autocomplete="off" aria-describedby="booking-hotel-error">
-                  <p class="booking-field__error" id="booking-hotel-error" data-error-for="hotel" hidden></p>
+                <div class="booking-form__row">
+                  <div class="booking-field">
+                    <label class="booking-field__label" for="booking-zone" data-i18n="booking.zone">Zona</label>
+                    <select class="field field--select" id="booking-zone" name="zone" aria-describedby="booking-zone-error">
+                      <option value="" selected disabled data-i18n="booking.zonePlaceholder">Elige tu zona</option>
+                      <option value="sosua">Sosúa</option>
+                      <option value="cabarete">Cabarete</option>
+                      <option value="other" data-i18n="booking.zoneOther">Aeropuerto u otra zona</option>
+                    </select>
+                    <p class="booking-field__error" id="booking-zone-error" data-error-for="zone" hidden></p>
+                  </div>
+                  <div class="booking-field">
+                    <label class="booking-field__label" for="booking-hotel" data-i18n="booking.hotel">Hotel o lugar donde te quedas</label>
+                    <input class="field" id="booking-hotel" name="hotel" type="text" maxlength="120" autocomplete="off" aria-describedby="booking-hotel-error">
+                    <p class="booking-field__error" id="booking-hotel-error" data-error-for="hotel" hidden></p>
+                  </div>
                 </div>
                 <label class="switch">
                   <input type="checkbox" name="hotelTransfer">
                   <span class="switch__track" aria-hidden="true"></span>
-                  <span data-i18n="booking.hotelTransfer">Necesito transporte hasta Sosúa</span>
+                  <span data-i18n="booking.hotelTransfer">Agregar el transporte ida y vuelta a la playa de Sosúa</span>
                 </label>
               </div>
 
@@ -127,7 +140,7 @@
                   <p class="booking-field__hint" id="booking-email-hint" data-i18n="booking.emailHint">Te respondemos a este correo para confirmar el barco.</p>
                   <p class="booking-field__error" id="booking-email-error" data-error-for="email" hidden></p>
                 </div>
-                <button class="booking-form__email" type="button" data-booking-email="popcruiseexcursions@gmail.com" data-formspree-endpoint="https://formspree.io/f/xljnwqpw">
+                <button class="booking-form__email" type="button" data-booking-email="popcatamarantours@gmail.com" data-formspree-endpoint="https://formspree.io/f/xljnwqpw">
                   <svg aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>
                   <span data-email-label data-i18n="booking.emailButton">Reservar por correo</span>
                 </button>
@@ -162,7 +175,7 @@
                 <a class="booking-card__link" href="https://wa.me/18296277733" target="_blank" rel="noopener" data-wa-link>
                   <svg aria-hidden="true" focusable="false"><use href="#icon-whatsapp"></use></svg>WhatsApp
                 </a>
-                <a class="booking-card__link" href="mailto:popcruiseexcursions@gmail.com">
+                <a class="booking-card__link" href="mailto:popcatamarantours@gmail.com">
                   <svg aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg><span data-i18n="booking.emailLink">Correo</span>
                 </a>
               </div>

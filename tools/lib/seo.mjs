@@ -128,14 +128,14 @@ function pageSection(heading, pages) {
  *     paymentAccepted?: string[]},
  *   summary: string,
  *   boats: Array<{name: string, url: string, description: string, priceLines: string[]}>,
- *   transport: string[],
+ *   transport: Array<{place: string, lines: string[]}>,
  *   topics?: Array<{name: string, url: string, description: string}>,
  *   guides?: Array<{name: string, url: string, description: string}>,
  *   policies?: Array<{title: string, url: string}>,
  *   languages: Array<{title: string, url: string}>,
  *   faq: Array<{q: string, a: string}>
  * }} input
- *   transport = one line per group size of the round trip cruise port ↔ Sosúa; topics = the pages about a cruise
+ *   transport = the round trip to Sosúa beach, one line per group size of each place; topics = the pages about a cruise
  *   port, Sosúa, celebrations and yachts; guides = the blog index and its guides; policies = the legal pages (privacy
  *   policy, booking terms), listed before the booking questions.
  * @returns {string} Markdown document.
@@ -163,11 +163,11 @@ export function llmsTxt({ site, summary, boats, transport, topics = [], guides =
     '',
     ...boatBlocks,
     '',
-    '## Transport from the cruise port',
+    '## Round-trip transport to Sosúa beach',
     '',
-    'Optional round trip between the cruise port (Amber Cove or Taíno Bay) and Sosúa beach, for the whole group. From hotels and the airport it is separate from the total and quoted on WhatsApp or by email.',
+    'Optional, priced for the whole group. From the airport or any other area it is separate from the total and quoted on WhatsApp or by email.',
     '',
-    ...transport.map((line) => `- ${line}`),
+    ...transport.map(({ place, lines }) => `- ${place}:\n${lines.map((line) => `  - ${line}`).join('\n')}`),
     '',
     ...pageSection('Plan your day', topics),
     ...pageSection('Guides', guides),
