@@ -211,7 +211,7 @@ window.SITE_TRANSLATIONS = {
     'faq.7.q': 'Can we celebrate something on board?',
     'faq.7.a': 'Of course: with the boat all to yourselves, it works beautifully for birthdays, bachelorette parties, intimate weddings or a day out with the family. Aboard the Libreterre we can arrange decorations, cake, food, photos and video (just ask).',
     'faq.8.q': 'What if I cancel?',
-    'faq.8.a': 'Cancel 10 or more days ahead and the full amount you paid comes back (100%); with under 10 days’ notice, half of it (50%). If your cruise ship never calls at Puerto Plata, 90%.',
+    'faq.8.a': 'If you cancel 7 or more days ahead, we refund 100% of what you paid; 3 to 6 days ahead, 50%; with less than 72 hours, there is no refund. If the cruise line cancels the call at Puerto Plata, we refund 100%. Cancellations are requested in writing, by WhatsApp or email.',
     'faq.10.q': 'Is there food, drink and a bathroom on board?',
     'faq.10.a': 'Yes, on all six boats. And you are welcome to bring something extra.',
     'faq.11.q': 'Can children come?',

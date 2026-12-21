@@ -4,7 +4,7 @@ description: Paso a paso, del crucero a un barco privado en Sosúa: qué puerto 
 h1: Cómo reservar un barco privado desde tu crucero
 slug: reservar-barco-desde-tu-crucero
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-21
 image: assets/img/boat-fp43-3.webp
 focus: 50% 32%
 ---
@@ -39,11 +39,11 @@ Lleva la tarjeta del crucero y una identificación con foto: te las piden para v
 
 ### ¿Con cuánta antelación reservo?
 
-En cuanto sepas la fecha. Cada barco sale con un solo grupo, y los días más pedidos se pueden llenar. Reservar pronto tiene poco riesgo, ya que una cancelación con diez días o más se reembolsa entera.
+En cuanto sepas la fecha. Cada barco sale con un solo grupo, y los días más pedidos se pueden llenar. Reservar pronto tiene poco riesgo, ya que una cancelación con siete días o más se reembolsa entera.
 
 ### ¿Y si el crucero cambia de ruta?
 
-Si al final no hace escala en Puerto Plata, te devolvemos el 90% de lo que pagaste. Si lo que cambia es el horario, escríbenos en cuanto lo sepas y vemos si la hora del barco se puede mover también.
+Si la naviera cancela la escala en Puerto Plata, te devolvemos el 100% de lo que pagaste. Si lo que cambia es el horario, escríbenos en cuanto lo sepas y vemos si la hora del barco se puede mover también.
 
 ### ¿Tengo que contratarlo con la naviera?
 

@@ -446,14 +446,18 @@ test('FAQ: the same questions on the page and in the JSON-LD FAQPage, in both la
 
 test('the FAQ says availability first, then the deposit, and the cancellation policy', () => {
   const en = sectionOf(read('index.html'), 'faq');
-  for (const fact of ['availability', 'deposit', '10 or more days', '100%', '50%', '90%', 'PayPal, Zelle or Cash App']) {
+  for (const fact of ['availability', 'deposit', 'PayPal, Zelle or Cash App', 'If you cancel 7 or more days ahead, we refund 100% of what you paid',
+    '3 to 6 days ahead, 50%', 'with less than 72 hours, there is no refund', 'If the cruise line cancels the call at Puerto Plata, we refund 100%',
+    'Cancellations are requested in writing, by WhatsApp or email']) {
     assert.ok(en.includes(fact), `EN FAQ: ${fact}`);
   }
   const es = sectionOf(read('es/index.html'), 'faq');
-  for (const fact of ['disponibilidad', 'depósito', '10 días o más', '100%', '50%', '90%']) {
+  for (const fact of ['disponibilidad', 'depósito', 'Si cancelas con 7 días o más de anticipación, te devolvemos el 100% de lo pagado',
+    'de 3 a 6 días antes, el 50%', 'con menos de 72 horas, no hay reembolso', 'Si la naviera cancela la escala en Puerto Plata, te devolvemos el 100%',
+    'La cancelación se pide por escrito, por WhatsApp o por correo']) {
     assert.ok(es.includes(fact), `ES FAQ: ${fact}`);
   }
-  assert.doesNotMatch(en, /weather|rain|storm/i, 'no weather rule (the policy is copied unchanged)');
+  assert.doesNotMatch(en, /weather|rain|storm/i, 'no weather rule (the policy is the client’s, word for word)');
 });
 
 /**
@@ -621,18 +625,58 @@ test('a relative URL in the 404 template stops the build (the page is served at 
 test('booking terms: availability first, deposit per boat, the cancellation policy, no online payment', () => {
   // Amounts stay in the price tables only: the terms point to each boat's sheet for its deposit.
   const en = read('booking-terms/index.html').replace(/&nbsp;/g, ' ').replace(/\u00a0/g, ' ');
-  for (const fact of ['availability', 'fixed deposit', 'each boat’s sheet', '10 or more days', '100%', '50%', '90%',
-    'PayPal, Zelle or Cash App', 'Nothing is paid on the website', 'whole boat']) {
+  for (const fact of ['availability', 'fixed deposit', 'each boat’s sheet', 'PayPal, Zelle or Cash App', 'Nothing is paid on the website',
+    'whole boat']) {
     assert.ok(en.includes(fact), `EN terms: ${fact}`);
   }
   const es = read('es/terminos-de-reserva/index.html').replace(/&nbsp;/g, ' ').replace(/\u00a0/g, ' ');
-  for (const fact of ['disponibilidad', 'depósito fijo', 'ficha de cada barco', '10 días o más', '100%', '50%', '90%',
-    'En este sitio no se paga nada']) {
+  for (const fact of ['disponibilidad', 'depósito fijo', 'ficha de cada barco', 'En este sitio no se paga nada']) {
     assert.ok(es.includes(fact), `ES terms: ${fact}`);
   }
   const text = en.split('<div class="legal">')[1].split('</main>')[0];
   assert.doesNotMatch(text, /US\$\d/, 'no amounts in the terms text (they live in the price tables)');
   assert.doesNotMatch(en, /weather|zipline|combo|buggy/i, 'boats only, no weather rule');
+});
+
+/** The cancellation and refund policy the client confirmed on December 21, 2026: heading, the four cases, then two paragraphs. */
+const CANCELLATION_POLICY = {
+  'booking-terms/index.html': [
+    ['h2', 'Cancellation and refund policy'],
+    ['li', '7 days or more before the tour: 100% refund.'],
+    ['li', '3 to 6 days before the tour: 50% refund.'],
+    ['li', 'Less than 72 hours before the tour: no refunds.'],
+    ['li', 'Cruise port call cancelled: 100% refund if the cruise line cancels the scheduled call at Puerto Plata.'],
+    ['p', 'Important: All cancellation requests must be made in writing (by WhatsApp or email). Refunds are calculated on the total amount paid for the booking.'],
+    ['p', 'Date changes are subject to availability and to approval by Pop Catamaran Tours.']
+  ],
+  'es/terminos-de-reserva/index.html': [
+    ['h2', 'Política de cancelación y reembolso'],
+    ['li', '7 días o más antes de la excursión: reembolso del 100%.'],
+    ['li', 'De 3 a 6 días antes de la excursión: reembolso del 50%.'],
+    ['li', 'Menos de 72 horas antes de la excursión: no se realizarán reembolsos.'],
+    ['li', 'Cancelación de escala del crucero: reembolso del 100% si la naviera cancela la escala programada en Puerto Plata.'],
+    ['p', 'Importante: Todas las solicitudes de cancelación deben presentarse por escrito (por WhatsApp o por correo). Los reembolsos se calculan sobre el importe total pagado por la reserva.'],
+    ['p', 'Los cambios de fecha están sujetos a disponibilidad y a la aprobación de Pop Catamaran Tours.']
+  ]
+};
+
+test('booking terms: the cancellation and refund policy, word for word, its four cases as a list (both languages)', () => {
+  for (const [file, expected] of Object.entries(CANCELLATION_POLICY)) {
+    const section = read(file).split('data-i18n="terms.cancel.title"')[1].split('data-i18n="terms.timing.title"')[0];
+    const shown = [...`<h2 data-i18n="terms.cancel.title"${section}`.matchAll(/<(h2|li|p)\b[^>]*>([^<]*)<\/\1>/g)]
+      .map(([, tag, text]) => [tag, text]);
+    assert.deepEqual(shown, expected, file);
+    assert.match(section, /<ul>\s*<li\b[\s\S]*<\/li>\s*<\/ul>/, `${file}: the cases are a list`);
+  }
+});
+
+test('no page, no JSON-LD and no llms.txt line states the old cancellation policy (10 days, 90%)', () => {
+  const old = /\b(?:10|ten|diez) (?:or more )?d(?:ays|ías)\b|\b90 ?%/i;
+  for (const file of [...sitePages(), 'llms.txt']) {
+    // Text and JSON-LD only: inline styles may hold a 90% that is no policy.
+    const text = read(file).replace(/<[^>]*>/g, ' ');
+    assert.doesNotMatch(text, old, file);
+  }
 });
 
 test('under the booking buttons, booking accepts the terms and the privacy policy (both languages)', () => {

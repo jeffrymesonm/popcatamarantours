@@ -4,7 +4,7 @@ description: Step by step from your ship to a private boat in Sosúa: which port
 h1: How to book a private boat from your cruise
 slug: book-a-boat-from-your-cruise
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-21
 image: assets/img/boat-fp43-3.webp
 focus: 50% 32%
 ---
@@ -39,11 +39,11 @@ Carry your cruise card and a photo ID: you need them to get back into the port. 
 
 ### How early should I book?
 
-As soon as you know your date. Every boat goes out with a single group, so popular days can fill up. Booking early carries little risk, since a cancellation ten or more days ahead gets a full refund.
+As soon as you know your date. Every boat goes out with a single group, so popular days can fill up. Booking early carries little risk, since a cancellation seven or more days ahead gets a full refund.
 
 ### What if the ship changes its route?
 
-If it ends up not calling at Puerto Plata, we return 90% of what you paid. If what changes is the schedule, write to us as soon as you hear, and we will see whether the hour of the boat can move with it.
+If the cruise line cancels the call at Puerto Plata, we return 100% of what you paid. If what changes is the schedule, write to us as soon as you hear, and we will see whether the hour of the boat can move with it.
 
 ### Do I have to go through the cruise line?
 

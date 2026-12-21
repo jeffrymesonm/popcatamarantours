@@ -4,7 +4,7 @@ description: Real prices for a private catamaran or yacht in Puerto Plata: the w
 h1: How much does a private catamaran cost in Puerto Plata?
 slug: private-catamaran-price-puerto-plata
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-21
 image: assets/img/boat-libreterre.webp
 ---
 
@@ -44,7 +44,7 @@ Every boat includes food and drinks, snorkel gear, life jackets and a bathroom o
 
 ## When you pay
 
-Nothing at the moment of booking. First we check that the boat is free on your date. Then you pay the deposit in the table by PayPal, Zelle or Cash App, and the balance in person when you come. Cancel ten days ahead or more and everything you paid comes back; later than that, half.
+Nothing at the moment of booking. First we check that the boat is free on your date. Then you pay the deposit in the table by PayPal, Zelle or Cash App, and the balance in person when you come. Cancel seven days ahead or more and everything you paid comes back; three to six days ahead, half; with less than 72 hours, nothing.
 
 ## Frequently asked questions
 

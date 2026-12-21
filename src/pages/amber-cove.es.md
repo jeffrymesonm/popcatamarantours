@@ -46,4 +46,4 @@ Si agregaste el traslado, en el puerto; si vienes por tu cuenta, en la playa de 
 
 ### ¿Qué pasa si mi crucero no para en Puerto Plata?
 
-Recuperas el 90% de lo que hayas pagado. Los demás casos están en los [términos de reserva]({{page:booking-terms}}).
+Si la naviera cancela la escala en Puerto Plata, recuperas el 100% de lo que hayas pagado. Los demás casos están en los [términos de reserva]({{page:booking-terms}}).

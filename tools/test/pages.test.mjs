@@ -36,6 +36,11 @@ const GUIDE_URLS = {
   'guide-from-your-cruise': ['/blog/book-a-boat-from-your-cruise/', '/es/blog/reservar-barco-desde-tu-crucero/'],
   'guide-what-to-bring': ['/blog/what-to-bring-boat-day/', '/es/blog/que-llevar-dia-en-barco/']
 };
+/** The days the guides were last updated, as each language writes them. */
+const READABLE_DATES = {
+  '2026-12-19': { en: 'December 19, 2026', es: '19 de diciembre de 2026' },
+  '2026-12-21': { en: 'December 21, 2026', es: '21 de diciembre de 2026' }
+};
 /** Boats each topic shows, in order. */
 const TOPIC_BOATS = {
   'amber-cove': BOAT_IDS,
@@ -333,7 +338,7 @@ test('guide JSON-LD: BlogPosting with dates, author and publisher, breadcrumbs a
     assert.equal(crumbs[1].item, blog, urlPath);
     assert.deepEqual(shownQuestions(html), faq.map((item) => item.q), urlPath);
     assert.ok(html.includes('<meta property="og:type" content="article">'), urlPath);
-    assert.match(html, new RegExp(`<time datetime="${meta.updated}">${lang === 'en' ? 'December 19, 2026' : '19 de diciembre de 2026'}</time>`), urlPath);
+    assert.match(html, new RegExp(`<time datetime="${meta.updated}">${READABLE_DATES[meta.updated][lang]}</time>`), urlPath);
   }
 });
 

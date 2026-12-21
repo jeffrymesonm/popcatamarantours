@@ -4,7 +4,7 @@ description: Precios reales de un catamarán o yate privado en Puerto Plata: bar
 h1: ¿Cuánto cuesta un catamarán privado en Puerto Plata?
 slug: precio-catamaran-privado-puerto-plata
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-21
 image: assets/img/boat-libreterre.webp
 ---
 
@@ -44,7 +44,7 @@ Todos los barcos incluyen comida y bebidas, equipo de snorkel, chalecos salvavid
 
 ## Cuándo se paga
 
-Al reservar, nada. Primero comprobamos que el barco esté libre en tu fecha. Después pagas el depósito de la tabla por PayPal, Zelle o Cash App, y el saldo en persona cuando vengas. Si cancelas con diez días de antelación o más, se te devuelve todo lo pagado; con menos, la mitad.
+Al reservar, nada. Primero comprobamos que el barco esté libre en tu fecha. Después pagas el depósito de la tabla por PayPal, Zelle o Cash App, y el saldo en persona cuando vengas. Si cancelas con siete días de antelación o más, se te devuelve todo lo pagado; de tres a seis días antes, la mitad; con menos de 72 horas, nada.
 
 ## Preguntas frecuentes
 

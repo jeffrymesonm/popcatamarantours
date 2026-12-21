@@ -46,4 +46,4 @@ If you added the transfer, at the port; if you come on your own, at Sosúa beach
 
 ### What happens if my ship skips Puerto Plata?
 
-You get back 90% of what you have paid. The other cases are in the [booking terms]({{page:booking-terms}}).
+If the cruise line cancels the call at Puerto Plata, you get back 100% of what you have paid. The other cases are in the [booking terms]({{page:booking-terms}}).

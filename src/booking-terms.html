@@ -4,7 +4,9 @@
   /booking-terms/ (English) and /es/terminos-de-reserva/ (Spanish). Never edit the generated files: change this
   template, then run "node tools/build.mjs". Spanish copy lives here; English in src/i18n/legal.js (terms.* and legal.*).
   Facts only from Pop Cruise's terms for boats: availability first, the fixed deposit of each boat (amounts stay in
-  the price tables, never here), the rest on the day, the transport rules and the cancellation policy unchanged.
+  the price tables, never here), the rest on the day and the transport rules. The cancellation and refund policy is
+  the one the client confirmed on December 21, 2026, word for word (the FAQ, the guides and the Amber Cove page
+  repeat it in short: keep them in step).
 -->
 <html lang="es">
 <head>
@@ -62,12 +64,19 @@
           <h2 data-i18n="terms.payment.title">Depósito y saldo</h2>
           <p data-i18n="terms.payment.text">Tu reserva queda asegurada con un depósito fijo, que está en la ficha de cada barco. Lo pagas con PayPal, Zelle o Cash App cuando te confirmemos la disponibilidad, y el saldo, en persona, el día del paseo. En este sitio no se paga nada.</p>
 
-          <h2 data-i18n="terms.cancel.title">Cancelaciones y devoluciones</h2>
-          <p data-i18n="terms.cancel.text">Cancelando con 10 días o más de antelación recuperas el 100% de lo pagado; con menos de 10 días, el 50%. Si tu crucero no hace escala en Puerto Plata, recuperas el 90%. Para cancelar, avísanos por WhatsApp o por correo.</p>
+          <h2 data-i18n="terms.cancel.title">Política de cancelación y reembolso</h2>
+          <ul>
+            <li data-i18n="terms.cancel.week">7 días o más antes de la excursión: reembolso del 100%.</li>
+            <li data-i18n="terms.cancel.days">De 3 a 6 días antes de la excursión: reembolso del 50%.</li>
+            <li data-i18n="terms.cancel.hours">Menos de 72 horas antes de la excursión: no se realizarán reembolsos.</li>
+            <li data-i18n="terms.cancel.port">Cancelación de escala del crucero: reembolso del 100% si la naviera cancela la escala programada en Puerto Plata.</li>
+          </ul>
+          <p data-i18n="terms.cancel.written">Importante: Todas las solicitudes de cancelación deben presentarse por escrito (por WhatsApp o por correo). Los reembolsos se calculan sobre el importe total pagado por la reserva.</p>
+          <p data-i18n="terms.cancel.changes">Los cambios de fecha están sujetos a disponibilidad y a la aprobación de Pop Catamaran Tours.</p>
 
           <h2 data-i18n="terms.timing.title">Horario</h2>
           <p data-i18n="terms.timing.text">La hora de salida la fijamos contigo al confirmar la disponibilidad. Si vienes en crucero, indícanos tu barco y su hora límite de embarque: organizamos el paseo en torno a ella.</p>
-          <p class="legal__updated" data-i18n="terms.updated">Última actualización: 19 de diciembre de 2026.</p>
+          <p class="legal__updated" data-i18n="terms.updated">Última actualización: 21 de diciembre de 2026.</p>
       </div>
     </div>
   </main>
