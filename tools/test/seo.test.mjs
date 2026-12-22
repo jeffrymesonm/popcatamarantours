@@ -27,7 +27,7 @@ const SITE = {
   priceRange: 'US$12–US$1,300',
   sameAs: [],
   knowsLanguage: ['es', 'en'],
-  areaServed: ['Puerto Plata', 'Amber Cove Cruise Port', 'Taíno Bay Cruise Port']
+  areaServed: [{ name: 'Puerto Plata' }, { name: 'Amber Cove Cruise Port' }, { name: 'Taíno Bay Cruise Port' }]
 };
 
 test('seoHeadTags lists every version plus x-default', () => {

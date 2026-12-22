@@ -1,7 +1,7 @@
 ---
-title: Private Catamaran in Sosúa for Hotel Guests and Locals
-description: Private catamarans and yachts leaving from Sosúa beach: distances from Cabarete and Puerto Plata airport, how to get there and prices for the whole boat.
-h1: Private catamaran in Sosúa
+title: Sosúa Catamaran Rental: Six Private Boats for Your Group
+description: Rent a private catamaran or yacht on Sosúa beach: six boats, 4 hours for your group alone, what the whole boat costs, distances and hotel transfers.
+h1: Private catamaran rental in Sosúa
 image: assets/img/hero-catamaran.webp
 boats: The boats that leave from Sosúa beach
 ---
@@ -17,12 +17,12 @@ Sosúa's bay is shaped like a horseshoe and sheltered by a reef. That is why the
 | Coming from | By road |
 |---|---|
 | A hotel in Sosúa | A few minutes |
-| Cabarete | About 10 minutes (some 8 km) |
+| [Cabarete]({{page:cabarete}}) | 15 to 20 minutes (some 14 km) |
 | Puerto Plata airport (POP) | 10 to 15 minutes (some 9 km) |
-| Taíno Bay cruise port | 30 minutes |
-| Amber Cove cruise port | 45 minutes |
+| [Taíno Bay cruise port]({{page:taino-bay}}) | 30 minutes |
+| [Amber Cove cruise port]({{page:amber-cove}}) | 45 minutes |
 
-Without a ship to catch, you have the advantage of choosing. Pick the day that suits the group, tell us whether you are morning people or not, and we agree the time when we confirm that the boat is free.
+Hotels in the city, Playa Dorada, Costambar and Cofresí are on [the Puerto Plata page]({{page:puerto-plata}}). Without a ship to catch, you have the advantage of choosing. Pick the day that suits the group, tell us whether you are morning people or not, and we agree the time when we confirm that the boat is free.
 
 ## If you want to be picked up at your hotel
 
@@ -48,7 +48,7 @@ Probably not. The boats leave from the town's own beach, so depending on the hot
 
 ### How do I get there from Cabarete?
 
-By the coastal road, about 10 minutes. Come on your own and we meet at the beach, or add the transfer in the form, from {{transfer:cabarete/8}} per group, there and back.
+By the coastal road, in 15 to 20 minutes. Come on your own and we meet at the beach, or add the transfer in the form, from {{transfer:cabarete/8}} per group, there and back.
 
 ### And from Puerto Plata airport?
 

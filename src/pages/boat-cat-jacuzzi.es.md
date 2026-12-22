@@ -1,11 +1,11 @@
 ---
-title: Catamarán con jacuzzi en Sosúa: alquiler privado
-description: Un catamarán privado y espacioso con jacuzzi en la proa, tobogán y terraza. 4 horas desde la playa de Sosúa con comida, bebidas y equipo de snorkel.
-h1: Catamarán con jacuzzi
+title: Blue Sky: catamarán con jacuzzi en Sosúa, alquiler privado
+description: Alquila el Blue Sky, un catamarán privado con jacuzzi en la proa, tobogán y terraza. 4 horas desde la playa de Sosúa con tripulación, comida y bebidas.
+h1: Blue Sky, el catamarán con jacuzzi
 image: assets/img/boat-cat-jacuzzi-6.webp
 ---
 
-El jacuzzi va delante, donde está la vista: el catamarán completo cuesta {{price:cat-jacuzzi}} por 4 horas, con hasta {{capacity:cat-jacuzzi}} invitados, y sale de la playa de Sosúa.
+En el Blue Sky el jacuzzi va delante, donde está la vista. El catamarán completo cuesta {{price:cat-jacuzzi}} por 4 horas, con hasta {{capacity:cat-jacuzzi}} invitados, y sale de la playa de Sosúa.
 
 ## Pensado para celebrar
 
@@ -20,6 +20,10 @@ Suben todos, cada quien busca su rincón y la terraza de arriba es el sitio evid
 Con el barco vienen la tripulación, la comida y las bebidas, el equipo de snorkel y un baño. Trae lo que haga tuyo el día: el pastel de bodas, las camisetas iguales, esa botella que tenías guardada. Si hay que dejar algo montado antes de que lleguen los invitados, avísanos al reservar. Y si aún dudas con el barco, compáralo con [los otros que proponemos para una fiesta]({{page:celebrations}}).
 
 ## Preguntas frecuentes
+
+### ¿Este es el catamarán Blue Sky de Sosúa?
+
+Sí, es el nombre que lleva pintado en el casco; se lee en la primera foto. Aquí lo alquilas completo, solo para tu grupo, y lo organizas con nosotros desde el primer mensaje hasta el día del paseo.
 
 ### ¿Podemos casarnos a bordo?
 

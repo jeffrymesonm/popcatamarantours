@@ -25,12 +25,15 @@ const BOAT_URLS = {
 const TOPIC_URLS = {
   'amber-cove': ['/catamaran-amber-cove/', '/es/catamaran-amber-cove/'],
   'taino-bay': ['/catamaran-taino-bay/', '/es/catamaran-taino-bay/'],
+  'puerto-plata': ['/catamaran-puerto-plata/', '/es/catamaran-puerto-plata/'],
   sosua: ['/catamaran-sosua/', '/es/catamaran-sosua/'],
+  cabarete: ['/catamaran-cabarete/', '/es/catamaran-cabarete/'],
   celebrations: ['/boat-party-sosua/', '/es/fiesta-en-barco-sosua/'],
   yachts: ['/private-yacht-puerto-plata/', '/es/yate-privado-puerto-plata/']
 };
 const BLOG_URLS = { blog: ['/blog/', '/es/blog/'] };
 const GUIDE_URLS = {
+  'guide-private-or-shared': ['/blog/private-or-shared-catamaran-puerto-plata/', '/es/blog/catamaran-privado-o-compartido-puerto-plata/'],
   'guide-price': ['/blog/private-catamaran-price-puerto-plata/', '/es/blog/precio-catamaran-privado-puerto-plata/'],
   'guide-catamaran-or-yacht': ['/blog/catamaran-or-yacht/', '/es/blog/catamaran-o-yate/'],
   'guide-from-your-cruise': ['/blog/book-a-boat-from-your-cruise/', '/es/blog/reservar-barco-desde-tu-crucero/'],
@@ -39,17 +42,22 @@ const GUIDE_URLS = {
 /** The days the guides were last updated, as each language writes them. */
 const READABLE_DATES = {
   '2026-12-19': { en: 'December 19, 2026', es: '19 de diciembre de 2026' },
-  '2026-12-21': { en: 'December 21, 2026', es: '21 de diciembre de 2026' }
+  '2026-12-21': { en: 'December 21, 2026', es: '21 de diciembre de 2026' },
+  '2026-12-22': { en: 'December 22, 2026', es: '22 de diciembre de 2026' }
 };
 /** Boats each topic shows, in order. */
 const TOPIC_BOATS = {
   'amber-cove': BOAT_IDS,
   'taino-bay': BOAT_IDS,
+  'puerto-plata': BOAT_IDS,
   sosua: BOAT_IDS,
+  cabarete: BOAT_IDS,
   celebrations: ['libreterre', 'cat-jacuzzi', 'fp43', 'ocean-king'],
   yachts: ['viking', 'yacht-jacuzzi']
 };
 const LANGS = ['en', 'es'];
+/** @type of the trip on one boat: a trip, and a rental with its price, which search results can show (Product). */
+const TRIP_ON_A_BOAT = ['TouristTrip', 'Product'];
 const BOAT_PRICE = { fp43: 1100, 'ocean-king': 1000, libreterre: 1250, 'cat-jacuzzi': 1300, viking: 900, 'yacht-jacuzzi': 950 };
 let result;
 let outDir;
@@ -220,9 +228,9 @@ test('JSON-LD of a boat page: agency, site, page, its trip with one offer, bread
     const home = lang === 'en' ? `${ORIGIN}/` : `${ORIGIN}/es/`;
     const html = page(urlPath);
     const graph = graphOf(html);
-    assert.deepEqual(graph.map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', 'TouristTrip', 'BreadcrumbList', 'FAQPage'], urlPath);
-    const trip = graph.find((node) => node['@type'] === 'TouristTrip');
-    assert.equal(trip['@id'], `${url}#trip`, urlPath);
+    assert.deepEqual(graph.map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', TRIP_ON_A_BOAT, 'BreadcrumbList', 'FAQPage'], urlPath);
+    const trip = graph.find((node) => node['@id'] === `${url}#trip`);
+    assert.equal(trip.itinerary.name, lang === 'en' ? 'Sosúa beach' : 'Playa de Sosúa', `${urlPath}: where it leaves from`);
     assert.equal(trip.offers.price, BOAT_PRICE[id], urlPath);
     assert.equal(trip.offers.eligibleQuantity.maxValue, id === 'libreterre' ? 20 : 15, urlPath);
     const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList').itemListElement;
@@ -233,7 +241,7 @@ test('JSON-LD of a boat page: agency, site, page, its trip with one offer, bread
   }
 });
 
-test('five topic pages per language at the URLs of the design', () => {
+test('seven topic pages per language at the URLs of the design', () => {
   assertPages(TOPIC_URLS);
 });
 
@@ -277,8 +285,8 @@ test('port pages start the form on their port and show the transfer table; the o
   }
 });
 
-test('the Sosúa pages and the price guide show the transfer from the hotels of Sosúa and Cabarete', () => {
-  for (const urlPath of [...TOPIC_URLS.sosua, ...GUIDE_URLS['guide-price']]) {
+test('the Sosúa and Cabarete pages and the price guide show the transfer from the hotels of Sosúa and Cabarete', () => {
+  for (const urlPath of [...TOPIC_URLS.sosua, ...TOPIC_URLS.cabarete, ...GUIDE_URLS['guide-price']]) {
     const prose = page(urlPath).split('class="prose"')[1].split('</section>')[0];
     const table = [...prose.matchAll(/<table>[\s\S]*?<\/table>/g)].map((match) => match[0]).find((item) => /(?:From|Desde) Cabarete/.test(item));
     assert.ok(table, `${urlPath}: table`);
@@ -294,6 +302,67 @@ test('port pages state the time to Sosúa and the cruise lines of that port', ()
   };
   for (const [id, patterns] of Object.entries(facts)) {
     for (const urlPath of TOPIC_URLS[id]) for (const fact of patterns) assert.match(page(urlPath).split('<div class="prose">')[1], fact, `${urlPath}: ${fact}`);
+  }
+});
+
+test('each page says in its title and H1 what people search for: the place, and the boat', () => {
+  // Words of the searches each page answers (what the operators that rank today put in their titles).
+  const searches = {
+    'puerto-plata': [/Puerto Plata/, { en: /catamaran rental/i, es: /alquiler de catamar/i }],
+    sosua: [/Sosúa/, { en: /catamaran rental/i, es: /alquiler de catamar/i }],
+    cabarete: [/Cabarete/, { en: /boat rental|catamaran rental/i, es: /alquiler/i }],
+    celebrations: [/Sosúa/, { en: /party boat/i, es: /fiesta en barco/i }],
+    yachts: [/Puerto Plata/, { en: /yacht (?:rental|charter)/i, es: /alquiler de yate/i }]
+  };
+  for (const [id, [place, words]] of Object.entries(searches)) {
+    for (const lang of LANGS) {
+      const { title, h1 } = content.entries.get(`${id}:${lang}`).meta;
+      for (const text of [title, h1]) for (const search of [place, words[lang]]) assert.match(text, search, `${id} (${lang})`);
+    }
+  }
+  const titles = [...content.entries.values()].map(({ meta }) => meta.title);
+  assert.equal(new Set(titles).size, titles.length, 'no two pages compete with the same title');
+});
+
+test('"a catamaran from…" is the price of the lowest-priced catamaran, not of a yacht', () => {
+  const catamarans = ['fp43', 'ocean-king', 'libreterre', 'cat-jacuzzi'];
+  assert.equal(Math.min(...catamarans.map((id) => BOAT_PRICE[id])), BOAT_PRICE['ocean-king'], 'the pages quote {{price:ocean-king}}');
+  for (const urlPath of TOPIC_URLS['puerto-plata']) {
+    const lead = page(urlPath).split('</h1>')[1].split('</section>')[0];
+    assert.match(lead, /catamar[aá]n[^.]*?US\$1,000[^.]*?(?:yacht|yate)[^.]*?US\$900/, urlPath);
+  }
+});
+
+test('Cabarete is 15 to 20 minutes and some 14 km from Sosúa beach, on every page (the owner corrected it on 2026-12-22)', () => {
+  for (const id of ['sosua', 'cabarete']) {
+    for (const lang of LANGS) {
+      const { body, faq } = content.entries.get(`${id}:${lang}`);
+      const text = [body, ...faq.map((item) => item.a)].join('\n');
+      assert.match(text, /15 (?:to|a) 20 minut/, `${id} (${lang}): time`);
+      assert.match(text, /14 k(?:m|il)/, `${id} (${lang}): distance`);
+    }
+  }
+  for (const [, , urlPath] of allVersions()) assert.doesNotMatch(page(urlPath), /\b8 km|(?:about|unos) 10 (?:minut|from|de Cabarete)/i, `${urlPath}: the old figure`);
+});
+
+test('the catamaran with jacuzzi carries its name, Blue Sky, wherever it is listed', () => {
+  for (const [index, urlPath] of BOAT_URLS['boat-cat-jacuzzi'].entries()) {
+    const { meta } = content.entries.get(`boat-cat-jacuzzi:${LANGS[index]}`);
+    for (const text of [meta.title, meta.h1]) assert.match(text, /Blue Sky.*jacuzzi/i, urlPath);
+    assert.match(graphOf(page(urlPath)).find((node) => node['@id'].endsWith('#trip')).name, /^Blue Sky/, urlPath);
+  }
+  for (const [, lang, urlPath] of allVersions()) {
+    const footer = decodeHtml(page(urlPath).split('<footer')[1]);
+    assert.ok(footer.includes(lang === 'en' ? 'Blue Sky · Catamaran with jacuzzi' : 'Blue Sky · Catamarán con jacuzzi'), urlPath);
+  }
+  assert.match(fs.readFileSync(path.join(outDir, 'llms.txt'), 'utf8'), /\[Blue Sky · Catamaran with jacuzzi\]/);
+});
+
+test('the Cabarete and Puerto Plata pages say in their first paragraph that the boats leave from Sosúa beach', () => {
+  for (const id of ['cabarete', 'puerto-plata']) {
+    for (const [lang, beach] of [['en', /Sosúa beach/], ['es', /playa de Sosúa/]]) {
+      assert.match(content.entries.get(`${id}:${lang}`).body.trim().split('\n')[0], beach, `${id} (${lang})`);
+    }
   }
 });
 
@@ -377,7 +446,7 @@ test('menu of every page: the fleet, how it works, questions, blog, book', () =>
   }
 });
 
-test('footer of every page: six boats, five plans, the latest guides and all guides', () => {
+test('footer of every page: six boats, seven plans, the latest guides and all guides', () => {
   for (const [, lang, urlPath] of allVersions()) {
     const columns = page(urlPath).split('<footer')[1].split(/<div class="footer-col[ "]/).slice(1).map((column) => linksIn(column.split('</div>')[0], urlPath));
     const inLang = (urls) => Object.values(urls).map((paths) => paths[LANGS.indexOf(lang)]);
@@ -405,7 +474,7 @@ test('footer of every page: the payment methods with their marks, the same ones 
   }
 });
 
-test('home: every sheet links its boat page, and the departure block links Amber Cove, Taíno Bay and Sosúa', () => {
+test('home: every sheet links its boat page, and the departure block links the page of every place guests come from', () => {
   for (const [lang, urlPath] of [['en', '/'], ['es', '/es/']]) {
     const html = page(urlPath);
     for (const id of BOAT_IDS) {
@@ -413,7 +482,7 @@ test('home: every sheet links its boat page, and the departure block links Amber
       assert.deepEqual(linksIn(sheet, urlPath), [`${urlPath}#booking`, BOAT_URLS[`boat-${id}`][LANGS.indexOf(lang)]], `${urlPath}: ${id}`);
     }
     const departure = html.split('<div class="departure"')[1].split('</section>')[0];
-    assert.deepEqual(linksIn(departure, urlPath).sort(), ['amber-cove', 'taino-bay', 'sosua'].map((id) => TOPIC_URLS[id][LANGS.indexOf(lang)]).sort(), urlPath);
+    assert.deepEqual(linksIn(departure, urlPath).sort(), ['amber-cove', 'taino-bay', 'puerto-plata', 'sosua', 'cabarete'].map((id) => TOPIC_URLS[id][LANGS.indexOf(lang)]).sort(), urlPath);
   }
 });
 
@@ -496,7 +565,7 @@ test('a price changed in fleet.html reaches the boat page, its texts and its JSO
     assert.ok(!html.split('<section class="contact booking"')[0].includes('US$1,100'), `${urlPath}: the old price is gone`);
     assert.match(html.split('</h1>')[1].split('</section>')[0], /US\$1,140/, `${urlPath}: first paragraph`);
     assert.ok(html.includes('US$76'), `${urlPath}: price per person`);
-    assert.equal(graphOf(html).find((node) => node['@type'] === 'TouristTrip').offers.price, 1140, urlPath);
+    assert.equal(graphOf(html).find((node) => node['@id'].endsWith('#trip')).offers.price, 1140, urlPath);
   }
 });
 

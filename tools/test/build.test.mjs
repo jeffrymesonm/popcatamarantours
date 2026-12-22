@@ -135,7 +135,7 @@ test('JSON-LD: the agency, its parent and six offers', () => {
     assert.ok(trip.name && trip.description, `${file}: trip named`);
   }
   const spanishTrip = graphOf(read('es/index.html')).find((node) => node['@type'] === 'TouristTrip');
-  assert.equal(spanishTrip.offers[3].name, 'Catamarán con jacuzzi');
+  assert.equal(spanishTrip.offers[3].name, 'Blue Sky · Catamarán con jacuzzi');
 });
 
 test('every page has one <h1>, charset within 1024 bytes, no comment but its banner', () => {
@@ -425,7 +425,7 @@ test('how it works: four steps and the departure point with its distances', () =
   for (const [file, words] of [['index.html', ['Amber Cove', 'Taíno Bay', 'Cabarete', 'airport']], ['es/index.html', ['Amber Cove', 'Taíno Bay', 'Cabarete', 'aeropuerto']]]) {
     const how = sectionOf(read(file), 'how');
     assert.equal((how.match(/<li class="how__step"/g) || []).length, 4, `${file}: four steps`);
-    for (const fact of ['45 min', '30 min', '10–15 min', '10 min', ...words]) assert.ok(how.includes(fact), `${file}: ${fact}`);
+    for (const fact of ['45 min', '30 min', '10–15 min', '15–20 min', ...words]) assert.ok(how.includes(fact), `${file}: ${fact}`);
     assert.ok(how.includes('Sosúa'), `${file}: Sosúa`);
   }
 });
@@ -442,6 +442,27 @@ test('FAQ: the same questions on the page and in the JSON-LD FAQPage, in both la
   assert.ok(/assets\/js\/faq\.js\?v=/.test(read('index.html')), 'faq.js loads');
   const llms = read('llms.txt');
   assert.ok(llms.includes('### Do you pay per person or for the whole boat?'), 'llms.txt carries the FAQ');
+});
+
+test('the FAQ starts with what a boat costs, from the price tables, on the page, in the JSON-LD and in llms.txt', () => {
+  const [low, high] = ['US$900', 'US$1,300'];
+  for (const file of MAIN_PAGES) {
+    const [first] = graphOf(read(file)).find((node) => node['@type'] === 'FAQPage').mainEntity;
+    assert.match(first.name, /How much|Cuánto cuesta/, file);
+    assert.match(first.name, /Sosúa.*Puerto Plata/, file);
+    for (const amount of [low, high]) {
+      assert.ok(first.acceptedAnswer.text.includes(amount), `${file}: JSON-LD, ${amount}`);
+      assert.ok(sectionOf(read(file), 'faq').includes(amount), `${file}: page, ${amount}`);
+    }
+  }
+  assert.match(read('llms.txt').split('### How much does it cost to rent')[1].split('###')[0], /US\$900.*US\$1,300/);
+});
+
+test('the home page says in its title and H1 what it rents and where', () => {
+  for (const [file, title, h1] of [['index.html', /Catamaran.*Yacht Rental.*Sosúa.*Puerto Plata/, /private catamaran.*Sosúa/i], ['es/index.html', /Alquiler de catamar.*yate.*Sosúa.*Puerto Plata/, /catamarán privado.*Sosúa/i]]) {
+    assert.match(read(file).match(/<title[^>]*>([^<]*)/)[1], title, file);
+    assert.match(read(file).match(/<h1[^>]*>([^<]*)/)[1], h1, file);
+  }
 });
 
 test('the FAQ says availability first, then the deposit, and the cancellation policy', () => {

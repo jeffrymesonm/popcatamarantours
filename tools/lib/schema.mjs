@@ -2,7 +2,7 @@
  * schema.mjs — JSON-LD (schema.org) graph for each page version, built from the same data the page shows: the
  * business (with the operator that runs the boats as its parent), the site, the page, the fleet as one private
  * charter trip with one offer per boat, and the FAQ. Every other page carries its breadcrumbs, and besides: a boat's
- * page, the trip on that boat with its offer; a topic (a cruise port, Sosúa, celebrations, yachts), the list of the
+ * page, the trip on that boat with its offer; a topic (a cruise port, a town, celebrations, yachts), the list of the
  * boats it shows; a guide, the article; the blog index, the list of guides; a legal page (privacy policy, booking terms), nothing more.
  * Never emits ratings or reviews: the business has no published reviews yet.
  *
@@ -14,11 +14,13 @@
 
 /**
  * @typedef {{name: string, origin: string, phone: string, email: string, whatsappUrl: string, logo: string,
- *   image: string, priceRange: string, sameAs: string[], knowsLanguage: string[], areaServed: string[],
+ *   image: string, priceRange: string, sameAs: string[], knowsLanguage: string[],
+ *   areaServed: Array<{name: string, sameAs?: string}>,
  *   paymentAccepted?: string[], parent?: {name: string, url: string}, languages: string[]}} SiteInfo
  *   knowsLanguage = languages the team speaks; languages = languages the website is published in.
  * @typedef {{id: string, name: string, image: string, url: string, price: number, capacity: number}} BoatData
  *   One boat in the page language: url = its page (absolute); price = the whole boat for up to `capacity` people (USD).
+ * @typedef {{name: string, latitude: number, longitude: number}} Departure - Where the trips start, in the page language.
  * @typedef {{name: string, description: string}} FleetData - The fleet section's title and the page summary.
  * @typedef {{headline: string, image: string, date: string, updated: string, blogUrl: string}} ArticleData - A guide:
  *   its H1, photo, dates (YYYY-MM-DD) and the blog index it belongs to (absolute).
@@ -52,7 +54,7 @@ function businessNode(origin, site) {
     telephone: site.phone,
     email: site.email,
     priceRange: site.priceRange,
-    areaServed: site.areaServed.map((name) => ({ '@type': 'Place', name })),
+    areaServed: site.areaServed.map((area) => ({ '@type': 'Place', ...area })),
     knowsLanguage: site.knowsLanguage,
     contactPoint: {
       '@type': 'ContactPoint',
@@ -85,15 +87,25 @@ function offerNode(boat) {
 }
 
 /**
+ * The place the trips start from.
+ * @param {Departure} departure - Its name and coordinates.
+ * @returns {object} Place node.
+ */
+function departureNode({ name, latitude, longitude }) {
+  return { '@type': 'Place', name, geo: { '@type': 'GeoCoordinates', latitude, longitude } };
+}
+
+/**
  * The fleet as one private charter trip, with one offer per boat.
  * @param {string} origin - Site origin.
  * @param {string} homeUrl - Home page URL in the page language (base of the trip's @id).
  * @param {FleetData} fleet - The fleet section's title and lead in the page language.
  * @param {BoatData[]} boats - The boats in page order, in the page language.
  * @param {string} audience - Who the trip is for, in the page language.
+ * @param {Departure} departure - Where it starts.
  * @returns {object} TouristTrip node.
  */
-function fleetNode(origin, homeUrl, fleet, boats, audience) {
+function fleetNode(origin, homeUrl, fleet, boats, audience, departure) {
   return {
     '@type': 'TouristTrip',
     '@id': `${homeUrl}#fleet`,
@@ -102,29 +114,33 @@ function fleetNode(origin, homeUrl, fleet, boats, audience) {
     url: `${homeUrl}#fleet`,
     image: boats.map((boat) => toAbsolute(origin, boat.image)),
     touristType: audience,
+    itinerary: departureNode(departure),
     provider: { '@id': `${origin}/#org` },
     offers: boats.map(offerNode)
   };
 }
 
 /**
- * The private trip on one boat, on that boat's page.
+ * The private trip on one boat, on that boat's page. It is also a Product (schema.org counts a rental as one): that is
+ * the type whose price search results can show under the link.
  * @param {string} origin - Site origin.
  * @param {string} url - Page URL.
  * @param {BoatData} boat - The boat, in the page language.
  * @param {string} description - The page's description.
  * @param {string} audience - Who the trip is for, in the page language.
- * @returns {object} TouristTrip node.
+ * @param {Departure} departure - Where it starts.
+ * @returns {object} TouristTrip and Product node.
  */
-function boatNode(origin, url, boat, description, audience) {
+function boatNode(origin, url, boat, description, audience, departure) {
   return {
-    '@type': 'TouristTrip',
+    '@type': ['TouristTrip', 'Product'],
     '@id': `${url}#trip`,
     name: boat.name,
     description,
     url,
     image: [toAbsolute(origin, boat.image)],
     touristType: audience,
+    itinerary: departureNode(departure),
     provider: { '@id': `${origin}/#org` },
     offers: offerNode(boat)
   };
@@ -229,15 +245,15 @@ function breadcrumbNode(url, trail) {
 /**
  * JSON-LD graph for one page version.
  * @param {{origin: string, site: SiteInfo, lang: string, url: string, homeUrl: string, kind: 'home'|'legal'|'boat'|'topic'|'blog'|'guide',
- *   title: string, description: string, audience: string, faq: Array<{q: string, a: string}>, trail?: Crumb[],
+ *   title: string, description: string, audience: string, departure?: Departure, faq: Array<{q: string, a: string}>, trail?: Crumb[],
  *   fleet?: FleetData, boats?: BoatData[], boat?: BoatData, article?: ArticleData, guides?: object[]}} input
  *   homeUrl = home page URL in the page language; trail = breadcrumbs of every page but the home page;
- *   fleet = home page; boats = the boats the home page or a topic shows; boat = a boat's page;
+ *   departure = home page and boats; fleet = home page; boats = the boats the home page or a topic shows; boat = a boat's page;
  *   article = a guide; guides = the blog index.
  * @returns {{'@context': string, '@graph': object[]}} The graph.
  */
 export function buildGraph({
-  origin, site, lang, url, homeUrl, kind, title, description, audience, faq, trail = [], fleet, boats, boat, article, guides
+  origin, site, lang, url, homeUrl, kind, title, description, audience, departure, faq, trail = [], fleet, boats, boat, article, guides
 }) {
   const page = {
     '@type': 'WebPage',
@@ -259,8 +275,8 @@ export function buildGraph({
     { '@type': 'WebSite', '@id': `${origin}/#website`, url: `${origin}/`, name: site.name, inLanguage: site.languages, publisher: { '@id': `${origin}/#org` } },
     page
   ];
-  if (kind === 'home') graph.push(fleetNode(origin, homeUrl, fleet, boats, audience));
-  if (kind === 'boat') graph.push(boatNode(origin, url, boat, description, audience));
+  if (kind === 'home') graph.push(fleetNode(origin, homeUrl, fleet, boats, audience, departure));
+  if (kind === 'boat') graph.push(boatNode(origin, url, boat, description, audience, departure));
   if (kind === 'topic') graph.push(boatListNode(url, boats));
   if (kind === 'blog') graph.push(blogNode(origin, url, { name: title, description, lang }, guides));
   if (kind === 'guide') graph.push(articleNode(origin, url, article, description, lang));

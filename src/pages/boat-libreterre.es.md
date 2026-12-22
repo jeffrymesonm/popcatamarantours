@@ -1,5 +1,5 @@
 ---
-title: Libreterre 52': catamarán con tobogán y jacuzzi en Sosúa
+title: Libreterre Privilege 52': alquiler de catamarán en Sosúa
 description: El Libreterre de 52 pies, completo para tu fiesta: jacuzzi, tobogán, terraza superior, cuatro camarotes, comida y bebidas. 4 horas desde Sosúa.
 h1: Libreterre, el catamarán de 52 pies para fiestas
 image: assets/img/boat-libreterre.webp

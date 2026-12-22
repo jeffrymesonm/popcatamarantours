@@ -5,7 +5,7 @@
  * - PAGES: every page, its Spanish template in src/ and the URL path of each language version.
  *   The default language (English) is the x-default version; "/" is English.
  *   kind says what the page is: "home", "legal" (privacy policy, booking terms; H1 <textKey>.h1), "boat" (the boat it
- *   shows is `boat`) "topic" (a cruise port, Sosúa, celebrations, yachts; it shows the cards of `boats`, in that
+ *   shows is `boat`) "topic" (a cruise port, Puerto Plata, Sosúa, Cabarete, celebrations, yachts; it shows the cards of `boats`, in that
  *   order) or "blog" (the index of the guides). Every kind but the first two is written as text files, src/pages/<id>.en.md and .es.md.
  *   form = the page holds the booking form, starting on these values; related = the pages it links at the end.
  *   Templates link any page with {{page-url:<id>}}. The guides (src/blog/) are not listed: each pair of files is a page.
@@ -29,7 +29,17 @@ export const SITE = {
   /** Payment methods shown in the footer (schema.org paymentAccepted). Keep both in sync. */
   paymentAccepted: ['PayPal', 'Zelle', 'Cash App'],
   knowsLanguage: ['es', 'en'],
-  areaServed: ['Sosúa', 'Puerto Plata', 'Cabarete', 'Amber Cove Cruise Port', 'Taíno Bay Cruise Port'],
+  /** Places guests come from. sameAs = the page that tells a search engine or an assistant which place it is. */
+  areaServed: [
+    { name: 'Sosúa', sameAs: 'https://en.wikipedia.org/wiki/Sos%C3%BAa' },
+    { name: 'Puerto Plata', sameAs: 'https://en.wikipedia.org/wiki/Puerto_Plata' },
+    { name: 'Cabarete', sameAs: 'https://en.wikipedia.org/wiki/Cabarete' },
+    { name: 'Playa Dorada' },
+    { name: 'Costambar' },
+    { name: 'Cofresí' },
+    { name: 'Amber Cove Cruise Port', sameAs: 'https://en.wikipedia.org/wiki/Amber_Cove' },
+    { name: 'Taíno Bay Cruise Port' }
+  ],
   /** The business that operates the boats (schema.org parentOrganization). */
   parent: { name: 'Puerto Plata Cruise Excursions', url: 'https://popcruiseexcursions.com/' }
 };
@@ -45,6 +55,15 @@ export const DEFAULT_LANG = 'en';
 
 /** Who the boats are for, per language (TouristTrip.touristType). */
 export const AUDIENCE = { en: 'Tourists, cruise passengers and residents', es: 'Turistas, cruceristas y residentes' };
+
+/**
+ * Where every trip starts, per language (TouristTrip.itinerary): the public beach, with the coordinates OpenStreetMap
+ * gives for it. It is not the address of the business, which the owner does not publish.
+ */
+export const DEPARTURE = {
+  en: { name: 'Sosúa beach', latitude: 19.7583, longitude: -70.517 },
+  es: { name: 'Playa de Sosúa', latitude: 19.7583, longitude: -70.517 }
+};
 
 /** Dictionary scripts, in load order (translations.js first: it creates window.SITE_TRANSLATIONS). */
 export const DICTIONARY_FILES = ['assets/js/translations.js', 'src/i18n/legal.js'];
@@ -92,13 +111,31 @@ export const PAGES = [
     versions: { en: '/catamaran-taino-bay/', es: '/es/catamaran-taino-bay/' }
   },
   {
+    id: 'puerto-plata',
+    kind: 'topic',
+    template: 'src/topic.html',
+    boats: ALL_BOATS,
+    form: {},
+    related: ['sosua', 'yachts', 'guide-price', 'guide-private-or-shared'],
+    versions: { en: '/catamaran-puerto-plata/', es: '/es/catamaran-puerto-plata/' }
+  },
+  {
     id: 'sosua',
     kind: 'topic',
     template: 'src/topic.html',
     boats: ALL_BOATS,
     form: {},
-    related: ['amber-cove', 'celebrations', 'yachts', 'guide-what-to-bring'],
+    related: ['cabarete', 'puerto-plata', 'celebrations', 'guide-what-to-bring'],
     versions: { en: '/catamaran-sosua/', es: '/es/catamaran-sosua/' }
+  },
+  {
+    id: 'cabarete',
+    kind: 'topic',
+    template: 'src/topic.html',
+    boats: ALL_BOATS,
+    form: {},
+    related: ['sosua', 'celebrations', 'boat-viking', 'guide-catamaran-or-yacht'],
+    versions: { en: '/catamaran-cabarete/', es: '/es/catamaran-cabarete/' }
   },
   {
     id: 'celebrations',

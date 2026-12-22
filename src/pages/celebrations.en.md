@@ -1,7 +1,7 @@
 ---
-title: Boat Party in Sosúa: Birthdays, Bachelorettes and Weddings
-description: Celebrate on a private boat in Sosúa: which catamaran suits a bachelorette party, a birthday or a small wedding, what to ask for and what each guest pays.
-h1: Celebrate on a private boat in Sosúa
+title: Party Boat in Sosúa: Bachelorettes, Birthdays and Weddings
+description: Rent a private party boat in Sosúa: which catamaran suits a bachelorette party, a birthday or a small wedding, what to ask for and what each guest pays.
+h1: Private party boat in Sosúa
 image: assets/img/boat-cat-jacuzzi-4.webp
 boats: Four boats to celebrate on
 ---
@@ -11,7 +11,7 @@ A bachelorette party, a birthday, an intimate wedding, a family reunion: book a 
 ## Match the boat to the occasion
 
 - **Bachelorette party:** the [Libreterre]({{page:boat-libreterre}}). It has the slide, the jacuzzi, the trampoline and cabins to change in, and it is the boat where we can help with decorations, cake, photos and video.
-- **Small wedding or vow renewal:** the [catamaran with jacuzzi]({{page:boat-cat-jacuzzi}}), whose front deck has already had a ceremony on it.
+- **Small wedding or vow renewal:** the [Blue Sky]({{page:boat-cat-jacuzzi}}), the catamaran with jacuzzi whose front deck has already had a ceremony on it.
 - **Family birthday:** the [Fountaine Pajot]({{page:boat-fp43}}), with its net at the bow and its unhurried pace along the shore.
 - **Reunion or office party:** the [Ocean King IV]({{page:boat-ocean-king}}), two levels and a barbecue for a long guest list.
 
@@ -22,7 +22,7 @@ None of these is a rule. The Libreterre is a favorite for birthdays too, and a b
 | Boat | Guests in the price | Each one pays, boat full | Every guest above that |
 |---|---|---|---|
 | Libreterre | {{capacity:libreterre}} | {{per-person:libreterre}} | {{extra:libreterre}} |
-| Catamaran with jacuzzi | {{capacity:cat-jacuzzi}} | {{per-person:cat-jacuzzi}} | {{extra:cat-jacuzzi}} |
+| Blue Sky, with jacuzzi | {{capacity:cat-jacuzzi}} | {{per-person:cat-jacuzzi}} | {{extra:cat-jacuzzi}} |
 | Fountaine Pajot 43' | {{capacity:fp43}} | {{per-person:fp43}} | {{extra:fp43}} |
 | Ocean King IV | {{capacity:ocean-king}} | {{per-person:ocean-king}} | {{extra:ocean-king}} |
 
@@ -38,7 +38,7 @@ On the Libreterre, yes: write to us with the theme and the date and we will tell
 
 ### How many guests can come?
 
-The price of the Libreterre covers {{capacity:libreterre}} and that of the catamaran with jacuzzi, {{capacity:cat-jacuzzi}}; the table above has all four. Larger groups pay a supplement for each additional person. If your list is very long, tell us the number first.
+The price of the Libreterre covers {{capacity:libreterre}} and that of the Blue Sky, {{capacity:cat-jacuzzi}}; the table above has all four. Larger groups pay a supplement for each additional person. If your list is very long, tell us the number first.
 
 ### What does it cost per guest?
 

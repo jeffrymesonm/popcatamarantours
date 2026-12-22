@@ -1,11 +1,11 @@
 ---
-title: Catamaran with Jacuzzi in Sosúa: Private Charter
-description: A spacious private catamaran with a jacuzzi at the bow, a slide and a top deck. 4 hours from Sosúa beach with food, drinks, crew and snorkel gear.
-h1: Catamaran with jacuzzi
+title: Blue Sky Catamaran with Jacuzzi in Sosúa: Private Charter
+description: Rent the Blue Sky, a private catamaran with a jacuzzi at the bow, a slide and a top deck. 4 hours from Sosúa beach with crew, food and drinks.
+h1: Blue Sky, the catamaran with jacuzzi
 image: assets/img/boat-cat-jacuzzi-6.webp
 ---
 
-The jacuzzi is at the front, where the view is: the whole catamaran is {{price:cat-jacuzzi}} for 4 hours with up to {{capacity:cat-jacuzzi}} guests, and it leaves from Sosúa beach.
+On the Blue Sky the jacuzzi is at the front, where the view is. The whole catamaran is {{price:cat-jacuzzi}} for 4 hours with up to {{capacity:cat-jacuzzi}} guests, and it leaves from Sosúa beach.
 
 ## Built around celebrating
 
@@ -20,6 +20,10 @@ Everyone comes aboard and picks a corner, and the top deck is the obvious place 
 The crew, food and drinks, snorkel gear and a bathroom come with the boat. Bring whatever makes the day yours: a wedding cake, matching shirts, a bottle you have been keeping. If you need something set up before your guests arrive, say so when you book. And if you are still deciding on the boat, compare it with [the others we suggest for a party]({{page:celebrations}}).
 
 ## Frequently asked questions
+
+### Is this the Blue Sky catamaran of Sosúa?
+
+Yes, that is the name painted on the hull; you can read it in the first photo. Here you rent it whole, for your group only, and arrange it with us from the first message to the day of the trip.
 
 ### Can we get married on board?
 

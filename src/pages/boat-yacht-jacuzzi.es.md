@@ -33,4 +33,4 @@ Ron, cerveza, refrescos, jugo y agua para tu grupo durante el paseo. Si lo tuyo 
 
 ### ¿Yate o catamarán con jacuzzi?
 
-Decide según cómo imaginas el día. El [catamarán]({{page:boat-cat-jacuzzi}}), con su tobogán y su terraza arriba, va con una fiesta que se mueve de un lado a otro. El yate es para sentarse ante una parrillada y dejar que la costa pase. Mira las fotos de los dos con tu grupo: eso suele decidirlo.
+Decide según cómo imaginas el día. El [catamarán Blue Sky]({{page:boat-cat-jacuzzi}}), con su tobogán y su terraza arriba, va con una fiesta que se mueve de un lado a otro. El yate es para sentarse ante una parrillada y dejar que la costa pase. Mira las fotos de los dos con tu grupo: eso suele decidirlo.

@@ -20,7 +20,7 @@ const SITE = {
   sameAs: [],
   paymentAccepted: ['PayPal', 'Zelle', 'Cash App'],
   knowsLanguage: ['es', 'en'],
-  areaServed: ['Sosúa', 'Puerto Plata'],
+  areaServed: [{ name: 'Sosúa', sameAs: 'https://en.wikipedia.org/wiki/Sos%C3%BAa' }, { name: 'Playa Dorada' }],
   parent: { name: 'Puerto Plata Cruise Excursions', url: 'https://popcruiseexcursions.com/' },
   languages: ['en', 'es']
 };
@@ -29,6 +29,7 @@ const BOATS = [
   { id: 'libreterre', name: "Libreterre · Privilege 52'", image: 'assets/img/boat-libreterre.webp', url: `${ORIGIN}/boats/libreterre-52/`, price: 1250, capacity: 20 }
 ];
 const FLEET = { name: 'Private catamarans and yachts', description: 'The whole boat for your group, 4 hours.' };
+const DEPARTURE = { name: 'Sosúa beach', latitude: 19.7583, longitude: -70.517 };
 const FAQ = [{ q: 'Is the price per person?', a: 'For the whole boat.' }];
 
 /**
@@ -50,7 +51,7 @@ function homeGraph(lang = 'en') {
   const url = lang === 'en' ? `${ORIGIN}/` : `${ORIGIN}/es/`;
   return buildGraph({
     origin: ORIGIN, site: SITE, lang, url, homeUrl: url, kind: 'home', title: 'Title', description: 'Description',
-    audience: 'Tourists', fleet: FLEET, boats: BOATS, faq: FAQ
+    audience: 'Tourists', departure: DEPARTURE, fleet: FLEET, boats: BOATS, faq: FAQ
   });
 }
 
@@ -63,7 +64,14 @@ test('home graph: TravelAgency with its parent, one trip with an offer per boat'
     '@type': 'Organization', name: 'Puerto Plata Cruise Excursions', url: 'https://popcruiseexcursions.com/'
   });
   assert.equal(agency.paymentAccepted, 'PayPal, Zelle, Cash App');
+  assert.deepEqual(agency.areaServed, [
+    { '@type': 'Place', name: 'Sosúa', sameAs: 'https://en.wikipedia.org/wiki/Sos%C3%BAa' }, { '@type': 'Place', name: 'Playa Dorada' }
+  ]);
+  assert.equal(agency.address, undefined, 'the owner does not publish the address of the business');
   const [trip] = nodes(graph, 'TouristTrip');
+  assert.deepEqual(trip.itinerary, {
+    '@type': 'Place', name: 'Sosúa beach', geo: { '@type': 'GeoCoordinates', latitude: 19.7583, longitude: -70.517 }
+  });
   assert.equal(trip['@id'], `${ORIGIN}/#fleet`);
   assert.equal(trip.name, FLEET.name);
   assert.equal(trip.touristType, 'Tourists');
@@ -88,7 +96,7 @@ test('home graph: the page, the site and the FAQ', () => {
 test('no FAQPage when the page has no questions', () => {
   const graph = buildGraph({
     origin: ORIGIN, site: SITE, lang: 'en', url: `${ORIGIN}/`, homeUrl: `${ORIGIN}/`, kind: 'home', title: 'T',
-    description: 'D', audience: 'Tourists', fleet: FLEET, boats: BOATS, faq: []
+    description: 'D', audience: 'Tourists', departure: DEPARTURE, fleet: FLEET, boats: BOATS, faq: []
   });
   assert.equal(nodes(graph, 'FAQPage').length, 0);
 });
@@ -108,11 +116,12 @@ test('boat graph: one trip on the page itself, with the offer of that boat and t
   const url = `${ORIGIN}/boats/libreterre-52/`;
   const graph = buildGraph({
     origin: ORIGIN, site: SITE, lang: 'en', url, homeUrl: `${ORIGIN}/`, kind: 'boat', title: 'Libreterre', description: 'D',
-    audience: 'Tourists', boat: BOATS[1], faq: FAQ,
+    audience: 'Tourists', departure: DEPARTURE, boat: BOATS[1], faq: FAQ,
     trail: [{ name: 'Home', url: `${ORIGIN}/` }, { name: 'Boats', url: `${ORIGIN}/#fleet` }, { name: BOATS[1].name, url }]
   });
-  assert.deepEqual(graph['@graph'].map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', 'TouristTrip', 'BreadcrumbList', 'FAQPage']);
-  const [trip] = nodes(graph, 'TouristTrip');
+  assert.deepEqual(graph['@graph'].map((node) => node['@type']), ['TravelAgency', 'WebSite', 'WebPage', ['TouristTrip', 'Product'], 'BreadcrumbList', 'FAQPage']);
+  const trip = graph['@graph'].find((node) => node['@id'] === `${url}#trip`);
+  assert.equal(trip.itinerary.name, 'Sosúa beach');
   assert.equal(trip['@id'], `${url}#trip`);
   assert.equal(trip.name, "Libreterre · Privilege 52'");
   assert.equal(trip.description, 'D');

@@ -1,12 +1,12 @@
 ---
-title: Private Catamaran from Amber Cove Cruise Port
+title: Amber Cove Private Catamaran: Shore Excursion by Boat
 description: Docking at Amber Cove? Charter a private catamaran or yacht in Sosúa, 45 minutes away, with a transfer from the port. Prices, timing and how to book.
 h1: Private catamaran from Amber Cove
 image: assets/img/boat-fp43-2.webp
 boats: The six boats you can book from Amber Cove
 ---
 
-Your ship docks at Amber Cove and your boat leaves from Sosúa beach, about 45 minutes away by road. Six private catamarans and yachts, from {{min-price}} for the whole boat, with a round trip from the port if you want it.
+Your ship docks at Amber Cove and your boat leaves from Sosúa beach, about 45 minutes away by road. It is a shore excursion with nobody else's group on it: six private catamarans and yachts, from {{min-price}} for the whole boat, with a round trip from the port if you want it.
 
 ## From Maimón Bay to Sosúa
 

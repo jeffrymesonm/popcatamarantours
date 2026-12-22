@@ -1,5 +1,5 @@
 ---
-title: Fountaine Pajot 43' Private Catamaran in Sosúa, Puerto Plata
+title: Fountaine Pajot 43' Catamaran Rental in Sosúa, Puerto Plata
 description: Charter the whole Fountaine Pajot 43' for your group: 4 hours from Sosúa beach with crew, food, drinks and snorkel gear. Photos, price and answers.
 h1: Fountaine Pajot 43' Catamaran
 image: assets/img/boat-fp43.webp

@@ -110,6 +110,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://popcatamarantours.com/catamaran-taino-bay/"/>
   </url>
   <url>
+    <loc>https://popcatamarantours.com/catamaran-puerto-plata/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popcatamarantours.com/catamaran-puerto-plata/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popcatamarantours.com/es/catamaran-puerto-plata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popcatamarantours.com/catamaran-puerto-plata/"/>
+  </url>
+  <url>
+    <loc>https://popcatamarantours.com/es/catamaran-puerto-plata/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popcatamarantours.com/catamaran-puerto-plata/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popcatamarantours.com/es/catamaran-puerto-plata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popcatamarantours.com/catamaran-puerto-plata/"/>
+  </url>
+  <url>
     <loc>https://popcatamarantours.com/catamaran-sosua/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://popcatamarantours.com/catamaran-sosua/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://popcatamarantours.com/es/catamaran-sosua/"/>
@@ -120,6 +132,18 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://popcatamarantours.com/catamaran-sosua/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://popcatamarantours.com/es/catamaran-sosua/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://popcatamarantours.com/catamaran-sosua/"/>
+  </url>
+  <url>
+    <loc>https://popcatamarantours.com/catamaran-cabarete/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popcatamarantours.com/catamaran-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popcatamarantours.com/es/catamaran-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popcatamarantours.com/catamaran-cabarete/"/>
+  </url>
+  <url>
+    <loc>https://popcatamarantours.com/es/catamaran-cabarete/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popcatamarantours.com/catamaran-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popcatamarantours.com/es/catamaran-cabarete/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popcatamarantours.com/catamaran-cabarete/"/>
   </url>
   <url>
     <loc>https://popcatamarantours.com/boat-party-sosua/</loc>
@@ -182,15 +206,29 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://popcatamarantours.com/booking-terms/"/>
   </url>
   <url>
+    <loc>https://popcatamarantours.com/blog/private-or-shared-catamaran-puerto-plata/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popcatamarantours.com/blog/private-or-shared-catamaran-puerto-plata/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popcatamarantours.com/es/blog/catamaran-privado-o-compartido-puerto-plata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popcatamarantours.com/blog/private-or-shared-catamaran-puerto-plata/"/>
+  </url>
+  <url>
+    <loc>https://popcatamarantours.com/es/blog/catamaran-privado-o-compartido-puerto-plata/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://popcatamarantours.com/blog/private-or-shared-catamaran-puerto-plata/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://popcatamarantours.com/es/blog/catamaran-privado-o-compartido-puerto-plata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://popcatamarantours.com/blog/private-or-shared-catamaran-puerto-plata/"/>
+  </url>
+  <url>
     <loc>https://popcatamarantours.com/blog/catamaran-or-yacht/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://popcatamarantours.com/blog/catamaran-or-yacht/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://popcatamarantours.com/es/blog/catamaran-o-yate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://popcatamarantours.com/blog/catamaran-or-yacht/"/>
   </url>
   <url>
     <loc>https://popcatamarantours.com/es/blog/catamaran-o-yate/</loc>
-    <lastmod>2026-12-19</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://popcatamarantours.com/blog/catamaran-or-yacht/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://popcatamarantours.com/es/blog/catamaran-o-yate/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://popcatamarantours.com/blog/catamaran-or-yacht/"/>

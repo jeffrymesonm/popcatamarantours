@@ -4,7 +4,7 @@ description: Estabilidad, espacio, velocidad y lo que trae cada barco: comparaci
 h1: Catamarán o yate: cuál le va a tu grupo
 slug: catamaran-o-yate
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-22
 image: assets/img/boat-viking.webp
 ---
 
@@ -29,7 +29,7 @@ La diferencia empieza debajo del agua. Un catamarán se sostiene sobre dos casco
 | [Fountaine Pajot 43']({{page:boat-fp43}}) | Catamarán | {{capacity:fp43}} | La malla de la proa, tripulación, música |
 | [The Ocean King IV]({{page:boat-ocean-king}}) | Catamarán | {{capacity:ocean-king}} | Dos niveles y barbacoa |
 | [Libreterre]({{page:boat-libreterre}}) | Catamarán | {{capacity:libreterre}} | Jacuzzi, tobogán, cuatro camarotes |
-| [Catamarán con jacuzzi]({{page:boat-cat-jacuzzi}}) | Catamarán | {{capacity:cat-jacuzzi}} | Jacuzzi delantero, tobogán, terraza |
+| [Blue Sky, con jacuzzi]({{page:boat-cat-jacuzzi}}) | Catamarán | {{capacity:cat-jacuzzi}} | Jacuzzi delantero, tobogán, terraza |
 | [Viking 48']({{page:boat-viking}}) | Yate | {{capacity:viking}} | Flybridge, dos camarotes, equipo de pesca |
 | [Yate con jacuzzi]({{page:boat-yacht-jacuzzi}}) | Yate | {{capacity:yacht-jacuzzi}} | Jacuzzi en la proa, bebidas libres, barbacoa |
 
@@ -49,7 +49,7 @@ En general, el catamarán, por sus dos cascos. Aunque la última palabra la tien
 
 ### ¿Cuál es mejor con niños?
 
-Pueden ir niños en cualquiera de los seis. Con los pequeños, a muchos padres les gusta la cubierta plana y abierta de un catamarán; los mayores suelen votar por el que tenga tobogán, y eso quiere decir el Libreterre o el catamarán con jacuzzi.
+Pueden ir niños en cualquiera de los seis. Con los pequeños, a muchos padres les gusta la cubierta plana y abierta de un catamarán; los mayores suelen votar por el que tenga tobogán, y eso quiere decir el Libreterre o el Blue Sky.
 
 ### ¿Y para pescar?
 

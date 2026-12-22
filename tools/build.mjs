@@ -436,6 +436,9 @@ function markerResolver({ ctx, page, lang, urlPath, seoHead, trail }) {
     if (name === 'booking-defaults' && arg === null) {
       return Object.entries(page.form || {}).map(([field, value]) => ` data-default-${field}="${value}"`).join('');
     }
+    // {{min-price}} / {{max-price}}: the cheapest and the dearest boat, for the texts of the templates and dictionaries.
+    if (name === 'min-price' && arg === null) return formatUsd(minPrice(ctx.tables, BOATS_SCOPE));
+    if (name === 'max-price' && arg === null) return formatUsd(maxPrice(ctx.tables, BOATS_SCOPE));
     if (name === 'book-url' && arg === null) return bookUrl(page, lang, urlPath);
     if (name === 'crumbs' && arg === null) return crumbsHtml(trail, urlPath);
     if (name === 'related' && arg === null) return relatedHtml(ctx, page, lang, urlPath);
@@ -620,6 +623,7 @@ function renderVersion(ctx, { page, lang, urlPath, template, data, where }) {
   }
   let html = translated.html.replace(/<html lang="[a-z-]+"/i, `<html lang="${lang}"`);
 
+  const trail = trailOf(ctx, page, lang, data, where);
   let faq;
   if (isTextPage(page)) {
     const entry = ctx.content.entries.get(`${page.id}:${lang}`);
@@ -634,11 +638,12 @@ function renderVersion(ctx, { page, lang, urlPath, template, data, where }) {
     });
     faq = text.faq;
   } else {
-    faq = faqOf(template, data, errors, where);
+    // The answers also go to the JSON-LD and llms.txt: their {{min-price}} is filled here, as the page's own is below.
+    const resolve = markerResolver({ ctx, page, lang, urlPath, seoHead: '', trail });
+    faq = faqOf(template, data, errors, where).map(({ q, a }) => ({ q, a: fillPlaceholders(a, resolve).html }));
   }
 
   const { title, description } = pageMeta(html);
-  const trail = trailOf(ctx, page, lang, data, where);
   const graph = buildGraph({
     origin: site.origin,
     site,
@@ -649,6 +654,7 @@ function renderVersion(ctx, { page, lang, urlPath, template, data, where }) {
     title,
     description,
     audience: config.AUDIENCE[lang] || config.AUDIENCE[config.DEFAULT_LANG],
+    departure: config.DEPARTURE[lang] || config.DEPARTURE[config.DEFAULT_LANG],
     // The trip is described by the page summary (meta description), not by interface copy ("tap one…").
     fleet: page.kind === 'home' ? { name: textOf(data, 'fleet.title', errors, where), description } : undefined,
     boats: page.boats ? page.boats.map((id) => ctx.boats[lang].find((boat) => boat.id === id)) : ctx.boats[lang],

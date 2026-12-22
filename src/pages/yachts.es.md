@@ -1,5 +1,5 @@
 ---
-title: Yate privado en Puerto Plata: dos yates para elegir
+title: Alquiler de yate en Puerto Plata: dos yates privados
 description: Dos yates privados en la costa de Puerto Plata: el Viking 48', para pescar y mirar la costa, y un yate con jacuzzi en la proa. Compara lo que trae cada uno.
 h1: Alquiler de yate privado en Puerto Plata
 image: assets/img/boat-viking-2.webp

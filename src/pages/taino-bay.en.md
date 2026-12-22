@@ -1,5 +1,5 @@
 ---
-title: Private Catamaran from Taíno Bay Cruise Port
+title: Taíno Bay Private Catamaran: Shore Excursion by Boat
 description: From Taíno Bay to a private catamaran or yacht in 30 minutes: whole boat for your group, optional round-trip transfer, prices and how the timing works.
 h1: Private catamaran from Taíno Bay
 image: assets/img/boat-cat-jacuzzi-2.webp
@@ -15,7 +15,7 @@ Ships at Taíno Bay tie up in Puerto Plata itself, so you walk off the gangway a
 
 ## Plan it around five hours
 
-The ride takes 30 minutes each way and the trip lasts four hours, so the outing takes about five. If your ship is in port longer than that, there may be room for both worlds: the historic center, with Umbrella Street, the Amber Museum and Central Park, is 10 to 15 minutes from the port on foot.
+As shore excursions go, this one is easy to count: the ride takes 30 minutes each way and the trip lasts four hours, so the outing takes about five. If your ship is in port longer than that, there may be room for both worlds: the historic center, with Umbrella Street, the Amber Museum and Central Park, is 10 to 15 minutes from the port on foot.
 
 Tell us which part matters more to you. The time your boat leaves is agreed with you, counting back from the moment you have to be on the ship, and a stroll before or after changes that calculation.
 

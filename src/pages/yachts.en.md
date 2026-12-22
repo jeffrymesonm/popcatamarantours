@@ -1,6 +1,6 @@
 ---
-title: Private Yacht Charter in Puerto Plata: Two Yachts to Choose
-description: Two private yachts on the Puerto Plata coast: the Viking 48' for fishing and views, and a yacht with a jacuzzi at the bow. Compare what each one brings.
+title: Yacht Rental in Puerto Plata: Two Private Yachts, 4 Hours
+description: Charter a private yacht on the Puerto Plata coast: the Viking 48' for fishing and views, or a yacht with a jacuzzi at the bow. Compare prices and extras.
 h1: Private yacht charter in Puerto Plata
 image: assets/img/boat-viking-2.webp
 boats: The two yachts

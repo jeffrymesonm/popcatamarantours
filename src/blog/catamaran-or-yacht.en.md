@@ -4,7 +4,7 @@ description: Stability, deck space, speed and what each boat brings: a plain com
 h1: Catamaran or yacht: which one suits your group?
 slug: catamaran-or-yacht
 date: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-22
 image: assets/img/boat-viking.webp
 ---
 
@@ -29,7 +29,7 @@ The difference starts under the water. A catamaran stands on two hulls, a yacht 
 | [Fountaine Pajot 43']({{page:boat-fp43}}) | Catamaran | {{capacity:fp43}} | The net at the bow, crew, music |
 | [The Ocean King IV]({{page:boat-ocean-king}}) | Catamaran | {{capacity:ocean-king}} | Two levels and a barbecue |
 | [Libreterre]({{page:boat-libreterre}}) | Catamaran | {{capacity:libreterre}} | Jacuzzi, slide, four cabins |
-| [Catamaran with jacuzzi]({{page:boat-cat-jacuzzi}}) | Catamaran | {{capacity:cat-jacuzzi}} | Front jacuzzi, slide, top deck |
+| [Blue Sky, with jacuzzi]({{page:boat-cat-jacuzzi}}) | Catamaran | {{capacity:cat-jacuzzi}} | Front jacuzzi, slide, top deck |
 | [Viking 48']({{page:boat-viking}}) | Yacht | {{capacity:viking}} | Flybridge, two cabins, fishing gear |
 | [Yacht with jacuzzi]({{page:boat-yacht-jacuzzi}}) | Yacht | {{capacity:yacht-jacuzzi}} | Bow jacuzzi, open bar, barbecue |
 
@@ -49,7 +49,7 @@ In general, the catamaran, because of its two hulls. The sea has the last word, 
 
 ### Which is better with children?
 
-Children can come on any of the six. With small ones, many parents like the flat, open deck of a catamaran; older ones tend to vote for whatever has a slide, and that means the Libreterre or the catamaran with jacuzzi.
+Children can come on any of the six. With small ones, many parents like the flat, open deck of a catamaran; older ones tend to vote for whatever has a slide, and that means the Libreterre or the Blue Sky.
 
 ### And for fishing?
 

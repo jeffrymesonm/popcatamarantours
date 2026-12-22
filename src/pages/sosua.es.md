@@ -1,7 +1,7 @@
 ---
-title: Catamarán privado en Sosúa: hoteles, aeropuerto y residentes
-description: Catamaranes y yates privados desde la playa de Sosúa: distancias desde Cabarete y el aeropuerto de Puerto Plata, cómo llegar y precio del barco completo.
-h1: Catamarán privado en Sosúa
+title: Alquiler de catamarán en Sosúa: seis barcos privados
+description: Alquila un catamarán o yate privado en la playa de Sosúa: seis barcos, 4 horas solo para tu grupo, precio del barco completo, distancias y traslado.
+h1: Alquiler de catamarán privado en Sosúa
 image: assets/img/hero-catamaran.webp
 boats: Los barcos que salen de la playa de Sosúa
 ---
@@ -17,12 +17,12 @@ La bahía de Sosúa tiene forma de herradura y la protege un arrecife. Por eso e
 | Desde | Por carretera |
 |---|---|
 | Un hotel en Sosúa | Unos minutos |
-| Cabarete | Unos 10 minutos (cerca de 8 km) |
+| [Cabarete]({{page:cabarete}}) | De 15 a 20 minutos (cerca de 14 km) |
 | Aeropuerto de Puerto Plata (POP) | De 10 a 15 minutos (cerca de 9 km) |
-| Puerto de Taíno Bay | 30 minutos |
-| Puerto de Amber Cove | 45 minutos |
+| [Puerto de Taíno Bay]({{page:taino-bay}}) | 30 minutos |
+| [Puerto de Amber Cove]({{page:amber-cove}}) | 45 minutos |
 
-Sin un crucero que alcanzar, tienes la ventaja de escoger. Elige el día que le venga bien al grupo, dinos si son de madrugar o no, y la hora la acordamos cuando te confirmemos que el barco está libre.
+Los hoteles de la ciudad, Playa Dorada, Costambar y Cofresí están en [la página de Puerto Plata]({{page:puerto-plata}}). Sin un crucero que alcanzar, tienes la ventaja de escoger. Elige el día que le venga bien al grupo, dinos si son de madrugar o no, y la hora la acordamos cuando te confirmemos que el barco está libre.
 
 ## Si quieres que te busquemos en el hotel
 
@@ -48,7 +48,7 @@ Lo más probable es que no. Los barcos salen de la playa del pueblo, así que, s
 
 ### ¿Cómo llego desde Cabarete?
 
-Por la carretera de la costa, en unos 10 minutos. Ven por tu cuenta y nos encontramos en la playa, o agrega el transporte en el formulario, desde {{transfer:cabarete/8}} por grupo, ida y vuelta.
+Por la carretera de la costa, en 15 a 20 minutos. Ven por tu cuenta y nos encontramos en la playa, o agrega el transporte en el formulario, desde {{transfer:cabarete/8}} por grupo, ida y vuelta.
 
 ### ¿Y desde el aeropuerto de Puerto Plata?
 

@@ -125,7 +125,7 @@ function pageSection(heading, pages) {
  * llms.txt: a plain-English summary of the business for AI assistants (llmstxt.org format).
  * @param {{
  *   site: {name: string, origin: string, phoneDisplay: string, whatsappUrl: string, email: string,
- *     paymentAccepted?: string[]},
+ *     areaServed: Array<{name: string}>, paymentAccepted?: string[]},
  *   summary: string,
  *   boats: Array<{name: string, url: string, description: string, priceLines: string[]}>,
  *   transport: Array<{place: string, lines: string[]}>,
@@ -155,6 +155,7 @@ export function llmsTxt({ site, summary, boats, transport, topics = [], guides =
     `- WhatsApp: ${site.phoneDisplay} (${site.whatsappUrl})`,
     `- Email: ${site.email}`,
     '- Departure: Sosúa beach, Puerto Plata, Dominican Republic',
+    `- Guests come from: ${site.areaServed.map((area) => area.name).join(', ')}`,
     ...(site.paymentAccepted && site.paymentAccepted.length ? [`- Payment: ${site.paymentAccepted.join(', ')}`] : []),
     '',
     '## Private boats',

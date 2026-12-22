@@ -1,5 +1,5 @@
 ---
-title: Libreterre 52': Catamaran with Slide and Jacuzzi in Sosúa
+title: Libreterre Privilege 52': Party Catamaran Rental in Sosúa
 description: The 52-foot Libreterre, whole boat for your party: jacuzzi, slide, upper deck, four cabins, food and drinks. 4 hours from Sosúa beach, with prices.
 h1: Libreterre, the 52-foot party catamaran
 image: assets/img/boat-libreterre.webp

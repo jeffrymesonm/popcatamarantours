@@ -1,5 +1,5 @@
 ---
-title: Catamarán privado desde el puerto de Amber Cove
+title: Catamarán privado en Amber Cove: excursión desde el crucero
 description: ¿Tu crucero llega a Amber Cove? Alquila un catamarán o yate privado en Sosúa, a 45 minutos, con traslado desde el puerto. Precios, tiempos y reserva.
 h1: Catamarán privado desde Amber Cove
 image: assets/img/boat-fp43-2.webp
