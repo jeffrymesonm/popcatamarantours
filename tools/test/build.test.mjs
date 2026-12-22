@@ -280,6 +280,16 @@ test('both fonts are self-hosted and preloaded at the URL the stylesheet uses', 
   }
 });
 
+test('texts say "the boats we offer", never "our boats"', () => {
+  const ours = /\bour (?:\w+ ){0,2}(?:boats?|catamarans?|yachts?|fleet)\b|\bnuestr[oa]s? (?:\w+ ){0,2}(?:barcos?|catamar[aá]n(?:es)?|yates?|flota)(?![\wáéíóú])|\b(?:los nuestros|ours) (?:salen|leave)\b/i;
+  for (const phrase of ['Our six boats', 'our six private catamarans', 'our catamaran', 'Nuestros seis barcos', 'nuestro catamarán']) assert.match(phrase, ours);
+  for (const file of [...sitePages(), 'llms.txt']) {
+    const text = read(file).replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, '');
+    const found = text.match(ours);
+    assert.equal(found, null, `${file}: "${found && found[0]}"`);
+  }
+});
+
 test('no trace of the real-estate template', () => {
   for (const file of [...result.files.filter((name) => name.endsWith('.html')), 'llms.txt']) {
     const html = read(file);

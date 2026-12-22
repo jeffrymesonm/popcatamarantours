@@ -41,11 +41,11 @@ Una semana con todo incluido es cómoda, y al cuarto día la piscina se parece m
 
 ### ¿De dónde salen los catamaranes en Puerto Plata?
 
-Depende del operador. Nuestros seis barcos salen de la playa de Sosúa, al este de la ciudad, dentro de una bahía con un arrecife por delante.
+Depende del operador. Los seis barcos que ofrecemos salen de la playa de Sosúa, al este de la ciudad, dentro de una bahía con un arrecife por delante.
 
 ### ¿Cuánto cuesta alquilar un catamarán en Puerto Plata?
 
-Entre {{price:ocean-king}} y {{price:cat-jacuzzi}} por uno de nuestros cuatro catamaranes, 4 horas, con comida, bebidas y equipo de snorkel. Es el precio del barco, sean cuantos sean hasta el número que cubre.
+Entre {{price:ocean-king}} y {{price:cat-jacuzzi}} por uno de los cuatro catamaranes que ofrecemos, 4 horas, con comida, bebidas y equipo de snorkel. Es el precio del barco, sean cuantos sean hasta el número que cubre.
 
 ### ¿Nos recogen en un hotel de Playa Dorada?
 

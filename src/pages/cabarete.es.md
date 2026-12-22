@@ -6,7 +6,7 @@ image: assets/img/boat-cat-jacuzzi-3.webp
 boats: Seis barcos para alquilar desde Cabarete
 ---
 
-Los paseos en catamarán para quien se queda en Cabarete salen de la playa de Sosúa, el pueblo de al lado por la carretera de la costa, a 15 o 20 minutos. Puedes alquilar cualquiera de nuestros seis catamaranes y yates privados, desde {{min-price}} por el barco completo y 4 horas, y sumar la ida y vuelta desde tu hotel.
+Los paseos en catamarán para quien se queda en Cabarete salen de la playa de Sosúa, el pueblo de al lado por la carretera de la costa, a 15 o 20 minutos. Puedes alquilar cualquiera de los seis catamaranes y yates privados que ofrecemos, desde {{min-price}} por el barco completo y 4 horas, y sumar la ida y vuelta desde tu hotel.
 
 ## Por qué se sale de Sosúa y no de Cabarete
 
@@ -24,7 +24,7 @@ En el [formulario de reserva]({{page:booking}}) escoge «Hotel o aeropuerto», l
 
 Todo viaje de kite tiene uno: los brazos cansados, un día sin viento, o la mitad del grupo que no monta y lleva la semana mirando desde una silla de playa. Aquí van todos en la misma cubierta. Escoge el barco según el ánimo:
 
-- **Todavía con energía:** el [Blue Sky]({{page:boat-cat-jacuzzi}}), nuestro catamarán con jacuzzi, por su tobogán al mar y su terraza de arriba.
+- **Todavía con energía:** el [Blue Sky]({{page:boat-cat-jacuzzi}}), un catamarán con jacuzzi, por su tobogán al mar y su terraza de arriba.
 - **Alguien quiere pescar:** el [Viking 48']({{page:boat-viking}}), un yate que lleva el equipo.
 - **Nadie quiere moverse:** el [Fountaine Pajot 43']({{page:boat-fp43}}), con una malla en la proa para acostarse.
 - **Hay un cumpleaños:** el [Libreterre]({{page:boat-libreterre}}), donde podemos ayudar con el pastel y la decoración.
@@ -45,7 +45,7 @@ A unos 14 kilómetros por carretera, que son de 15 a 20 minutos en carro con tr�
 
 ### ¿Hay paseos en catamarán que salgan de la playa de Cabarete?
 
-Los nuestros salen de la playa de Sosúa, el pueblo de al lado. Si sumas el traslado, el día sí empieza y termina en Cabarete, en tu hotel.
+Los que ofrecemos salen de la playa de Sosúa, el pueblo de al lado. Si sumas el traslado, el día sí empieza y termina en Cabarete, en tu hotel.
 
 ### ¿Cuánto cuesta alquilar un catamarán privado desde Cabarete?
 

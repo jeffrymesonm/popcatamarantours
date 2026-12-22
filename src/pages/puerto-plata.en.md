@@ -41,11 +41,11 @@ An all-inclusive week is comfortable, and by the fourth day the pool looks a lot
 
 ### Where do catamarans in Puerto Plata leave from?
 
-It depends on the operator. All six of our boats leave from Sosúa beach, east of the city, inside a bay with a reef in front of it.
+It depends on the operator. The six boats we offer all leave from Sosúa beach, east of the city, inside a bay with a reef in front of it.
 
 ### How much is it to rent a catamaran in Puerto Plata?
 
-Between {{price:ocean-king}} and {{price:cat-jacuzzi}} for one of our four catamarans, 4 hours, with food, drinks and snorkel gear. That is the price of the boat, whatever the number of guests up to its limit.
+Between {{price:ocean-king}} and {{price:cat-jacuzzi}} for one of the four catamarans we offer, 4 hours, with food, drinks and snorkel gear. That is the price of the boat, whatever the number of guests up to its limit.
 
 ### Can you collect us at a hotel in Playa Dorada?
 

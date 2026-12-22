@@ -6,7 +6,7 @@ image: assets/img/boat-cat-jacuzzi-3.webp
 boats: Six boats to rent from Cabarete
 ---
 
-Catamaran trips for people staying in Cabarete leave from Sosúa beach, the next town along the coastal road, 15 to 20 minutes away. You can rent any of our six private catamarans and yachts, from {{min-price}} for the whole boat and 4 hours, and add a round trip from your hotel.
+Catamaran trips for people staying in Cabarete leave from Sosúa beach, the next town along the coastal road, 15 to 20 minutes away. You can rent any of the six private catamarans and yachts we offer, from {{min-price}} for the whole boat and 4 hours, and add a round trip from your hotel.
 
 ## Why you sail from Sosúa and not from Cabarete
 
@@ -24,7 +24,7 @@ In the [booking form]({{page:booking}}), choose "Hotel or airport", then Cabaret
 
 Every kite trip has one: sore arms, no wind, or half the group that never rides and has spent the week watching from a beach chair. This puts them all on the same deck. Pick the boat by mood:
 
-- **Still restless:** the [Blue Sky]({{page:boat-cat-jacuzzi}}), our catamaran with jacuzzi, for its slide into the sea and its top deck.
+- **Still restless:** the [Blue Sky]({{page:boat-cat-jacuzzi}}), a catamaran with jacuzzi, for its slide into the sea and its top deck.
 - **Somebody wants to fish:** the [Viking 48']({{page:boat-viking}}), a yacht that carries the gear.
 - **Nobody wants to move:** the [Fountaine Pajot 43']({{page:boat-fp43}}), with a net at the bow to lie on.
 - **There is a birthday:** the [Libreterre]({{page:boat-libreterre}}), where we can help with the cake and the decorations.
@@ -45,7 +45,7 @@ Some 14 kilometers by road, which is 15 to 20 minutes in a car when traffic is n
 
 ### Are there catamaran tours that leave from Cabarete beach?
 
-Ours leave from Sosúa beach, the town next door. If you add the transfer, your outing does begin and end in Cabarete, at your hotel.
+The ones we offer leave from Sosúa beach, the town next door. If you add the transfer, your outing does begin and end in Cabarete, at your hotel.
 
 ### How much does it cost to rent a private catamaran from Cabarete?
 

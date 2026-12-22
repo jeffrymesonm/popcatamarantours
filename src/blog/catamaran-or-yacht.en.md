@@ -1,6 +1,6 @@
 ---
 title: Catamaran or Yacht? How to Choose Your Private Boat
-description: Stability, deck space, speed and what each boat brings: a plain comparison of catamarans and yachts for a private day in Sosúa, with our six boats.
+description: Stability, deck space, speed and what each boat brings: a plain comparison of catamarans and yachts for a private day in Sosúa, with the six boats we offer.
 h1: Catamaran or yacht: which one suits your group?
 slug: catamaran-or-yacht
 date: 2026-12-19
@@ -22,7 +22,7 @@ The difference starts under the water. A catamaran stands on two hulls, a yacht 
 
 **Looks.** It sounds like a detail until you see the photos. Some people have always pictured a long white bow, others a net over the sea.
 
-## Our six boats, one line each
+## The six boats we offer, one line each
 
 | Boat | Type | People in the price | What its page will show you |
 |---|---|---|---|

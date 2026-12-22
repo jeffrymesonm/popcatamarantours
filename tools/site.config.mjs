@@ -40,7 +40,7 @@ export const SITE = {
     { name: 'Amber Cove Cruise Port', sameAs: 'https://en.wikipedia.org/wiki/Amber_Cove' },
     { name: 'Taíno Bay Cruise Port' }
   ],
-  /** The business that operates the boats (schema.org parentOrganization). */
+  /** The business that manages the site and its bookings (schema.org parentOrganization). */
   parent: { name: 'Puerto Plata Cruise Excursions', url: 'https://popcruiseexcursions.com/' }
 };
 

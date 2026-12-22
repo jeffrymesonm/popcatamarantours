@@ -68,7 +68,7 @@ Alquilas el barco en vez de un puesto. Sale solo con tu grupo, por un precio ún
 
 ### ¿Cuántos tenemos que ser para que valga la pena un barco privado?
 
-Si miras solo el precio, cerca de {{capacity:fp43}}: con esa cantidad a bordo, nuestros barcos salen a entre {{per-person:viking}} y {{per-person:cat-jacuzzi}} por persona. Si son menos, una parte de lo que pagas es por tenerlo para ustedes solos.
+Si miras solo el precio, cerca de {{capacity:fp43}}: con esa cantidad a bordo, los barcos que ofrecemos salen a entre {{per-person:viking}} y {{per-person:cat-jacuzzi}} por persona. Si son menos, una parte de lo que pagas es por tenerlo para ustedes solos.
 
 ### ¿Dos personas pueden alquilar el barco entero?
 

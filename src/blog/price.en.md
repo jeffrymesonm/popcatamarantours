@@ -8,7 +8,7 @@ updated: 2026-12-21
 image: assets/img/boat-libreterre.webp
 ---
 
-A private boat in Puerto Plata starts at {{min-price}} with us, for 4 hours and for the whole boat, not per person. What each of you pays depends on how many you are, so here are the figures for our six boats and three examples worked out.
+A private boat in Puerto Plata starts at {{min-price}} with us, for 4 hours and for the whole boat, not per person. What each of you pays depends on how many you are, so here are the figures for the six boats we offer and three examples worked out.
 
 ## The price of each boat
 

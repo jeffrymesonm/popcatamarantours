@@ -68,7 +68,7 @@ You rent the boat instead of a place on it. It goes out with your group only, fo
 
 ### How many people do we need for a private boat to be worth it?
 
-Looking only at the price, close to {{capacity:fp43}}: with that many on board, our boats come to between {{per-person:viking}} and {{per-person:cat-jacuzzi}} each. With fewer of you, part of what you pay is for having it to yourselves.
+Looking only at the price, close to {{capacity:fp43}}: with that many on board, the boats we offer come to between {{per-person:viking}} and {{per-person:cat-jacuzzi}} each. With fewer of you, part of what you pay is for having it to yourselves.
 
 ### Can two people rent a whole boat?
 

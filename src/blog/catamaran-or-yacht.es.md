@@ -22,7 +22,7 @@ La diferencia empieza debajo del agua. Un catamarán se sostiene sobre dos casco
 
 **Estética.** Parece un detalle hasta que ves las fotos. Hay quien siempre se imaginó una proa blanca y larga, y hay quien se imaginó una malla sobre el mar.
 
-## Nuestros seis barcos, en una línea
+## Los seis barcos que ofrecemos, en una línea
 
 | Barco | Tipo | Personas en el precio | Lo que verás en su página |
 |---|---|---|---|
