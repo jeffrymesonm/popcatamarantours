@@ -34,6 +34,24 @@
   {{seo-head}}
   <!-- The first photo of the hero is the largest thing above the fold: fetched alongside the CSS. -->
   <link rel="preload" as="image" href="assets/img/hero-catamaran.webp" fetchpriority="high">
+  <!--
+    The intro (preloader.js) plays when a visitor arrives, not each time they come back to this page: .intro-seen
+    skips it when they reload, go back, or come from another page of the site. Nothing is stored in the browser, as
+    the privacy page says. Coming from "/" to another language still counts as arriving: root-redirect.html does that
+    on the first visit.
+  -->
+  <script data-intro>
+    (function (root) {
+      var perf = window.performance;
+      var entry = perf && perf.getEntriesByType ? perf.getEntriesByType('navigation')[0] : null;
+      var seen = Boolean(entry) && (entry.type === 'reload' || entry.type === 'back_forward');
+      if (!seen && document.referrer) {
+        var from = new URL(document.referrer);
+        seen = from.origin === window.location.origin && (from.pathname !== '/' || window.location.pathname === '/');
+      }
+      if (seen) root.classList.add('intro-seen');
+    })(document.documentElement);
+  </script>
 </head>
 <body>
 {{include:sprite.html}}
@@ -78,7 +96,7 @@
         <div class="hero__content container" data-hero-content>
           <div class="hero__copy">
             <h1 class="hero__title" id="hero-title" data-words data-words-trigger="hero" data-i18n="hero.title">Tu catamarán privado en Sosúa, Puerto Plata</h1>
-            <p class="hero__lead" data-words data-words-trigger="hero" data-i18n="hero.lead">El barco completo para tu grupo: 4 horas por la costa de Puerto Plata desde la playa de Sosúa. Llegues en crucero, en avión o ya vivas aquí.</p>
+            <p class="hero__lead" data-i18n="hero.lead">El barco completo para tu grupo: 4 horas por la costa de Puerto Plata desde la playa de Sosúa. Llegues en crucero, en avión o ya vivas aquí.</p>
             <div class="hero__actions">
               <a class="btn btn--primary" href="#fleet" data-i18n="hero.fleet">Ver los barcos</a>
               <a class="btn btn--secondary" href="#booking" data-i18n="hero.book">Reservar</a>

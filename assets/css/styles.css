@@ -260,11 +260,16 @@ button {
   align-items: center;
   justify-content: center;
   background: var(--color-fg);
-  transition: opacity 0.8s var(--ease-in-out);
+  transition: opacity 0.5s var(--ease-in-out);
 }
 
 .js .preloader {
   display: flex;
+}
+
+/* The visitor is already on the site (inline script of src/index.html): straight to the hero. */
+.intro-seen .preloader {
+  display: none;
 }
 
 .preloader__inner {
@@ -272,7 +277,7 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 1.5rem;
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .preloader__label {
@@ -292,7 +297,7 @@ button {
   inset: 0;
   color: var(--color-bg);
   clip-path: inset(0 100% 0 0);
-  animation: preloader-fill 2s var(--ease-in-out) forwards;
+  animation: preloader-fill 0.55s var(--ease-in-out) forwards;
 }
 
 .preloader__bar {
@@ -310,13 +315,13 @@ button {
   background: var(--color-bg);
   transform: scaleX(0);
   transform-origin: left center;
-  animation: preloader-progress 3s var(--ease-in-out) forwards;
+  animation: preloader-progress 0.6s var(--ease-in-out) forwards;
 }
 
 .preloader.is-ready .preloader__progress {
   animation: none;
   transform: scaleX(1);
-  transition: transform 0.3s var(--ease-in-out);
+  transition: transform 0.2s var(--ease-in-out);
 }
 
 .preloader.is-leaving .preloader__inner {
@@ -2409,7 +2414,13 @@ html:not(.js) .faq__icon {
 .is-loaded .hero__content {
   opacity: 1;
   transform: none;
-  transition: opacity 0.8s var(--ease-out) 0.2s, transform 0.8s var(--ease-out) 0.2s;
+  transition: opacity 0.6s var(--ease-out) 0.1s, transform 0.6s var(--ease-out) 0.1s;
+}
+
+.intro-seen .hero__content {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 /* Word-by-word fade (words.js wraps each word in .word and sets --w). */
@@ -2424,6 +2435,11 @@ html:not(.js) .faq__icon {
 .js [data-words].is-in .word {
   opacity: 1;
   transition: opacity 0.6s var(--ease-word) calc(var(--w, 0) * 40ms);
+}
+
+/* No intro, no word-by-word title either: the hero copy is there from the first paint. */
+.intro-seen [data-words-trigger="hero"] .word {
+  opacity: 1;
 }
 
 /* Statement words start dimmed; scroll-effects.js raises each one to full opacity. */
