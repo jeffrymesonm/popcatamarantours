@@ -138,6 +138,12 @@ window.SITE_TRANSLATIONS = {
     // Template keys.
     'footer.privacy': 'Privacy',
     'footer.terms': 'Booking terms',
+    'footer.cookies': 'Cookie settings',
+    'consent.label': 'Cookies',
+    'consent.text': 'May we count your visit with Google Analytics? It uses cookies and shows us which pages are useful.',
+    'consent.more': 'What it collects',
+    'consent.yes': 'Accept',
+    'consent.no': 'No, thanks',
     'booking.legal.prefix': 'If you book, you accept the',
     'booking.legal.terms': 'booking terms',
     'booking.legal.middle': 'and the',

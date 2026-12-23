@@ -26,7 +26,7 @@
 
   <link rel="preload" href="../../assets/fonts/urbanist-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../../assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/styles.css?v=fbaebd99">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=156165cd">
   <title data-i18n="privacy.meta.title">Política de privacidad | Pop Catamaran Tours</title>
   <meta name="description" content="Qué datos recoge el formulario de reserva de Pop Catamaran Tours, quién los ve y cómo pedir que los eliminemos." data-i18n-content="privacy.meta.description">
   <meta property="og:type" content="website">
@@ -96,6 +96,14 @@
   </svg>
 
   <a class="skip-link" href="#main" data-i18n="nav.skip">Saltar al contenido</a>
+
+  <section class="consent" aria-label="Cookies" data-i18n-aria-label="consent.label" data-consent data-id="G-33B3RTBXQF" data-host="popcatamarantours.com" data-menu-inert hidden>
+    <p class="consent__text"><span data-i18n="consent.text">¿Podemos contar tu visita con Google Analytics? Usa cookies y nos muestra qué páginas son útiles.</span> <a href="./#visit-statistics" data-i18n="consent.more">Qué datos recoge</a></p>
+    <div class="consent__answers">
+      <button class="btn btn--secondary consent__answer" type="button" data-consent-answer="yes" data-i18n="consent.yes">Acepto</button>
+      <button class="btn btn--secondary consent__answer" type="button" data-consent-answer="no" data-i18n="consent.no">No, gracias</button>
+    </div>
+  </section>
 
   <header class="site-nav" data-menu-root>
     <div class="site-nav__bar container">
@@ -190,7 +198,12 @@
           <p data-i18n="privacy.payments.text">El depósito se paga con PayPal, Zelle o Cash App y el saldo, en persona, el día del paseo; en este sitio no se cobra nada. Cada plataforma de pago maneja tus datos según su propia política, y nosotros nunca vemos ni conservamos los datos de tu tarjeta.</p>
 
           <h2 data-i18n="privacy.browser.title">Lo que queda en tu navegador</h2>
-          <p data-i18n="privacy.browser.text">Este sitio no usa cookies, analítica ni anuncios, y al navegar no pide nada a otros servidores: tipografías e imágenes salen del propio sitio. Solo se conecta con Formspree si envías tu solicitud por correo desde el formulario. Cuando eliges un idioma, tu navegador lo guarda (almacenamiento local) para abrir el sitio en ese idioma la próxima vez; puedes borrarlo en la configuración del navegador.</p>
+          <p data-i18n="privacy.browser.text">Este sitio no muestra anuncios, y si no aceptas las estadísticas, al navegar no pide nada a otros servidores: tipografías e imágenes salen del propio sitio. Solo se conecta con Formspree si envías tu solicitud por correo desde el formulario. Cuando eliges un idioma o respondes al aviso de estadísticas, tu navegador guarda esa elección (almacenamiento local) para recordarla la próxima vez; puedes borrarla en la configuración del navegador.</p>
+
+          <h2 id="visit-statistics" data-i18n="privacy.statistics.title">Estadísticas de visitas</h2>
+          <p data-i18n="privacy.statistics.text">Para saber cuántas personas visitan el sitio y qué barcos y páginas les interesan usamos Google Analytics, un servicio de Google, solo si lo aceptas en el aviso. Hasta entonces, tu navegador no pide nada a Google Analytics. Si dices que no, el sitio funciona igual.</p>
+          <p data-i18n="privacy.statistics.data">Si aceptas, tu navegador guarda dos cookies, _ga y _ga_33B3RTBXQF, hasta dos años; llevan un número al azar que distingue un navegador de otro, no tu nombre. Google recibe las páginas que abres, hasta dónde lees, los enlaces a otras webs que sigues, la web de la que vienes, tu ubicación aproximada (como la ciudad) y el tipo de dispositivo y de navegador. También contamos que alguien ha pedido una reserva, y si fue por WhatsApp o por correo, pero no enviamos a Google lo que escribes en el formulario: ni tu nombre, ni tu correo, ni los datos del paseo. Hemos desactivado el uso de estas estadísticas para anuncios.</p>
+          <p data-i18n="privacy.statistics.change">Puedes cambiar tu respuesta cuando quieras con «Opciones de cookies», al pie de cada página. Si la cambias a no, las estadísticas se detienen y borramos esas dos cookies.</p>
 
           <h2 data-i18n="privacy.hosting.title">Dónde está alojado</h2>
           <p data-i18n="privacy.hosting.text">El sitio vive en GitHub Pages (GitHub, Inc., Estados Unidos). Como todo servidor web, GitHub anota datos técnicos de cada visita, por ejemplo la dirección IP, para proteger el servicio.</p>
@@ -200,7 +213,7 @@
 
           <h2 data-i18n="privacy.rights.title">Tus derechos</h2>
           <p data-i18n="privacy.rights.text">Puedes pedirnos acceso a tus datos, que los corrijamos o que los eliminemos, por WhatsApp o por correo. Te contestaremos cuanto antes, según la ley que corresponda (en la República Dominicana, la Ley 172-13 sobre protección de datos personales; para visitas desde la Unión Europea, el Reglamento General de Protección de Datos).</p>
-          <p class="legal__updated" data-i18n="privacy.updated">Última actualización: 19 de diciembre de 2026.</p>
+          <p class="legal__updated" data-i18n="privacy.updated">Última actualización: 23 de diciembre de 2026.</p>
       </div>
     </div>
   </main>
@@ -257,18 +270,19 @@
         </div>
         <div class="site-footer__bottom">
           <p>© <span data-year>2026</span> Pop Catamaran Tours. <span data-i18n="footer.operated">Gestionado por Puerto Plata Cruise Excursions.</span></p>
-          <p class="site-footer__legal"><a href="./" hreflang="es" data-i18n="footer.privacy">Privacidad</a> · <a href="../terminos-de-reserva/" hreflang="es" data-i18n="footer.terms">Términos de reserva</a></p>
+          <p class="site-footer__legal"><a href="./" hreflang="es" data-i18n="footer.privacy">Privacidad</a> · <a href="../terminos-de-reserva/" hreflang="es" data-i18n="footer.terms">Términos de reserva</a><span hidden> · <button type="button" data-consent-open data-i18n="footer.cookies">Opciones de cookies</button></span></p>
           <p data-i18n="footer.place">Sosúa, Puerto Plata, República Dominicana</p>
         </div>
       </div>
     </div>
   </footer>
 
-  <script src="../../assets/js/translations.js?v=58775d17" defer></script>
+  <script src="../../assets/js/translations.js?v=01d9d43c" defer></script>
   <script src="../../assets/js/i18n.js?v=067aea47" defer></script>
   <script src="../../assets/js/menu.js?v=4cc95a98" defer></script>
   <script src="../../assets/js/reveal.js?v=1fdf1c35" defer></script>
-  <script src="../../assets/js/whatsapp.js?v=69a0e0a9" defer></script>
+  <script src="../../assets/js/whatsapp.js?v=8102f806" defer></script>
   <script src="../../assets/js/footer-year.js?v=d34a11d1" defer></script>
+  <script src="../../assets/js/analytics.js?v=964968ef" defer></script>
 </body>
 </html>

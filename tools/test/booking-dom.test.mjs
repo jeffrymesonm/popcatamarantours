@@ -132,6 +132,7 @@ function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {},
 
   const sent = [];
   const emails = [];
+  const announced = [];
   const location = { search, href: 'https://popcatamarantours.com/' };
   const html = new FakeElement('html', { lang });
   const context = vm.createContext({
@@ -156,6 +157,8 @@ function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {},
     },
     SiteWhatsApp: { open: (message) => sent.push(message), url: () => '' },
     localStorage: { getItem: () => null, setItem: () => {} },
+    CustomEvent: class { constructor(type, init) { Object.assign(this, { type, ...init }); } },
+    dispatchEvent: (event) => announced.push({ type: event.type, detail: { ...event.detail } }),
     Intl,
     Date
   });
@@ -166,7 +169,7 @@ function loadForm({ lang = 'en', placeholder = true, search = '', defaults = {},
   }
   const fire = (type, target) => (form.listeners[type] || []).forEach((fn) => fn({ target, preventDefault() {} }));
   return {
-    form, elements, radios, fieldset, errorBoxes, groups, estimate, status, sent, emails, location, emailStep, mailButton, mailLabel,
+    form, elements, radios, fieldset, errorBoxes, groups, estimate, status, sent, emails, announced, location, emailStep, mailButton, mailLabel,
     /** Checks an origin radio as a click would (input, then change). */
     chooseOrigin(value) {
       const radio = radios.find((item) => item.value === value);
@@ -424,4 +427,18 @@ test('without formspree.js, "Book by email" still opens the email app with the b
   assert.match(page.location.href, /^mailto:popcatamarantours@gmail\.com\?subject=Booking/);
   assert.equal(page.emailStep.hidden, true);
   assert.equal(page.emails.length, 0);
+});
+
+test('a booking is announced with its channel and nothing else, once it is sent', async () => {
+  const page = loadForm({ lang: 'en' });
+  page.submit();
+  assert.deepEqual(page.announced, [], 'not while the form has errors');
+  page.fillBooking();
+  page.submit();
+  assert.deepEqual(page.announced, [{ type: 'booking:sent', detail: { channel: 'whatsapp' } }]);
+  await page.clickEmail();
+  assert.equal(page.announced.length, 1, 'not when it only asks for the email address');
+  page.type('email', 'ana@example.com');
+  await page.clickEmail();
+  assert.deepEqual(page.announced[1], { type: 'booking:sent', detail: { channel: 'email' } });
 });

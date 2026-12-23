@@ -430,6 +430,9 @@ function markerResolver({ ctx, page, lang, urlPath, seoHead, trail }) {
     // {{root}}: the path back to the site root ('' on "/", "../" on "/es/"), for files that live there
     // (favicon.ico: crawlers and browsers also request /favicon.ico without a link).
     if (name === 'root' && arg === null) return rootPrefix(urlPath);
+    // {{analytics-id}} / {{site-host}}: what analytics.js measures with, and the only domain it measures on.
+    if (name === 'analytics-id' && arg === null) return config.SITE.analyticsId;
+    if (name === 'site-host' && arg === null) return new URL(config.SITE.origin).hostname;
     if (name === 'current' && arg) return arg === lang ? ' aria-current="page"' : '';
     if (name === 'seo-head' && arg === null) return seoHead;
     // {{booking-defaults}}: what the booking form of this page starts on (PageDef.form), as data-default-* attributes.

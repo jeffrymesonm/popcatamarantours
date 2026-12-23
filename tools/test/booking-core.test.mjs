@@ -268,3 +268,19 @@ test('WhatsApp URL encodes accents, emoji, & # and line breaks', () => {
   assert.equal(W.url(message), `https://wa.me/18296277733?text=${encodeURIComponent(message)}`);
   assert.equal(W.url(''), 'https://wa.me/18296277733');
 });
+
+test('the WhatsApp link with the booking is clicked outside the page, where Google Analytics cannot read it', () => {
+  const links = [];
+  const context = vm.createContext({
+    document: {
+      querySelectorAll: () => [],
+      createElement: () => { const link = { clicks: 0, click() { this.clicks += 1; } }; links.push(link); return link; },
+      get body() { throw new Error('the link must not be added to the page'); }
+    }
+  });
+  context.window = context;
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'assets/js/whatsapp.js'), 'utf8'), context);
+  context.SiteWhatsApp.open('Ana, 6');
+  assert.deepEqual(links.map(({ href, target, rel, clicks }) => ({ href, target, rel, clicks })),
+    [{ href: 'https://wa.me/18296277733?text=Ana%2C%206', target: '_blank', rel: 'noopener', clicks: 1 }]);
+});

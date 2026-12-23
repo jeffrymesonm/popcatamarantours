@@ -24,6 +24,8 @@ export const SITE = {
   whatsappUrl: 'https://wa.me/18296277733',
   logo: 'assets/img/logo.jpg',
   image: 'assets/img/og-image.jpg',
+  /** Google Analytics measurement ID (public). assets/js/analytics.js loads it only for visitors who accept the notice. */
+  analyticsId: 'G-33B3RTBXQF',
   /** Social and listing profiles once they exist. */
   sameAs: [],
   /** Payment methods shown in the footer (schema.org paymentAccepted). Keep both in sync. */

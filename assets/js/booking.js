@@ -354,6 +354,16 @@
   }
 
   /**
+   * Announces that a booking left the page, for the visit statistics (analytics.js): the channel and nothing else,
+   * never a word of the booking.
+   * @param {'whatsapp'|'email'} channel - How it was sent.
+   * @returns {void}
+   */
+  function announce(channel) {
+    window.dispatchEvent(new CustomEvent('booking:sent', { detail: { channel: channel } }));
+  }
+
+  /**
    * Marks the email button as waiting for Formspree, or ready to send.
    * @param {boolean} sending - True while the booking is on its way.
    * @returns {void}
@@ -400,6 +410,7 @@
       }
       lastEmailSent = booking;
       renderStatus('booking.status.emailSent', false, { email: email.email });
+      announce('email');
     });
   }
 
@@ -457,6 +468,7 @@
     if (!values) return;
     whatsapp.open(message(values));
     renderStatus('booking.status.whatsapp');
+    announce('whatsapp');
   });
 
   if (mailButton) {

@@ -1879,9 +1879,70 @@ html:not(.js) .faq__icon {
 
 .booking-form__legal a,
 .legal a,
-.site-footer__legal a {
+.site-footer__legal a,
+.site-footer__legal button,
+.consent__text a {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+.site-footer__legal button {
+  padding: 0;
+}
+
+/* ============ Notice: may we count your visit? (analytics.js) ============ */
+.consent {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  z-index: 900; /* below the top bar and its menu (1000) and the intro (1001) */
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.15); /* its edge over the dark booking section */
+  border-radius: var(--radius);
+  background: var(--color-fg);
+  color: var(--color-bg);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.25);
+  animation: consent-in 0.5s var(--ease-out);
+}
+
+.consent[hidden] {
+  display: none;
+}
+
+/* The hero's buttons are where the notice goes: it waits until they scroll away (analytics.js). */
+.consent.is-waiting {
+  visibility: hidden;
+  animation: none;
+}
+
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+.consent__text {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* Same size and look for both answers. */
+.consent__answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 768px) {
+  .consent {
+    right: auto;
+    bottom: 1.5rem;
+    left: 1.5rem;
+    width: 25rem;
+  }
 }
 
 /* ============ Legal pages (privacy policy, booking terms) ============ */

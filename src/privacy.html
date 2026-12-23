@@ -3,8 +3,9 @@
   Source: src/privacy.html is the template of the privacy policy, built by tools/build.mjs into
   /privacy/ (English) and /es/privacidad/ (Spanish). Never edit the generated files: change this
   template, then run "node tools/build.mjs". Spanish copy lives here; English in src/i18n/legal.js (privacy.* and legal.*).
-  Keep it true: if the site ever loads something from another server or keeps something new in the browser
-  (analytics, a map, a payment script), update "Lo que guarda tu navegador" and the date, in both languages.
+  Keep it true: if the site ever loads something else from another server or keeps something new in the browser
+  (a map, a payment script, more statistics than assets/js/analytics.js), update "Lo que queda en tu navegador" or
+  "Estadísticas de visitas" and the date, in both languages.
 -->
 <html lang="es">
 <head>
@@ -62,7 +63,12 @@
           <p data-i18n="privacy.payments.text">El depósito se paga con PayPal, Zelle o Cash App y el saldo, en persona, el día del paseo; en este sitio no se cobra nada. Cada plataforma de pago maneja tus datos según su propia política, y nosotros nunca vemos ni conservamos los datos de tu tarjeta.</p>
 
           <h2 data-i18n="privacy.browser.title">Lo que queda en tu navegador</h2>
-          <p data-i18n="privacy.browser.text">Este sitio no usa cookies, analítica ni anuncios, y al navegar no pide nada a otros servidores: tipografías e imágenes salen del propio sitio. Solo se conecta con Formspree si envías tu solicitud por correo desde el formulario. Cuando eliges un idioma, tu navegador lo guarda (almacenamiento local) para abrir el sitio en ese idioma la próxima vez; puedes borrarlo en la configuración del navegador.</p>
+          <p data-i18n="privacy.browser.text">Este sitio no muestra anuncios, y si no aceptas las estadísticas, al navegar no pide nada a otros servidores: tipografías e imágenes salen del propio sitio. Solo se conecta con Formspree si envías tu solicitud por correo desde el formulario. Cuando eliges un idioma o respondes al aviso de estadísticas, tu navegador guarda esa elección (almacenamiento local) para recordarla la próxima vez; puedes borrarla en la configuración del navegador.</p>
+
+          <h2 id="visit-statistics" data-i18n="privacy.statistics.title">Estadísticas de visitas</h2>
+          <p data-i18n="privacy.statistics.text">Para saber cuántas personas visitan el sitio y qué barcos y páginas les interesan usamos Google Analytics, un servicio de Google, solo si lo aceptas en el aviso. Hasta entonces, tu navegador no pide nada a Google Analytics. Si dices que no, el sitio funciona igual.</p>
+          <p data-i18n="privacy.statistics.data">Si aceptas, tu navegador guarda dos cookies, _ga y _ga_33B3RTBXQF, hasta dos años; llevan un número al azar que distingue un navegador de otro, no tu nombre. Google recibe las páginas que abres, hasta dónde lees, los enlaces a otras webs que sigues, la web de la que vienes, tu ubicación aproximada (como la ciudad) y el tipo de dispositivo y de navegador. También contamos que alguien ha pedido una reserva, y si fue por WhatsApp o por correo, pero no enviamos a Google lo que escribes en el formulario: ni tu nombre, ni tu correo, ni los datos del paseo. Hemos desactivado el uso de estas estadísticas para anuncios.</p>
+          <p data-i18n="privacy.statistics.change">Puedes cambiar tu respuesta cuando quieras con «Opciones de cookies», al pie de cada página. Si la cambias a no, las estadísticas se detienen y borramos esas dos cookies.</p>
 
           <h2 data-i18n="privacy.hosting.title">Dónde está alojado</h2>
           <p data-i18n="privacy.hosting.text">El sitio vive en GitHub Pages (GitHub, Inc., Estados Unidos). Como todo servidor web, GitHub anota datos técnicos de cada visita, por ejemplo la dirección IP, para proteger el servicio.</p>
@@ -72,7 +78,7 @@
 
           <h2 data-i18n="privacy.rights.title">Tus derechos</h2>
           <p data-i18n="privacy.rights.text">Puedes pedirnos acceso a tus datos, que los corrijamos o que los eliminemos, por WhatsApp o por correo. Te contestaremos cuanto antes, según la ley que corresponda (en la República Dominicana, la Ley 172-13 sobre protección de datos personales; para visitas desde la Unión Europea, el Reglamento General de Protección de Datos).</p>
-          <p class="legal__updated" data-i18n="privacy.updated">Última actualización: 19 de diciembre de 2026.</p>
+          <p class="legal__updated" data-i18n="privacy.updated">Última actualización: 23 de diciembre de 2026.</p>
       </div>
     </div>
   </main>
@@ -86,5 +92,6 @@
   <script src="assets/js/reveal.js" defer></script>
   <script src="assets/js/whatsapp.js" defer></script>
   <script src="assets/js/footer-year.js" defer></script>
+  <script src="assets/js/analytics.js" defer></script>
 </body>
 </html>

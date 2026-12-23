@@ -559,8 +559,8 @@ test('booking by email asks for the visitor\'s email in the form and sends it to
 });
 
 test('the privacy policy says a booking by email goes through Formspree with the visitor\'s email', () => {
-  for (const [file, address, updated] of [['privacy/index.html', /your email address/, 'December 19, 2026'],
-    ['es/privacidad/index.html', /tu correo/, '19 de diciembre de 2026']]) {
+  for (const [file, address, updated] of [['privacy/index.html', /your email address/, 'December 23, 2026'],
+    ['es/privacidad/index.html', /tu correo/, '23 de diciembre de 2026']]) {
     const html = read(file);
     const paragraph = (key) => (html.match(new RegExp(`data-i18n="privacy\\.${key}">([^<]*)<`)) || [])[1] || '';
     assert.match(paragraph('data\\.text'), address, `${file}: the address is asked for`);
