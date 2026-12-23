@@ -127,7 +127,7 @@ test('boat graph: one trip on the page itself, with the offer of that boat and t
   assert.equal(trip.description, 'D');
   assert.deepEqual(trip.image, [`${ORIGIN}/assets/img/boat-libreterre.webp`]);
   assert.deepEqual(trip.offers, {
-    '@type': 'Offer', name: "Libreterre · Privilege 52'", price: 1250, priceCurrency: 'USD', url,
+    '@type': 'Offer', name: "Libreterre · Privilege 52'", price: 1250, priceCurrency: 'USD', availability: 'https://schema.org/InStock', url,
     eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: 20, unitText: 'people' }
   });
   const [page] = nodes(graph, 'WebPage');

@@ -232,6 +232,7 @@ test('JSON-LD of a boat page: agency, site, page, its trip with one offer, bread
     const trip = graph.find((node) => node['@id'] === `${url}#trip`);
     assert.equal(trip.itinerary.name, lang === 'en' ? 'Sosúa beach' : 'Playa de Sosúa', `${urlPath}: where it leaves from`);
     assert.equal(trip.offers.price, BOAT_PRICE[id], urlPath);
+    assert.equal(trip.offers.availability, 'https://schema.org/InStock', `${urlPath}: open for booking`);
     assert.equal(trip.offers.eligibleQuantity.maxValue, id === 'libreterre' ? 20 : 15, urlPath);
     const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList').itemListElement;
     assert.deepEqual(crumbs.map((item) => item.item), [home, `${home}#fleet`, url], urlPath);

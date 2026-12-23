@@ -71,7 +71,9 @@ function businessNode(origin, site) {
 }
 
 /**
- * The offer of one boat.
+ * The offer of one boat. InStock says it takes bookings; the date is confirmed with each client. Search Console also
+ * suggests a return policy, shipping, a brand or GTIN, and reviews: those are for shipped goods, or for reviews the
+ * business does not have, so they stay out on purpose.
  * @param {BoatData} boat - The boat.
  * @returns {object} Offer node.
  */
@@ -81,6 +83,7 @@ function offerNode(boat) {
     name: boat.name,
     price: boat.price,
     priceCurrency: 'USD',
+    availability: 'https://schema.org/InStock',
     url: boat.url,
     eligibleQuantity: { '@type': 'QuantitativeValue', maxValue: boat.capacity, unitText: 'people' }
   };
